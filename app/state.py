@@ -23,6 +23,16 @@ def _read_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in fh if line.strip()]
 
 
+def load_eshram(path: Path) -> dict[str, dict[str, str]]:
+    """e-Shram job role and sector per occupation code (lowest S.No wins); a missing file gives an empty mapping."""
+    if not path.exists():
+        return {}
+    mapping: dict[str, dict[str, str]] = {}
+    for row in sorted(_read_jsonl(path), key=lambda r: int(r["sno"])):
+        mapping.setdefault(row["code"], {"job_role": row["job_role"], "sector": row["sector"]})
+    return mapping
+
+
 class Index:
     """Records, vectors and the BM25 index. Read-only after construction."""
 
@@ -30,6 +40,7 @@ class Index:
         root = settings.data_root
         self.occupations = _read_jsonl(root / "data" / "processed" / "occupations.jsonl")
         self.families = _read_jsonl(root / "data" / "processed" / "families.jsonl")
+        self.eshram = load_eshram(root / "data" / "processed" / "eshram.jsonl")
         meta = _read_jsonl(root / "index" / "vector_meta.jsonl")
         self.V = np.load(root / "index" / "vectors.f16.npy").astype(np.float32)
         if self.V.shape[0] != len(meta):

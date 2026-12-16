@@ -1,0 +1,21 @@
+{
+  "codes_not_found": [
+    "5312",
+    "6121.0901",
+    "9621.0501"
+  ],
+  "distinct_codes": 382,
+  "duplicate_codes": [],
+  "duplicate_snos": [],
+  "pdf_sha256": "c2426a4252e4fc70a564759504247c948afc255df82b819007049c9bb0687619",
+  "rows_code_in_occupations": 379,
+  "rows_not_found": 3,
+  "rows_parsed": 382,
+  "rows_spanning_a_rule": [],
+  "rows_with_empty_cell": [],
+  "sno_gaps": [
+    380
+  ],
+  "source": "https://register.eshram.gov.in/assets/file/NCO-codes5.pdf",
+  "unplaced_lines": []
+}

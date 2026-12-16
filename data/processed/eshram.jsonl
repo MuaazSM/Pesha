@@ -1,0 +1,382 @@
+{"code": "2166.0201", "sno": 267, "sector": "Miscellaneous", "family_name": "Graphic and Multimedia Designers", "job_role": "Multimedia Artist and Animator/Animator"}
+{"code": "2240.0400", "sno": 237, "sector": "Healthcare", "family_name": "Paramedical Practitioners", "job_role": "Dresser"}
+{"code": "2264.0400", "sno": 96, "sector": "Beauty & Wellness", "family_name": "Masseur", "job_role": "Physiotherapist/ Assistant"}
+{"code": "2265.9900", "sno": 238, "sector": "Healthcare", "family_name": "Dietician/Diet Assistants", "job_role": "Dieticians and Nutritionists, Other"}
+{"code": "2636.0100", "sno": 268, "sector": "Miscellaneous", "family_name": "Religious Professionals", "job_role": "Priest"}
+{"code": "2636.0200", "sno": 269, "sector": "Miscellaneous", "family_name": "Religious Professionals", "job_role": "Purohit"}
+{"code": "2652.0300", "sno": 311, "sector": "Musical Instruments", "family_name": "Musicians/ Singers/ Composers/ Band Baja Players", "job_role": "Singer"}
+{"code": "2652.9900", "sno": 312, "sector": "Musical Instruments", "family_name": "Musicians/ Singers/ Composers/ Band Baja Players", "job_role": "Musicians/ Singers/ Composers/ Band Baja Players, Others"}
+{"code": "2653.0300", "sno": 338, "sector": "Professionals", "family_name": "Dancers and Choreographers", "job_role": "Dancer"}
+{"code": "2654.0901", "sno": 339, "sector": "Professionals", "family_name": "Film, Stage and Related Workers", "job_role": "Lighting Artist"}
+{"code": "2655.0100", "sno": 340, "sector": "Professionals", "family_name": "Actors", "job_role": "Actor and Actress"}
+{"code": "2659.0200", "sno": 341, "sector": "Professionals", "family_name": "Creative and Performing Artists Not Elsewhere Classified", "job_role": "Acrobat"}
+{"code": "2659.0500", "sno": 342, "sector": "Professionals", "family_name": "Creative and Performing Artists Not Elsewhere Classified", "job_role": "Circus Performers, Other"}
+{"code": "2659.0700", "sno": 343, "sector": "Professionals", "family_name": "Creative and Performing Artists Not Elsewhere Classified", "job_role": "Buffoon - Clown"}
+{"code": "2659.0900", "sno": 344, "sector": "Professionals", "family_name": "Creative and Performing Artists Not Elsewhere Classified", "job_role": "Magician"}
+{"code": "2659.1100", "sno": 345, "sector": "Professionals", "family_name": "Creative and Performing Artists Not Elsewhere Classified", "job_role": "Snake charmer"}
+{"code": "2659.1200", "sno": 346, "sector": "Professionals", "family_name": "Creative and Performing Artists Not Elsewhere Classified", "job_role": "Puppeteer"}
+{"code": "3113.1002", "sno": 172, "sector": "Electronics & HW", "family_name": "Electrical Engineering Technicians", "job_role": "LED Light Repair Technician"}
+{"code": "3118.0402", "sno": 107, "sector": "Capital Goods & Manufacturing", "family_name": "Draughtpersons", "job_role": "Draughtsman - Mechanical"}
+{"code": "3132.0100", "sno": 192, "sector": "Food Industry", "family_name": "Incinerator and Water Treatment Plant Operators", "job_role": "Ice Maker"}
+{"code": "3132.0400", "sno": 270, "sector": "Miscellaneous", "family_name": "Incinerator and Water Treatment Plant Operators", "job_role": "Plant Operator (Waste water)"}
+{"code": "3132.1000", "sno": 271, "sector": "Miscellaneous", "family_name": "Incinerator and Water Treatment Plant Operators", "job_role": "Pumpman"}
+{"code": "3135.0500", "sno": 108, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Production Process Controllers", "job_role": "Mixerman"}
+{"code": "3212.0601", "sno": 239, "sector": "Healthcare", "family_name": "Phlebotomy Technicians", "job_role": "Phlebotomy Technician"}
+{"code": "3213.0101", "sno": 240, "sector": "Healthcare", "family_name": "Pharmaceutical Technicians and Assistants", "job_role": "Pharmacy Assistant"}
+{"code": "3221.0100", "sno": 241, "sector": "Healthcare", "family_name": "Nursing Associate Professionals", "job_role": "Nurse - Institution"}
+{"code": "3222.0300", "sno": 242, "sector": "Healthcare", "family_name": "Anganwadi and Aasha Workers etc.", "job_role": "Lady Health Visitor/ASHA Worker/Anganwadi Worker"}
+{"code": "3252.0101", "sno": 243, "sector": "Healthcare", "family_name": "Medical Record Assistant", "job_role": "Medical Records and Health Information Technician"}
+{"code": "3253.9900", "sno": 244, "sector": "Healthcare", "family_name": "Front line Workers (For COVID and other Medical Equipment Support, Home Care Support, Emergency Care Support, Advanced Care Support, Basic Care Support )", "job_role": "Community Health Workers, Other"}
+{"code": "3255.0101", "sno": 245, "sector": "Healthcare", "family_name": "Therapy Assistants (Yoga etc.)", "job_role": "Assistant Physiotherapist"}
+{"code": "3256.9900", "sno": 246, "sector": "Healthcare", "family_name": "Therapy Assistants (Yoga etc.)", "job_role": "Medical Assistants, Other"}
+{"code": "3341.1000", "sno": 319, "sector": "Office Administration & Facility Management", "family_name": "Office Supervisors", "job_role": "Office Assistant"}
+{"code": "3411.9900", "sno": 347, "sector": "Professionals", "family_name": "Legal and Related Associate Workers", "job_role": "Legal and Related Associate Professionals, Other"}
+{"code": "3412.9900", "sno": 348, "sector": "Professionals", "family_name": "Social Work Associate Workers", "job_role": "Social Work Associate Professionals"}
+{"code": "3421.0200", "sno": 349, "sector": "Professionals", "family_name": "Athletes and Sports Players", "job_role": "Jockey"}
+{"code": "3422.0100", "sno": 272, "sector": "Miscellaneous", "family_name": "Sports Coaches, Instructors and Officials", "job_role": "Athletic Coach"}
+{"code": "3422.0201", "sno": 273, "sector": "Miscellaneous", "family_name": "Sports Coaches, Instructors and Officials", "job_role": "Sports Coach"}
+{"code": "3422.0300", "sno": 274, "sector": "Miscellaneous", "family_name": "Sports Coaches, Instructors and Officials", "job_role": "Riding Instructor"}
+{"code": "3422.0400", "sno": 275, "sector": "Miscellaneous", "family_name": "Sports Coaches, Instructors and Officials", "job_role": "Umpire"}
+{"code": "3422.0500", "sno": 276, "sector": "Miscellaneous", "family_name": "Sports Coaches, Instructors and Officials", "job_role": "Marker/ Groundsmen & Women"}
+{"code": "3423.0101", "sno": 277, "sector": "Miscellaneous", "family_name": "Fitness and Recreation Instructors, and Programme Leaders", "job_role": "Fitness Trainer/ Fitness Instructor"}
+{"code": "3423.0501", "sno": 278, "sector": "Miscellaneous", "family_name": "Fitness and Recreation Instructors, and Programme Leaders", "job_role": "Lifeguard"}
+{"code": "3435.0100", "sno": 279, "sector": "Miscellaneous", "family_name": "Other Artistic and Cultural Associates (Tattoo Artist, Floral Designer)", "job_role": "Tattoo Artist"}
+{"code": "3435.9900", "sno": 280, "sector": "Miscellaneous", "family_name": "Other Artistic and Cultural Associate Professionals/ Lok Kalakar", "job_role": "Other Artistic and Cultural Associate Professionals, Lok Kalakar, Other"}
+{"code": "3521.9900", "sno": 173, "sector": "Electronics & HW", "family_name": "Broadcasting and Audiovisual Technicians/ Cine Workers", "job_role": "Broadcasting and Audiovisual Technicians/ Cine Workers/ Script Writer/ Content Developer/ Micro jobber/ Cameraman/Sound/ Film Editor/ Cinematographer/ and Social Media related"}
+{"code": "3522.0100", "sno": 174, "sector": "Electronics & HW", "family_name": "Telecommunication Engineering Technicians", "job_role": "Technician - Telecommunication"}
+{"code": "4110.0100", "sno": 320, "sector": "Office Administration & Facility Management", "family_name": "General Office Clerks", "job_role": "Clerk - General"}
+{"code": "4131.0600", "sno": 321, "sector": "Office Administration & Facility Management", "family_name": "Typists and Word Processing Operators", "job_role": "Computer Operator"}
+{"code": "4132.0401", "sno": 207, "sector": "Gem & Jewellery", "family_name": "Data Entry Clerks", "job_role": "Data Entry Person"}
+{"code": "4132.0402", "sno": 322, "sector": "Office Administration & Facility Management", "family_name": "Data Entry Clerks", "job_role": "Domestic Data Entry Operator"}
+{"code": "4212.0100", "sno": 365, "sector": "Tourism & Hospitality", "family_name": "Bookmakers, Croupiers and Related Gaming Workers", "job_role": "Booking Clerk"}
+{"code": "4213.9900", "sno": 105, "sector": "BFSI", "family_name": "Pawnbrokers and Moneylenders", "job_role": "Pawnbrokers and Moneylenders, Other"}
+{"code": "4214.9900", "sno": 106, "sector": "BFSI", "family_name": "Debt Collectors and Related Workers", "job_role": "Debt Collectors and Related Workers, Other"}
+{"code": "4224.0100", "sno": 323, "sector": "Office Administration & Facility Management", "family_name": "Hotel Receptionists", "job_role": "Receptionist"}
+{"code": "4225.0100", "sno": 326, "sector": "Organised Retail", "family_name": "Inquiry Clerks (Shop sale assistants etc.)", "job_role": "Complaint Attending Clerk/Customer Service Desk/Customer Service Executive"}
+{"code": "4226.0201", "sno": 281, "sector": "Miscellaneous", "family_name": "Receptionist (General) & Front Desk Assistants", "job_role": "Showroom Hostess"}
+{"code": "4321.0102", "sno": 282, "sector": "Miscellaneous", "family_name": "Stock Clerks", "job_role": "Inventory Clerk"}
+{"code": "4321.0601", "sno": 283, "sector": "Miscellaneous", "family_name": "Stock Clerks", "job_role": "Warehouse Worker/ Railway Godown Workers"}
+{"code": "4412.0200", "sno": 284, "sector": "Miscellaneous", "family_name": "Mail Carriers and Sorting Clerks", "job_role": "Postman"}
+{"code": "4419.0500", "sno": 324, "sector": "Office Administration & Facility Management", "family_name": "Clerical Support Workers Not Elsewhere Classified", "job_role": "Office Boy/ Peon"}
+{"code": "5112.1000", "sno": 153, "sector": "Automobile & Transportation", "family_name": "Transport Conductors", "job_role": "Bus Conductor"}
+{"code": "5113.0100", "sno": 366, "sector": "Tourism & Hospitality", "family_name": "Travel Guides", "job_role": "Travel Agent"}
+{"code": "5113.0200", "sno": 367, "sector": "Tourism & Hospitality", "family_name": "Travel Guides", "job_role": "Tourist Guide"}
+{"code": "5120.0200", "sno": 368, "sector": "Tourism & Hospitality", "family_name": "Cook Institutional", "job_role": "Cooks (restaurent/Shaba/Hotel/Party)"}
+{"code": "5120.0300", "sno": 168, "sector": "Domestic and Household Workers", "family_name": "Domestic Cooks", "job_role": "Cook, Domestic"}
+{"code": "5120.0500", "sno": 169, "sector": "Domestic and Household Workers", "family_name": "Domestic Cooks", "job_role": "Kitchen Porter"}
+{"code": "5120.0600", "sno": 170, "sector": "Domestic and Household Workers", "family_name": "Domestic Cooks", "job_role": "Pantry man"}
+{"code": "5131.0401", "sno": 369, "sector": "Tourism & Hospitality", "family_name": "Waiters", "job_role": "Waiter (Food & Beverage Service Steward)"}
+{"code": "5132.0100", "sno": 370, "sector": "Tourism & Hospitality", "family_name": "Bartenders", "job_role": "Waiter (Bartender)"}
+{"code": "5141.0100", "sno": 97, "sector": "Beauty & Wellness", "family_name": "Hairdressers, Barber", "job_role": "Hair Dresser (Ladies)"}
+{"code": "5141.0300", "sno": 98, "sector": "Beauty & Wellness", "family_name": "Hairdressers, Barber", "job_role": "Barber"}
+{"code": "5142.0100", "sno": 99, "sector": "Beauty & Wellness", "family_name": "Beauticians and Related Workers", "job_role": "Beautician"}
+{"code": "5142.0201", "sno": 100, "sector": "Beauty & Wellness", "family_name": "Beauticians and Related Workers", "job_role": "Pedicurist and Manicurist"}
+{"code": "5142.0400", "sno": 101, "sector": "Beauty & Wellness", "family_name": "Beauticians and Related Workers", "job_role": "Make-up Man"}
+{"code": "5142.0500", "sno": 102, "sector": "Beauty & Wellness", "family_name": "Beauticians and Related Workers", "job_role": "Dresser - Stage and Studio"}
+{"code": "5142.0600", "sno": 103, "sector": "Beauty & Wellness", "family_name": "Beauticians and Related Workers", "job_role": "Wigman"}
+{"code": "5142.0700", "sno": 104, "sector": "Beauty & Wellness", "family_name": "Beauticians and Related Workers", "job_role": "Bath Attendant"}
+{"code": "5151.0202", "sno": 371, "sector": "Tourism & Hospitality", "family_name": "Cleaning and Housekeeping Supervisors in Offices, Hotels and Other Establishments", "job_role": "Room Attendant"}
+{"code": "5151.0500", "sno": 372, "sector": "Tourism & Hospitality", "family_name": "Cleaning and Housekeeping Supervisors in Offices, Hotels and Other Establishments", "job_role": "Linen Keeper"}
+{"code": "5151.0600", "sno": 373, "sector": "Tourism & Hospitality", "family_name": "Cleaning and Housekeeping Supervisors in Offices, Hotels and Other Establishments", "job_role": "Caretaker - Hotel and Restaurant Keeper"}
+{"code": "5152.0100", "sno": 285, "sector": "Miscellaneous", "family_name": "Domestic Housekeepers", "job_role": "Caretaker - House Keeper (Domestic)"}
+{"code": "5153.0100", "sno": 374, "sector": "Tourism & Hospitality", "family_name": "Building Caretakers", "job_role": "Caretaker - Building"}
+{"code": "5153.0300", "sno": 375, "sector": "Tourism & Hospitality", "family_name": "Building Caretakers", "job_role": "Caretaker - Burial Places and Cremation Grounds"}
+{"code": "5163.0300", "sno": 286, "sector": "Miscellaneous", "family_name": "Undertakers and Embalmers", "job_role": "Grave Digger"}
+{"code": "5165.0101", "sno": 154, "sector": "Automobile & Transportation", "family_name": "Driving Instructors", "job_role": "Commercial Vehicle Driver Trainer"}
+{"code": "5211.0301", "sno": 287, "sector": "Miscellaneous", "family_name": "Stall and Market Salespersons (Tellecaller, Shop Attendant/Sales Assistant)", "job_role": "Sales Executive - Dealership"}
+{"code": "5211.0302", "sno": 288, "sector": "Miscellaneous", "family_name": "Stall and Market Salespersons (Tellecaller, Shop Attendant/Sales Assistant)", "job_role": "Tele - caller"}
+{"code": "5212.0100", "sno": 289, "sector": "Miscellaneous", "family_name": "Street Food Salespersons", "job_role": "Milkman"}
+{"code": "5223.0100", "sno": 350, "sector": "Retail", "family_name": "Shop Sales Assistants", "job_role": "Shop Assistant"}
+{"code": "5242.0201", "sno": 175, "sector": "Electronics & HW", "family_name": "Sales Demonstrators", "job_role": "Customer Care Executive"}
+{"code": "5243.0100", "sno": 290, "sector": "Miscellaneous", "family_name": "Delivery Boy/ Partner/ Delivery Associate for food & grocery/ Door-to- Door Salespersons (Hawkers etc)", "job_role": "News Paper Boy"}
+{"code": "5243.0300", "sno": 291, "sector": "Miscellaneous", "family_name": "Delivery Boy/ Partner/ Delivery Associate for food & grocery/ Door-to- Door Salespersons (Hawkers etc)", "job_role": "Home Deliveryman"}
+{"code": "5243.0401", "sno": 292, "sector": "Miscellaneous", "family_name": "Delivery Boy/ Partner/ Delivery Associate for food & grocery/ Door-to- Door Salespersons (Hawkers etc)", "job_role": "Distributor Sales Representative"}
+{"code": "5243.0501", "sno": 293, "sector": "Miscellaneous", "family_name": "Delivery Boy/ Partner/ Delivery Associate for food & grocery/ Door-to- Door Salespersons (Hawkers etc)", "job_role": "Field Sales Executive (FSE)"}
+{"code": "5243.9900", "sno": 294, "sector": "Miscellaneous", "family_name": "Delivery Boy/ Partner/ Delivery Associate for food & grocery/ Door-to- Door Salespersons (Hawkers etc)", "job_role": "Delivery Boy/ Partner/ Delivery Associate for food & grocery/ Door-to-Door Salespersons (Hawkers etc)"}
+{"code": "5249.0200", "sno": 295, "sector": "Miscellaneous", "family_name": "Sales Workers Not Elsewhere Classified", "job_role": "Salesman"}
+{"code": "5311.0100", "sno": 247, "sector": "Healthcare", "family_name": "Child Care Workers, Ayah,Governess", "job_role": "Ayah - Institutional"}
+{"code": "5311.0200", "sno": 248, "sector": "Healthcare", "family_name": "Child Care Workers, Ayah,Governess", "job_role": "Child Care Worker"}
+{"code": "5311.0400", "sno": 249, "sector": "Healthcare", "family_name": "Child Care Workers", "job_role": "Ayah - Domestic"}
+{"code": "5312", "sno": 379, "sector": "Education", "family_name": "Tutors and Other Teacher Aides (Home tutors, Coaching centre tutors etc)", "job_role": "Tutors and Other Teacher Aides (Home tutors, Coaching centre tutors etc)"}
+{"code": "5322.0101", "sno": 250, "sector": "Healthcare", "family_name": "Home-Based Personal Care Workers (home health aids, Nurses, etc.)", "job_role": "Nurse - Domestic/ Home"}
+{"code": "5329.0101", "sno": 251, "sector": "Healthcare", "family_name": "Personal Care Workers in Health Services Not Elsewhere Classified", "job_role": "Ward Boy"}
+{"code": "5414.0151", "sno": 335, "sector": "Private Security", "family_name": "Security Guards and Security Supervisors", "job_role": "Armed Security Guard"}
+{"code": "5414.0400", "sno": 336, "sector": "Private Security", "family_name": "Security Guards and Security Supervisors", "job_role": "Watchman"}
+{"code": "5414.0501", "sno": 337, "sector": "Private Security", "family_name": "Security Guards and Security Supervisors", "job_role": "Gateman / Unarmed Security Guard"}
+{"code": "6111.0100", "sno": 1, "sector": "Agriculture", "family_name": "Field Crop and Vegetable Growers", "job_role": "Cultivator - General"}
+{"code": "6111.0200", "sno": 2, "sector": "Agriculture", "family_name": "Field Crop and Vegetable Growers", "job_role": "Cultivator - Crop"}
+{"code": "6111.0601", "sno": 3, "sector": "Agriculture", "family_name": "Field Crop and Vegetable Growers", "job_role": "Cultivator - Cotton"}
+{"code": "6111.0800", "sno": 4, "sector": "Agriculture", "family_name": "Field Crop and Vegetable Growers", "job_role": "Cultivator - Fruit (Horticulturist)"}
+{"code": "6111.1300", "sno": 5, "sector": "Agriculture", "family_name": "Field Crop and Vegetable Growers", "job_role": "Cultivator - Vegetables"}
+{"code": "6112.0201", "sno": 6, "sector": "Agriculture", "family_name": "Tree and Shrub Crop Growers", "job_role": "Toddy Tapper"}
+{"code": "6112.0501", "sno": 7, "sector": "Agriculture", "family_name": "Tree and Shrub Crop Growers", "job_role": "Tea Plantation Worker"}
+{"code": "6112.0601", "sno": 8, "sector": "Agriculture", "family_name": "Tree and Shrub Crop Growers", "job_role": "Coffee Plantation Worker"}
+{"code": "6112.0701", "sno": 9, "sector": "Agriculture", "family_name": "Tree and Shrub Crop Growers", "job_role": "Bamboo Grower"}
+{"code": "6113.0501", "sno": 113, "sector": "Agriculture", "family_name": "Gardeners and Nursery Growers", "job_role": "Green House Fitter"}
+{"code": "6113.0601", "sno": 114, "sector": "Agriculture", "family_name": "Gardeners and Nursery Growers", "job_role": "Floriculturist"}
+{"code": "6116.0112", "sno": 252, "sector": "Healthcare", "family_name": "Miscellaneous (sample collectors, distributers)", "job_role": "Community Service Provider"}
+{"code": "6121.0201", "sno": 115, "sector": "Agriculture", "family_name": "Livestock and Dairy Producers", "job_role": "Dairy Farmer"}
+{"code": "6121.0400", "sno": 116, "sector": "Agriculture", "family_name": "Livestock and Dairy Producers", "job_role": "Herdsman"}
+{"code": "6121.0901", "sno": 117, "sector": "Agriculture", "family_name": "Livestock and Dairy Producers", "job_role": "Dairy Worker"}
+{"code": "6121.1000", "sno": 118, "sector": "Agriculture", "family_name": "Livestock and Dairy Producers", "job_role": "Stableman"}
+{"code": "6121.1100", "sno": 119, "sector": "Agriculture", "family_name": "Livestock and Dairy Producers", "job_role": "Mahout"}
+{"code": "6122.0200", "sno": 120, "sector": "Agriculture", "family_name": "Poultry Producers", "job_role": "Farmer - Poultry Breeding"}
+{"code": "6122.0301", "sno": 121, "sector": "Agriculture", "family_name": "Poultry Producers", "job_role": "Broiler Farm Worker"}
+{"code": "6123.0101", "sno": 122, "sector": "Agriculture", "family_name": "Apiarists (Bee Keepers) and Sericulturists", "job_role": "Bee Farmer"}
+{"code": "6123.0201", "sno": 123, "sector": "Agriculture", "family_name": "Apiarists (Bee Keepers) and Sericulturists", "job_role": "Sericulturist"}
+{"code": "6210.0200", "sno": 124, "sector": "Agriculture", "family_name": "Forestry and Related Workers", "job_role": "Forest Guard"}
+{"code": "6210.0500", "sno": 125, "sector": "Agriculture", "family_name": "Forestry and Related Workers", "job_role": "Gatherer - Lac"}
+{"code": "6210.0600", "sno": 126, "sector": "Agriculture", "family_name": "Forestry and Related Workers", "job_role": "Gatherer - Medicinal Herbs"}
+{"code": "6210.0700", "sno": 127, "sector": "Agriculture", "family_name": "Forestry and Related Workers", "job_role": "Gatherer - Firewood"}
+{"code": "6210.1100", "sno": 128, "sector": "Agriculture", "family_name": "Forestry and Related Workers", "job_role": "Wood Cutter"}
+{"code": "6222.0100", "sno": 129, "sector": "Agriculture", "family_name": "Fishery and Aquaculture Labourers", "job_role": "Fisherman"}
+{"code": "7111.9900", "sno": 27, "sector": "Construction", "family_name": "House Builders", "job_role": "Builders, Traditional Materials, Other"}
+{"code": "7112.0100", "sno": 28, "sector": "Construction", "family_name": "Bricklayers and Related Workers", "job_role": "Stone Mason"}
+{"code": "7112.0200", "sno": 29, "sector": "Construction", "family_name": "Bricklayers and Related Workers", "job_role": "Brick Layerer, Construction"}
+{"code": "7113.0400", "sno": 30, "sector": "Construction", "family_name": "Stonemasons, Stone Cutters, Splitters and Carvers", "job_role": "Stone Carver/ Stone Cutter/ Stone Dresser/ Stone Polisher"}
+{"code": "7114.9900", "sno": 31, "sector": "Construction", "family_name": "Concrete Placers, Concrete Finishers and Related Workers", "job_role": "Concrete Placers, Concrete Finishers and Related Workers, Other"}
+{"code": "7115.0100", "sno": 32, "sector": "Construction", "family_name": "Carpenters and Joiners", "job_role": "Carpenter - General"}
+{"code": "7115.0201", "sno": 33, "sector": "Construction", "family_name": "Carpenters and Joiners", "job_role": "Shuttering Carpenter"}
+{"code": "7115.0600", "sno": 382, "sector": "Wood & Carpentry", "family_name": "Carpenters and Joiners", "job_role": "Loftsman, Ship Building"}
+{"code": "7115.0800", "sno": 383, "sector": "Wood & Carpentry", "family_name": "Carpenters and Joiners", "job_role": "Lascar Stager, Ship Building, Ship Building"}
+{"code": "7119.0100", "sno": 258, "sector": "Mining", "family_name": "Building Frame and Related Traders", "job_role": "Well Digger"}
+{"code": "7119.0200", "sno": 34, "sector": "Construction", "family_name": "Building Frame and Related Traders", "job_role": "White Washer"}
+{"code": "7121.9900", "sno": 35, "sector": "Construction", "family_name": "Roofers", "job_role": "Roofers, Other"}
+{"code": "7122.0100", "sno": 36, "sector": "Construction", "family_name": "Floor Layers and Tile Setters", "job_role": "Tile Setter"}
+{"code": "7123.0100", "sno": 37, "sector": "Construction", "family_name": "Plasterers", "job_role": "Plasterer"}
+{"code": "7124.0200", "sno": 38, "sector": "Construction", "family_name": "Insulation Workers", "job_role": "Acoustical Insulator"}
+{"code": "7125.0300", "sno": 39, "sector": "Construction", "family_name": "Glaziers", "job_role": "Picture Framer"}
+{"code": "7126.0101", "sno": 40, "sector": "Construction", "family_name": "Plumbers and Pipe Fitters", "job_role": "Plumber/ Sanitation Worker"}
+{"code": "7127.0100", "sno": 41, "sector": "Construction", "family_name": "Air-Conditioning and Refrigeration Mechanics", "job_role": "Mechanic, Refrigeration and Air- Conditioning"}
+{"code": "7131.0101", "sno": 42, "sector": "Construction", "family_name": "Painters and Related Workers", "job_role": "Assistant Painter & Decorator"}
+{"code": "7132.0100", "sno": 43, "sector": "Construction", "family_name": "Spray Painters and Varnishers", "job_role": "Painter - General"}
+{"code": "7132.0205", "sno": 155, "sector": "Automobile & Transportation", "family_name": "Spray Painters and Varnishers", "job_role": "Painter"}
+{"code": "7211.0500", "sno": 109, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Moulders and Core Makers", "job_role": "Core Maker, Moulding (Hand)"}
+{"code": "7212.0301", "sno": 110, "sector": "Capital Goods & Manufacturing", "family_name": "Welders and Flame Cutters", "job_role": "Welder"}
+{"code": "7212.0402", "sno": 111, "sector": "Capital Goods & Manufacturing", "family_name": "Welders and Flame Cutters", "job_role": "Iron & Steel Plasma Cutter: Manual"}
+{"code": "7212.0801", "sno": 112, "sector": "Capital Goods & Manufacturing", "family_name": "Welders and Flame Cutters", "job_role": "Welding Helper"}
+{"code": "7213.0101", "sno": 46, "sector": "Capital Goods & Manufacturing", "family_name": "Sheet Metal Workers", "job_role": "Sheet Metal Worker, General/ Sheet Metal Worker ? Hand Tools and Manually Operated Machines"}
+{"code": "7214.0800", "sno": 44, "sector": "Construction", "family_name": "Structural Metal Preparers and Erectors", "job_role": "Fitter - Construction"}
+{"code": "7215.0101", "sno": 47, "sector": "Capital Goods & Manufacturing", "family_name": "Riggers and Cable Splicers", "job_role": "Rigger - Rigging of Heavy Material"}
+{"code": "7221.0100", "sno": 48, "sector": "Capital Goods & Manufacturing", "family_name": "Blacksmiths, Hammersmith and Forging Press Workers", "job_role": "Blacksmith/ Ironsmith"}
+{"code": "7222.0500", "sno": 49, "sector": "Capital Goods & Manufacturing", "family_name": "Tool Makers and Related Workers", "job_role": "Die Maker"}
+{"code": "7222.0700", "sno": 50, "sector": "Capital Goods & Manufacturing", "family_name": "Tool Makers and Related Workers", "job_role": "Locksmith"}
+{"code": "7222.0900", "sno": 381, "sector": "Capital Goods & Manufacturing", "family_name": "Tool Makers and Related Workers", "job_role": "Armourer"}
+{"code": "7223.6002", "sno": 51, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Working Machine Tool Setters and Operators", "job_role": "CNC Operator - Turning"}
+{"code": "7224.0100", "sno": 52, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Polishers, Wheel Grinders and Tool Sharpeners", "job_role": "Grinder, General"}
+{"code": "7224.0500", "sno": 53, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Polishers, Wheel Grinders and Tool Sharpeners", "job_role": "Thread Grinder"}
+{"code": "7224.0801", "sno": 54, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Polishers, Wheel Grinders and Tool Sharpeners", "job_role": "Polisher"}
+{"code": "7231.0100", "sno": 77, "sector": "Automobile & Transportation", "family_name": "Motor Vehicle Mechanics and Repairers", "job_role": "Mechanic - Automobile"}
+{"code": "7231.0101", "sno": 78, "sector": "Automobile & Transportation", "family_name": "Motor Vehicle Mechanics and Repairers", "job_role": "Maintenance Technician - Service Workshop"}
+{"code": "7231.0401", "sno": 79, "sector": "Automobile & Transportation", "family_name": "Motor Vehicle Mechanics and Repairers", "job_role": "Mechanic or Fitter"}
+{"code": "7231.0501", "sno": 80, "sector": "Automobile & Transportation", "family_name": "Motor Vehicle Mechanics and Repairers", "job_role": "Auto Service Technician (Two and Three Wheeler)"}
+{"code": "7233.0100", "sno": 55, "sector": "Capital Goods & Manufacturing", "family_name": "Agricultural and Industrial Machinery Mechanics and Repairers", "job_role": "Fitter - General"}
+{"code": "7233.0102", "sno": 56, "sector": "Capital Goods & Manufacturing", "family_name": "Agricultural and Industrial Machinery Mechanics and Repairers", "job_role": "Iron & Steel - Machinist"}
+{"code": "7233.0121", "sno": 57, "sector": "Capital Goods & Manufacturing", "family_name": "Agricultural and Industrial Machinery Mechanics and Repairers", "job_role": "Fitter Levelling - Alignment & Balancing"}
+{"code": "7233.0301", "sno": 58, "sector": "Capital Goods & Manufacturing", "family_name": "Agricultural and Industrial Machinery Mechanics and Repairers", "job_role": "Bearing Maintenance"}
+{"code": "7233.0700", "sno": 59, "sector": "Capital Goods & Manufacturing", "family_name": "Agricultural and Industrial Machinery Mechanics and Repairers", "job_role": "Mechanic - Earth Moving Machinery"}
+{"code": "7233.2000", "sno": 60, "sector": "Capital Goods & Manufacturing", "family_name": "Agricultural and Industrial Machinery Mechanics and Repairers", "job_role": "Mechanic, Repairman (Domestic Appliances)"}
+{"code": "7311.0200", "sno": 61, "sector": "Capital Goods & Manufacturing", "family_name": "Precision Instrument Makers and Repairers", "job_role": "Watch Repairer"}
+{"code": "7311.0401", "sno": 62, "sector": "Capital Goods & Manufacturing", "family_name": "Precision Instrument Makers and Repairers", "job_role": "Iron & Steel - Fitter Instrumentaion"}
+{"code": "7312.0200", "sno": 313, "sector": "Musical Instruments", "family_name": "Musical Instrument Makers and Tuners", "job_role": "Harmonium Maker"}
+{"code": "7312.1200", "sno": 314, "sector": "Musical Instruments", "family_name": "Musical Instrument Makers and Tuners", "job_role": "Piano Tuner"}
+{"code": "7312.1300", "sno": 315, "sector": "Musical Instruments", "family_name": "Musical Instrument Makers and Tuners", "job_role": "Tabla Maker (Musical Instrument)"}
+{"code": "7312.1400", "sno": 316, "sector": "Musical Instruments", "family_name": "Musical Instrument Makers and Tuners", "job_role": "Drum Maker - Musical"}
+{"code": "7312.1600", "sno": 317, "sector": "Musical Instruments", "family_name": "Musical Instrument Makers and Tuners", "job_role": "Bag Pipe Maker"}
+{"code": "7312.1700", "sno": 318, "sector": "Musical Instruments", "family_name": "Musical Instrument Makers and Tuners", "job_role": "Brass Musical Instruments Assembler"}
+{"code": "7313.0101", "sno": 63, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Jewellery Polisher"}
+{"code": "7313.0201", "sno": 64, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Component Maker"}
+{"code": "7313.0500", "sno": 65, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Gold Foil Maker"}
+{"code": "7313.0700", "sno": 66, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Goldsmith"}
+{"code": "7313.0701", "sno": 67, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Polisher and Cleaner"}
+{"code": "7313.0803", "sno": 68, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Wax Setter (Basic)"}
+{"code": "7313.1001", "sno": 69, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Gemstone Rough Cutter"}
+{"code": "7313.1300", "sno": 70, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Gem Grinder - Hand"}
+{"code": "7313.1400", "sno": 71, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Gem Polisher - Hand"}
+{"code": "7313.1501", "sno": 72, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Diamond Assorter (E)"}
+{"code": "7313.1504", "sno": 73, "sector": "Capital Goods & Manufacturing", "family_name": "Jewellery and Precision Metal Workers", "job_role": "Bottom Polisher"}
+{"code": "7314.1100", "sno": 74, "sector": "Capital Goods & Manufacturing", "family_name": "Potters and Related Workers", "job_role": "Clay Maker (Pottery)"}
+{"code": "7315.0100", "sno": 75, "sector": "Capital Goods & Manufacturing", "family_name": "Glass Makers, Cutters, Grinders and Finishers", "job_role": "Blower - Glass"}
+{"code": "7315.0600", "sno": 76, "sector": "Capital Goods & Manufacturing", "family_name": "Glass Makers, Cutters, Grinders and Finishers", "job_role": "Mouldman (Glass)"}
+{"code": "7315.1000", "sno": 10, "sector": "Capital Goods & Manufacturing", "family_name": "Glass Makers, Cutters, Grinders and Finishers", "job_role": "Bead Maker (Glass)"}
+{"code": "7315.1100", "sno": 11, "sector": "Capital Goods & Manufacturing", "family_name": "Glass Makers, Cutters, Grinders and Finishers", "job_role": "Optical Worker"}
+{"code": "7315.1800", "sno": 12, "sector": "Capital Goods & Manufacturing", "family_name": "Glass Makers, Cutters, Grinders and Finishers", "job_role": "Glass Bangles Maker"}
+{"code": "7316.0100", "sno": 212, "sector": "Handicrafts & Carpets", "family_name": "Signwriter, Decorative Painters, Engravers and Etchers", "job_role": "Engraver - Glass"}
+{"code": "7316.0700", "sno": 213, "sector": "Handicrafts & Carpets", "family_name": "Signwriter, Decorative Painters, Engravers and Etchers", "job_role": "Hand Painter (Ceramics)"}
+{"code": "7317.0300", "sno": 214, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Furniture Maker - Bamboo"}
+{"code": "7317.0700", "sno": 215, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Basket Maker"}
+{"code": "7317.0800", "sno": 216, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Mat Weaver - Bamboo"}
+{"code": "7317.0900", "sno": 217, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Mat Weaver - Grass and Leave"}
+{"code": "7317.1000", "sno": 218, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Broom Maker"}
+{"code": "7317.1100", "sno": 219, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Chick Maker"}
+{"code": "7317.1200", "sno": 220, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Khas Thatti Maker"}
+{"code": "7317.1400", "sno": 221, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Wood, Basketry and Related Materials", "job_role": "Brush Maker - Hand"}
+{"code": "7318.0100", "sno": 222, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Candle Maker"}
+{"code": "7318.0500", "sno": 223, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Hand Printer - Textile/ Hand Block Printer"}
+{"code": "7318.0600", "sno": 224, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Hand Dyer"}
+{"code": "7318.2700", "sno": 225, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Cardtenter - Cotton/ Carding Tenter"}
+{"code": "7318.4200", "sno": 226, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Hand Spinner (Cotton and Woolen Textile)"}
+{"code": "7318.5800", "sno": 227, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Weaver - Handloom"}
+{"code": "7318.5900", "sno": 228, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Carpet Weaver - Hand Knitting"}
+{"code": "7318.6200", "sno": 229, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Carpet Repairer"}
+{"code": "7318.6300", "sno": 230, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Coir Weaver (Matting)"}
+{"code": "7318.6400", "sno": 231, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Net Maker - Hand"}
+{"code": "7318.6600", "sno": 232, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Knitter - Hand"}
+{"code": "7318.6700", "sno": 233, "sector": "Handicrafts & Carpets", "family_name": "Handicraft Workers in Textiles , Leather and related materials (Carpet Workers etc)", "job_role": "Braid Maker - Hand"}
+{"code": "7322.0500", "sno": 327, "sector": "Printing", "family_name": "Printers", "job_role": "Type Caster"}
+{"code": "7322.1400", "sno": 357, "sector": "Textile & Handloom", "family_name": "Printers", "job_role": "Colour Maker (Textile Product)"}
+{"code": "7322.1700", "sno": 328, "sector": "Printing", "family_name": "Printers", "job_role": "Pressman (Flatbed, Letter Press)"}
+{"code": "7322.1800", "sno": 329, "sector": "Printing", "family_name": "Printers", "job_role": "Machineman - Hand Printing"}
+{"code": "7322.1900", "sno": 330, "sector": "Printing", "family_name": "Printers", "job_role": "Machineman - Automatic Printing"}
+{"code": "7322.2100", "sno": 331, "sector": "Printing", "family_name": "Printers", "job_role": "Machineman, Offset Printing"}
+{"code": "7323.0100", "sno": 332, "sector": "Printing", "family_name": "Print Finishing and Binding Workers", "job_role": "Book Binder"}
+{"code": "7323.0400", "sno": 333, "sector": "Printing", "family_name": "Print Finishing and Binding Workers", "job_role": "Book Binding Worker"}
+{"code": "7411.0100", "sno": 176, "sector": "Electronics & HW", "family_name": "Building and Related Electricians", "job_role": "Electrician - General"}
+{"code": "7411.0102", "sno": 177, "sector": "Electronics & HW", "family_name": "Building and Related Electricians", "job_role": "CCTV Installation Technician"}
+{"code": "7411.0200", "sno": 178, "sector": "Electronics & HW", "family_name": "Building and Related Electricians", "job_role": "Electrician (Mines)"}
+{"code": "7412.0202", "sno": 179, "sector": "Electronics & HW", "family_name": "Electrical Mechanics and Fitters", "job_role": "Mechanical Fitter"}
+{"code": "7412.0203", "sno": 13, "sector": "Capital Goods & Manufacturing", "family_name": "Electrical Mechanics and Fitters", "job_role": "Iron & Steel - Fitter Electrical Assembly"}
+{"code": "7412.0801", "sno": 45, "sector": "Construction", "family_name": "Electrical Mechanics and Fitters", "job_role": "Maintenance Assistant Helper"}
+{"code": "7413.0100", "sno": 156, "sector": "Construction", "family_name": "Electrical Line Installers and Repairers", "job_role": "Lineman - Light and Power"}
+{"code": "7421.0300", "sno": 180, "sector": "Electronics & HW", "family_name": "Electronic Mechanics and Servicers (home appliances etc)", "job_role": "Electronic Mechanic"}
+{"code": "7421.0701", "sno": 181, "sector": "Electronics & HW", "family_name": "Electronic Mechanics and Servicers (home appliances etc)", "job_role": "Field Technician - Other Home Appliances"}
+{"code": "7421.1301", "sno": 182, "sector": "Electronics & HW", "family_name": "Electronic Mechanics and Servicers (home appliances etc)", "job_role": "TV Repair Technician"}
+{"code": "7421.1401", "sno": 183, "sector": "Electronics & HW", "family_name": "Electronic Mechanics and Servicers (home appliances etc)", "job_role": "Solar Panel Installation Technician"}
+{"code": "7422.0100", "sno": 184, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Installation Mechanic"}
+{"code": "7422.0400", "sno": 185, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Lineman - Telephone and Telegraph"}
+{"code": "7422.1203", "sno": 186, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Set top Box Installer, Technician"}
+{"code": "7422.2001", "sno": 187, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Field Technician - Computing and Peripherals"}
+{"code": "7422.2002", "sno": 188, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Installation Technician (Computing and Peripherals)"}
+{"code": "7422.2101", "sno": 189, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Field Technician - Networking and Storage"}
+{"code": "7422.2301", "sno": 190, "sector": "Electronics & HW", "family_name": "Information and Communications Technology Installers and Servicers (networking and surveillance workers etc)", "job_role": "Smartphones Repair Technician"}
+{"code": "7511.0100", "sno": 193, "sector": "Food Industry", "family_name": "Butchers, Fishmongers and Related Food Preparers", "job_role": "Butcher"}
+{"code": "7511.0300", "sno": 194, "sector": "Food Industry", "family_name": "Butchers, Fishmongers and Related Food Preparers", "job_role": "Sausage Maker"}
+{"code": "7512.0100", "sno": 195, "sector": "Food Industry", "family_name": "Bakers, Pastry Cooks and Confectionery Makers", "job_role": "Baker (Baking Products)"}
+{"code": "7512.0500", "sno": 196, "sector": "Food Industry", "family_name": "Bakers, Pastry Cooks and Confectionery Makers", "job_role": "Candy Maker"}
+{"code": "7513.0500", "sno": 197, "sector": "Food Industry", "family_name": "Dairy Products Makers", "job_role": "Ice Cream Maker"}
+{"code": "7514.0100", "sno": 198, "sector": "Food Industry", "family_name": "Fruits, Vegetables and Related Preservers", "job_role": "Oil Expeller Man"}
+{"code": "7514.0200", "sno": 199, "sector": "Food Industry", "family_name": "Fruits, Vegetables and Related Preservers", "job_role": "Oil Crusher Operator - Animal Driven"}
+{"code": "7514.1000", "sno": 200, "sector": "Food Industry", "family_name": "Fruits, Vegetables and Related Preservers", "job_role": "Pickler (Can & Preservation)"}
+{"code": "7516.0200", "sno": 360, "sector": "Tobacco Industry", "family_name": "Tobacco Preparers and Tobacco Products (Bidi Makers, Snuff Makers and Chewing Tobacco Makers)", "job_role": "Tobacco Grader"}
+{"code": "7516.0500", "sno": 361, "sector": "Tobacco Industry", "family_name": "Tobacco Preparers and Tobacco Products (Bidi Makers, Snuff Makers and Chewing Tobacco Makers)", "job_role": "Cigar or Cheroot Roller"}
+{"code": "7516.0700", "sno": 362, "sector": "Tobacco Industry", "family_name": "Tobacco Preparers and Tobacco Products (Bidi Makers, Snuff Makers and Chewing Tobacco Makers)", "job_role": "Bidi Maker"}
+{"code": "7516.0900", "sno": 363, "sector": "Tobacco Industry", "family_name": "Tobacco Preparers and Tobacco Products (Bidi Makers, Snuff Makers and Chewing Tobacco Makers)", "job_role": "Bidi Checker"}
+{"code": "7516.1100", "sno": 364, "sector": "Tobacco Industry", "family_name": "Tobacco Preparers and Tobacco Products (Bidi Makers, Snuff Makers and Chewing Tobacco Makers)", "job_role": "Chewing Tobacco Maker"}
+{"code": "7522.0100", "sno": 157, "sector": "Construction", "family_name": "Cabinet Makers and Related Workers", "job_role": "Furniture Maker - Wood"}
+{"code": "7522.1400", "sno": 234, "sector": "Handicrafts & Carpets", "family_name": "Cabinet Makers and Related Workers", "job_role": "Toy Maker"}
+{"code": "7522.1600", "sno": 235, "sector": "Handicrafts & Carpets", "family_name": "Cabinet Makers and Related Workers", "job_role": "Picture Frame Maker"}
+{"code": "7522.1800", "sno": 158, "sector": "Construction", "family_name": "Cabinet Makers and Related Workers", "job_role": "Sports Goods Maker - Wood"}
+{"code": "7522.2000", "sno": 159, "sector": "Construction", "family_name": "Cabinet Makers and Related Workers", "job_role": "Wood Polisher"}
+{"code": "7523.9900", "sno": 377, "sector": "Wood & Carpentry", "family_name": "Wood Working Machine Tool Setters and Operators", "job_role": "Wood Working Machine Setters and Setter Operators, Others"}
+{"code": "7531.0100", "sno": 135, "sector": "Apparel", "family_name": "Tailors, Dressmakers, Furriers and Hatters", "job_role": "Tailor - General"}
+{"code": "7531.0700", "sno": 136, "sector": "Apparel", "family_name": "Tailors, Dressmakers, Furriers and Hatters", "job_role": "Hat Maker - General"}
+{"code": "7531.1000", "sno": 137, "sector": "Apparel", "family_name": "Tailors, Dressmakers, Furriers and Hatters", "job_role": "Wig Maker"}
+{"code": "7531.1200", "sno": 138, "sector": "Apparel", "family_name": "Tailors, Dressmakers, Furriers and Hatters", "job_role": "Tailor - Fur"}
+{"code": "7531.1300", "sno": 139, "sector": "Apparel", "family_name": "Tailors, Dressmakers, Furriers and Hatters", "job_role": "Pattern Maker - Fur"}
+{"code": "7531.1500", "sno": 140, "sector": "Apparel", "family_name": "Tailors, Dressmakers, Furriers and Hatters", "job_role": "Cutter - Fur"}
+{"code": "7532.0700", "sno": 141, "sector": "Apparel", "family_name": "Garment and Related Pattern Makers and Cutters", "job_role": "Cutter - Hand (Textile Product)"}
+{"code": "7532.1000", "sno": 142, "sector": "Apparel", "family_name": "Garment and Related Pattern Makers and Cutters", "job_role": "Cutter - Garment (Leather)"}
+{"code": "7532.1300", "sno": 143, "sector": "Apparel", "family_name": "Garment and Related Pattern Makers and Cutters", "job_role": "Cutter - Tent"}
+{"code": "7533.0100", "sno": 144, "sector": "Apparel", "family_name": "Sewing, Embroiderers and Related Workers", "job_role": "Sewer - Hand"}
+{"code": "7533.0201", "sno": 145, "sector": "Apparel", "family_name": "Sewing, Embroiderers and Related Workers", "job_role": "Hand Embroiderer"}
+{"code": "7533.0800", "sno": 146, "sector": "Apparel", "family_name": "Sewing, Embroiderers and Related Workers", "job_role": "Umbrella Maker"}
+{"code": "7533.1100", "sno": 147, "sector": "Apparel", "family_name": "Sewing, Embroiderers and Related Workers", "job_role": "Tailor, Tent (Machine)"}
+{"code": "7534.0100", "sno": 148, "sector": "Apparel", "family_name": "Upholsterers and Related Workers", "job_role": "Upholsterer - Furniture"}
+{"code": "7534.0300", "sno": 149, "sector": "Apparel", "family_name": "Upholsterers and Related Workers", "job_role": "Upholsterer - Vehicle"}
+{"code": "7534.0400", "sno": 150, "sector": "Apparel", "family_name": "Upholsterers and Related Workers", "job_role": "Cushion Maker"}
+{"code": "7535.1400", "sno": 253, "sector": "Leather Industry Works", "family_name": "Pelt Dressers, Tanners and Fellmongers", "job_role": "Dyer - Leather"}
+{"code": "7536.0100", "sno": 254, "sector": "Leather Industry Works", "family_name": "Shoemakers and Related Workers", "job_role": "Shoemaker"}
+{"code": "7536.0300", "sno": 255, "sector": "Leather Industry Works", "family_name": "Shoemakers and Related Workers", "job_role": "Shoe Repairer - Cobbler"}
+{"code": "7536.2700", "sno": 256, "sector": "Leather Industry Works", "family_name": "Shoemakers and Related Workers", "job_role": "Horn Comb Maker (Hand)"}
+{"code": "7542.0100", "sno": 259, "sector": "Mining", "family_name": "Shotfirers and Blasters", "job_role": "Shot Firer"}
+{"code": "7543.0302", "sno": 151, "sector": "Apparel", "family_name": "Product Graders and Testers (Excluding Food and Beverages)", "job_role": "In Line Checker"}
+{"code": "8111.0500", "sno": 260, "sector": "Mining", "family_name": "Miners and Quarriers", "job_role": "Pick Miners"}
+{"code": "8111.2200", "sno": 261, "sector": "Mining", "family_name": "Miners and Quarriers", "job_role": "Driller - Hand"}
+{"code": "8112.9900", "sno": 262, "sector": "Mining", "family_name": "Crusher Operator, Mineral", "job_role": "Mineral and Stone Processing Plant Operators, Other"}
+{"code": "8113.0300", "sno": 263, "sector": "Mining", "family_name": "Well Drillers and Borers and Related Workers", "job_role": "Mudman"}
+{"code": "8114.0100", "sno": 160, "sector": "Construction", "family_name": "Cement, Stone and Other Mineral Products Machine Operators", "job_role": "Polishing Machine Operator (Mosaic)"}
+{"code": "8114.0300", "sno": 161, "sector": "Construction", "family_name": "Cement, Stone and Other Mineral Products Machine Operators", "job_role": "Concrete Mixer Operator"}
+{"code": "8122.6700", "sno": 14, "sector": "Capital Goods & Manufacturing", "family_name": "Metal Finishing, Plating and Coating Machine Operators", "job_role": "Picker"}
+{"code": "8131.4200", "sno": 15, "sector": "Capital Goods & Manufacturing", "family_name": "Chemical Products Plant and Machine Operators", "job_role": "Box Making Machine Operator (Match)"}
+{"code": "8131.4300", "sno": 16, "sector": "Capital Goods & Manufacturing", "family_name": "Chemical Products Plant and Machine Operators", "job_role": "Box Filling Machine Operator (Match)"}
+{"code": "8131.6200", "sno": 17, "sector": "Capital Goods & Manufacturing", "family_name": "Chemical Products Plant and Machine Operators", "job_role": "Rubber Worker"}
+{"code": "8131.8800", "sno": 18, "sector": "Capital Goods & Manufacturing", "family_name": "Chemical Products Plant and Machine Operators", "job_role": "Agarbati Maker"}
+{"code": "8131.8900", "sno": 19, "sector": "Capital Goods & Manufacturing", "family_name": "Chemical Products Plant and Machine Operators", "job_role": "Pencil Maker"}
+{"code": "8132.9900", "sno": 334, "sector": "Printing", "family_name": "Photographic Products Machine Operators", "job_role": "Photographic Products Machine Operators, Other"}
+{"code": "8141.2400", "sno": 296, "sector": "Miscellaneous", "family_name": "Rubber Products Machine Operators", "job_role": "Rubber Stamp Maker"}
+{"code": "8142.1400", "sno": 20, "sector": "Capital Goods & Manufacturing", "family_name": "Plastic Products Machine Operators", "job_role": "Moulder, Hand (Plastic)"}
+{"code": "8143.0100", "sno": 21, "sector": "Capital Goods & Manufacturing", "family_name": "Paper Products Machine Operators", "job_role": "Cardboard Box Maker"}
+{"code": "8143.0200", "sno": 22, "sector": "Capital Goods & Manufacturing", "family_name": "Paper Products Machine Operators", "job_role": "Envelope Maker - Machine"}
+{"code": "8143.0300", "sno": 23, "sector": "Capital Goods & Manufacturing", "family_name": "Paper Products Machine Operators", "job_role": "Bag Maker - Machine"}
+{"code": "8143.0400", "sno": 24, "sector": "Capital Goods & Manufacturing", "family_name": "Paper Products Machine Operators", "job_role": "Flower Maker - Paper"}
+{"code": "8151.9900", "sno": 358, "sector": "Textile & Handloom", "family_name": "Fibre Preparing, Spinning and Winding Machine Operators", "job_role": "Fibre Preparing, Spinning and Winding Machine Operators, Other"}
+{"code": "8152.9900", "sno": 236, "sector": "Handicrafts & Carpets", "family_name": "Weaving and Knitting Machine Operators (Machine Carpet Weavers etc)", "job_role": "Weaving and Knitting Machine Operators, Other"}
+{"code": "8153.0101", "sno": 152, "sector": "Apparel", "family_name": "Sewing Machine Operators", "job_role": "Sewing Machine Operator"}
+{"code": "8154.1200", "sno": 359, "sector": "Textile & Handloom", "family_name": "Bleaching, Dyeing and Cleaning Machine Operators", "job_role": "Wool Dyer"}
+{"code": "8156.2601", "sno": 257, "sector": "Leather Industry Works", "family_name": "Shoe Making and Related Machine Operators", "job_role": "Helper/ Worker"}
+{"code": "8157.0100", "sno": 351, "sector": "Service", "family_name": "Laundry Machine Operators", "job_role": "Washing Machine Operator"}
+{"code": "8157.0401", "sno": 352, "sector": "Service", "family_name": "Laundry Machine Operators", "job_role": "Pressman"}
+{"code": "8160.0700", "sno": 201, "sector": "Food Industry", "family_name": "Food and Related Products Machine Operators", "job_role": "Miller - Food Grains"}
+{"code": "8160.1000", "sno": 202, "sector": "Food Industry", "family_name": "Food and Related Products Machine Operators", "job_role": "Flour Mill Operator"}
+{"code": "8160.2400", "sno": 203, "sector": "Food Industry", "family_name": "Food and Related Products Machine Operators", "job_role": "Fruit Press Operator (Food Canning and Preserving)"}
+{"code": "8160.3400", "sno": 204, "sector": "Food Industry", "family_name": "Food and Related Products Machine Operators", "job_role": "Crusher Operator - Sugarcane"}
+{"code": "8160.5700", "sno": 205, "sector": "Food Industry", "family_name": "Food and Related Products Machine Operators", "job_role": "Tea Vendor"}
+{"code": "8160.7500", "sno": 206, "sector": "Food Industry", "family_name": "Food and Related Products Machine Operators", "job_role": "Pasteuriser, Brewery"}
+{"code": "8172.9900", "sno": 378, "sector": "Wood & Carpentry", "family_name": "Wood Processing Plant Operators", "job_role": "Wood Processing Plant Operators and Related Workers, Other"}
+{"code": "8181.1700", "sno": 211, "sector": "Glass & Ceramics", "family_name": "Glass and Ceramics Plant Operators and workers", "job_role": "Kilnman, Brick and Tile"}
+{"code": "8189.0100", "sno": 208, "sector": "Gem & Jewellery", "family_name": "Gem and Jewellery Machine Operators (Artisans and Workers)", "job_role": "Gem Grinder, Machine"}
+{"code": "8189.0200", "sno": 209, "sector": "Gem & Jewellery", "family_name": "Gem and Jewellery Machine Operators (Artisans and Workers)", "job_role": "Gem Polisher, Machine"}
+{"code": "8212.0400", "sno": 191, "sector": "Electronics & HW", "family_name": "Electrical and Electronic Equipment Assemblers", "job_role": "Assembler, Electrical Accessories"}
+{"code": "8321.0101", "sno": 81, "sector": "Automobile & Transportation", "family_name": "Motorcycle Drivers", "job_role": "Auto Rickshaw Driver"}
+{"code": "8322.0100", "sno": 82, "sector": "Automobile & Transportation", "family_name": "Car, Taxi and Van Drivers", "job_role": "Driver - Car"}
+{"code": "8322.0201", "sno": 83, "sector": "Automobile & Transportation", "family_name": "Car, Taxi and Van Drivers", "job_role": "Taxi Driver"}
+{"code": "8322.0301", "sno": 84, "sector": "Automobile & Transportation", "family_name": "Car, Taxi and Van Drivers", "job_role": "Ambulance Driver"}
+{"code": "8331.0300", "sno": 85, "sector": "Automobile & Transportation", "family_name": "Bus and Tram Drivers", "job_role": "Driver - Bus"}
+{"code": "8331.0400", "sno": 86, "sector": "Automobile & Transportation", "family_name": "Bus and Tram Drivers", "job_role": "Driver - Fire Brigade Vehicles"}
+{"code": "8332.0100", "sno": 87, "sector": "Automobile & Transportation", "family_name": "Heavy Truck and Lorry Drivers", "job_role": "Driver - Truck"}
+{"code": "8341.0101", "sno": 130, "sector": "Agriculture", "family_name": "Mobile Farm and Forestry Plant Operators", "job_role": "Tractor Operator"}
+{"code": "8341.0200", "sno": 131, "sector": "Agriculture", "family_name": "Mobile Farm and Forestry Plant Operators", "job_role": "Farm Machines Operator"}
+{"code": "8341.0300", "sno": 88, "sector": "Automobile & Transportation", "family_name": "Mobile Farm and Forestry Plant Operators", "job_role": "Tractor Driver"}
+{"code": "8342.0101", "sno": 162, "sector": "Construction", "family_name": "Earth Moving and Related Plant Operators", "job_role": "Bulldozer Operator"}
+{"code": "8342.0301", "sno": 163, "sector": "Construction", "family_name": "Earth Moving and Related Plant Operators", "job_role": "Loader Operator"}
+{"code": "8342.0501", "sno": 164, "sector": "Construction", "family_name": "Earth Moving and Related Plant Operators", "job_role": "Excavator Operator"}
+{"code": "8343.0700", "sno": 264, "sector": "Mining", "family_name": "Crane, Hoist and Related Plant Operators", "job_role": "Overhead Crane Operator"}
+{"code": "8343.1800", "sno": 265, "sector": "Mining", "family_name": "Crane, Hoist and Related Plant Operators", "job_role": "Liftman"}
+{"code": "8344.9900", "sno": 89, "sector": "Automobile & Transportation", "family_name": "Lifting Truck Operators", "job_role": "Lift Truck Operator, Other"}
+{"code": "8350.0600", "sno": 297, "sector": "Miscellaneous", "family_name": "Ships? Deck Crews and Related Workers", "job_role": "Boat Rower"}
+{"code": "9111.9900", "sno": 171, "sector": "Domestic and Household Workers", "family_name": "Domestic Cleaners and Helpers", "job_role": "Domestic and Related Helpers, Cleaners and Launderers, Other"}
+{"code": "9112.9900", "sno": 325, "sector": "Office Administration & Facility Management", "family_name": "Cleaners and Helpers in Offices, Hotels and Other Establishments", "job_role": "Helpers and Cleaners in Offices, Hotels and Other Establishments, Other"}
+{"code": "9121.0200", "sno": 353, "sector": "Service", "family_name": "Hand Launderers and Pressers", "job_role": "Laundary Workers (Marker - Sorter)"}
+{"code": "9121.0300", "sno": 354, "sector": "Service", "family_name": "Hand Launderers and Pressers", "job_role": "Dry Cleaner - Hand"}
+{"code": "9121.0500", "sno": 355, "sector": "Service", "family_name": "Hand Launderers and Pressers", "job_role": "Rug Cleaner"}
+{"code": "9121.0600", "sno": 356, "sector": "Service", "family_name": "Hand Launderers and Pressers", "job_role": "Presser - Hand"}
+{"code": "9122.0201", "sno": 90, "sector": "Automobile & Transportation", "family_name": "Vehicle Cleaners", "job_role": "Washer"}
+{"code": "9122.0301", "sno": 91, "sector": "Automobile & Transportation", "family_name": "Vehicle Cleaners", "job_role": "Driving Assistant/ Cleaner/ Helper"}
+{"code": "9211.0100", "sno": 132, "sector": "Agriculture", "family_name": "Crop Farm Labourers", "job_role": "Ploughman"}
+{"code": "9211.0200", "sno": 133, "sector": "Agriculture", "family_name": "Crop Farm Labourers", "job_role": "Labourer - Agricultural"}
+{"code": "9215.0100", "sno": 134, "sector": "Agriculture", "family_name": "Forestry Labourers", "job_role": "Labourer - Plantation"}
+{"code": "9311.0100", "sno": 266, "sector": "Mining", "family_name": "Mining and Quarrying Labourers", "job_role": "Mines, Quarrymen, Related Workers"}
+{"code": "9313.0201", "sno": 165, "sector": "Construction", "family_name": "Building Construction Workers", "job_role": "Bar Bender & Fixer"}
+{"code": "9313.0301", "sno": 166, "sector": "Construction", "family_name": "Building Construction Workers", "job_role": "Helper Mason"}
+{"code": "9313.0501", "sno": 167, "sector": "Construction", "family_name": "Building Construction Workers", "job_role": "Helper Electrician"}
+{"code": "9321.0101", "sno": 298, "sector": "Miscellaneous", "family_name": "Hand Packers", "job_role": "Packer"}
+{"code": "9321.0205", "sno": 210, "sector": "Gem & Jewellery", "family_name": "Hand Packers", "job_role": "Tagger and Labeller"}
+{"code": "9329.0300", "sno": 25, "sector": "Capital Goods & Manufacturing", "family_name": "Manufacturing Labourers Not Elsewhere Classified", "job_role": "Salt Reclamation Worker"}
+{"code": "9329.0701", "sno": 26, "sector": "Capital Goods & Manufacturing", "family_name": "Manufacturing Labourers Not Elsewhere Classified", "job_role": "Accessory Fitter"}
+{"code": "9331.0100", "sno": 92, "sector": "Automobile & Transportation", "family_name": "Hand and Pedal Vehicle Drivers (Cycle Rickshaw and Cart Puller)", "job_role": "Driver - Cycle Rikshaw"}
+{"code": "9332.0100", "sno": 93, "sector": "Automobile & Transportation", "family_name": "Drivers of Animal-Drawn Vehicles and Machinery", "job_role": "Horse Carriage Driver"}
+{"code": "9332.0200", "sno": 94, "sector": "Automobile & Transportation", "family_name": "Drivers of Animal-Drawn Vehicles and Machinery (bulluck cart, horse carriage etc.)", "job_role": "Cart Driver"}
+{"code": "9332.0500", "sno": 95, "sector": "Automobile & Transportation", "family_name": "Drivers of Animal-Drawn Vehicles and Machinery (bulluck cart, horse carriage etc.)", "job_role": "Supervisor, Animal-Drawn and Manually Operated Transport Equipment"}
+{"code": "9333.0100", "sno": 299, "sector": "Miscellaneous", "family_name": "Freight Handlers", "job_role": "Loader and Unloader"}
+{"code": "9412.0100", "sno": 376, "sector": "Tourism & Hospitality", "family_name": "Kitchen Helpers", "job_role": "Kitchen Helper"}
+{"code": "9510.0100", "sno": 300, "sector": "Miscellaneous", "family_name": "Street and Related Service Workers", "job_role": "Boot Polisher"}
+{"code": "9520.0100", "sno": 301, "sector": "Miscellaneous", "family_name": "Street Vendors (Food and Excluding Food)", "job_role": "Hawker"}
+{"code": "9520.9900", "sno": 302, "sector": "Miscellaneous", "family_name": "Street Vendors (Food and Excluding Food)", "job_role": "Street Vendors, Non-Food Products, Other"}
+{"code": "9611.0100", "sno": 303, "sector": "Miscellaneous", "family_name": "Garbage and Recycling Collectors", "job_role": "Garbage Collector"}
+{"code": "9613.0300", "sno": 304, "sector": "Miscellaneous", "family_name": "Sweepers and Related Labourers", "job_role": "Sweeper"}
+{"code": "9621.0400", "sno": 305, "sector": "Miscellaneous", "family_name": "Messengers, Package Deliverers & Luggage Porters", "job_role": "Bellboy (Hotel & Restaurant)"}
+{"code": "9621.0501", "sno": 306, "sector": "Miscellaneous", "family_name": "Messengers, Package Deliverers & Luggage Porters", "job_role": "Tyre Inflation Attendant"}
+{"code": "9621.0900", "sno": 307, "sector": "Miscellaneous", "family_name": "Messengers, Package Deliverers & Luggage Porters", "job_role": "Sorter - Mail"}
+{"code": "9621.9900", "sno": 308, "sector": "Miscellaneous", "family_name": "Messengers, Package Deliverers & Luggage Porters", "job_role": "Messengers, Package Deliverers and Luggage Porters, Other"}
+{"code": "9623.0300", "sno": 309, "sector": "Miscellaneous", "family_name": "Meter Readers and Vending Machine Collectors", "job_role": "Meter Reader"}
+{"code": "9623.0501", "sno": 310, "sector": "Miscellaneous", "family_name": "Meter Readers and Vending Machine Collectors", "job_role": "Tyre Inflation Attendant"}

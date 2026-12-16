@@ -3,7 +3,7 @@ export
 
 PY ?= .venv/bin/python
 
-.PHONY: setup smoke titles parse ingest evalsets e3 index cache gate calibrate eval readme web run image test audit lock check-live
+.PHONY: setup smoke titles parse eshram ingest evalsets e3 index cache gate calibrate eval readme web run image test audit lock check-live
 
 setup:
 	python3.12 -m venv .venv && .venv/bin/pip install -e ".[build,test]"
@@ -13,6 +13,8 @@ titles:
 	$(PY) -m pipeline.scrape_titles
 parse:
 	$(PY) -m pipeline.fetch_pdfs && $(PY) -m pipeline.parse_descriptions
+eshram:
+	$(PY) -m pipeline.parse_eshram
 ingest:
 	$(PY) -m pipeline.build_records && $(PY) -m pipeline.build_texts && $(PY) -m pipeline.build_gate
 evalsets:

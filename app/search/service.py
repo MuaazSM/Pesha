@@ -149,7 +149,13 @@ class SearchService:
         return {"code": occ["code"], "title": occ["title"],
                 "dense": round(float(occ_scores[i]), 4) if with_dense else None,
                 "has_description": bool(occ.get("description")),
-                "is_catchall": bool(occ.get("is_catchall"))}
+                "is_catchall": bool(occ.get("is_catchall")),
+                "eshram": self._eshram(occ["code"])}
+
+    def _eshram(self, code: str) -> dict | None:
+        """Display only: the e-Shram job role and sector listed for this code; never used in ranking."""
+        role = self.index.eshram.get(code)
+        return dict(role) if role else None
 
     def _response(self, query: dict, state: str, source: str, results: list[dict], keyword: list[dict] | None,
                   embed_ms: int, search_ms: int, start: float) -> dict:

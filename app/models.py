@@ -37,12 +37,18 @@ class Score(BaseModel):
     rrf: float | None
 
 
+class EshramRole(BaseModel):
+    job_role: str
+    sector: str
+
+
 class OccupationHit(BaseModel):
     code: str
     title: str
     dense: float | None
     has_description: bool
     is_catchall: bool
+    eshram: EshramRole | None = None
 
 
 class Evidence(BaseModel):

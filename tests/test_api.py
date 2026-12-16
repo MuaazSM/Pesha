@@ -50,7 +50,8 @@ def test_ok_puts_the_matching_family_first(client):
                                        "score", "dense_rank", "bm25_rank", "occupations", "n_occupations",
                                        "is_catchall", "evidence"}
     assert set(body["results"][0]["evidence"]) == {"view", "text"}
-    assert set(body["results"][0]["occupations"][0]) == {"code", "title", "dense", "has_description", "is_catchall"}
+    assert set(body["results"][0]["occupations"][0]) == {"code", "title", "dense", "has_description", "is_catchall",
+                                                              "eshram"}
     assert set(body["timing_ms"]) == {"embed", "search", "total"}
 
 

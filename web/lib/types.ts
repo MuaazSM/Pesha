@@ -33,6 +33,8 @@ export interface OccupationHit {
   has_description: boolean;
   /** Always sent by /api/search; optional here because the Browse page builds hits without it. */
   is_catchall?: boolean;
+  /** The e-Shram job role and sector listed for this code (lowest S.No), or null when e-Shram lists none. */
+  eshram?: { job_role: string; sector: string } | null;
 }
 
 export type EvidenceView = "title" | "desc" | "family" | "hi" | "keyword";
