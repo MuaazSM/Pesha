@@ -5,13 +5,14 @@ import dataclasses
 import json
 import shutil
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
 from app.settings import get_settings, reset_settings
 from app.state import build_runtime, get_runtime
-from tests.conftest import FIXTURES
+from tests.conftest import FIXTURES, StubEmbedder
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data:; font-src 'self'; connect-src 'self'")
@@ -47,7 +48,8 @@ def test_ok_puts_the_matching_family_first(client):
     assert set(body) == {"query", "state", "notice", "banners", "embed_source", "results", "keyword_results", "timing_ms"}
     assert set(body["results"][0]) == {"rank", "family_code", "family_title", "division_code", "division_title",
                                        "score", "dense_rank", "bm25_rank", "occupations", "n_occupations",
-                                       "is_catchall"}
+                                       "is_catchall", "evidence"}
+    assert set(body["results"][0]["evidence"]) == {"view", "text"}
     assert set(body["results"][0]["occupations"][0]) == {"code", "title", "dense", "has_description", "is_catchall"}
     assert set(body["timing_ms"]) == {"embed", "search", "total"}
 
@@ -200,3 +202,74 @@ def test_catchall_flags_follow_the_title_rules(tmp_path, monkeypatch, stub_embed
     finally:
         app.dependency_overrides.clear()
         reset_settings()
+
+
+LONG_TITLE_TEXT = "Brick Mason. " + "A very long stored text that is cut at ninety characters and nothing more. " * 3
+
+
+def test_evidence_is_the_first_90_characters_of_the_best_row(tmp_path, monkeypatch, stub_embedder):
+    root = tmp_path / "root"
+    shutil.copytree(FIXTURES, root)
+    path = root / "index" / "texts.jsonl"
+    rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+    assert rows[0]["target"] == "9001.0100" and rows[0]["view"] == "title"
+    rows[0]["text"] = LONG_TITLE_TEXT
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    monkeypatch.setenv("NCO_DATA_ROOT", str(root))
+    reset_settings()
+    client = make_client(build_runtime(get_settings(), api=stub_embedder))
+    try:
+        body = post(client, "occ:9001.0100").json()
+        compared = post(client, "brick mason", compare=True).json()
+    finally:
+        app.dependency_overrides.clear()
+    assert body["results"][0]["family_code"] == "9001"
+    assert body["results"][0]["evidence"] == {"view": "title", "text": LONG_TITLE_TEXT[:90]}
+    assert len(body["results"][0]["evidence"]["text"]) == 90
+    # the keyword column is BM25 only, whatever the dense view says
+    assert compared["keyword_results"][0]["evidence"] == {"view": "keyword", "text": "Brick Mason"}
+
+
+def test_evidence_short_text_is_shown_whole(client):
+    body = post(client, "occ:9003.0200").json()
+    assert body["results"][0]["evidence"] == {"view": "title", "text": "Harvest Picker. Fixture Farm Labourers."}
+    for card in body["results"]:
+        assert card["evidence"]["view"] in {"title", "desc", "family", "hi"}
+        assert 0 < len(card["evidence"]["text"]) <= 90
+
+
+def test_evidence_is_keyword_when_there_is_no_vector(monkeypatch):
+    monkeypatch.setenv("EMBED_BACKEND", "none")
+    reset_settings()
+    client = make_client(build_runtime(get_settings()))
+    try:
+        body = post(client, "brick mason").json()
+    finally:
+        app.dependency_overrides.clear()
+    assert body["state"] == "degraded"
+    assert body["results"][0]["family_code"] == "9001"
+    assert body["results"][0]["evidence"] == {"view": "keyword", "text": "Brick Mason"}
+
+
+class HindiRowEmbedder(StubEmbedder):
+    """Answers every query with the vector of the fixture's Hindi family-name row."""
+
+    def __init__(self):
+        super().__init__()
+        meta = [json.loads(x) for x in (FIXTURES / "index" / "vector_meta.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.row = next(m["row"] for m in meta if m["view"] == "hi")
+        self.vector = np.load(FIXTURES / "index" / "vectors.f16.npy").astype(np.float32)[self.row]
+
+    def embed(self, texts, instruction):
+        return np.tile(self.vector, (len(texts), 1))
+
+
+def test_family_hit_through_a_hindi_row_reports_hi():
+    client = make_client(build_runtime(get_settings(), api=HindiRowEmbedder()))
+    try:
+        body = post(client, "anything at all").json()
+    finally:
+        app.dependency_overrides.clear()
+    first = body["results"][0]
+    assert first["family_code"] == "9001"
+    assert first["evidence"] == {"view": "hi", "text": "राजमिस्त्री"}

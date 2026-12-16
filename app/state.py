@@ -50,6 +50,17 @@ class Index:
             [self.occ_index[m["target"]] if m["level"] == "occupation" else -1 for m in meta], dtype=np.int64)
         self.in_eval = np.asarray([bool(m["in_eval"]) for m in meta], dtype=bool)
 
+        # Stored text and view per row (row i is line i of texts.jsonl), for the evidence line (PRD §3 A5).
+        texts = _read_jsonl(root / "index" / "texts.jsonl")
+        if len(texts) != len(meta) or any(t["text_sha1"] != m["text_sha1"] for t, m in zip(texts, meta)):
+            raise ValueError("index: texts.jsonl does not line up with vector_meta.jsonl")
+        self.row_text: list[str] = [t["text"] for t in texts]
+        self.row_view: list[str] = [m["view"] for m in meta]
+        family_rows: list[list[int]] = [[] for _ in self.families]
+        for row, fam in enumerate(self.row_family):
+            family_rows[int(fam)].append(row)
+        self.family_rows = [np.asarray(r, dtype=np.int64) for r in family_rows]
+
         self.bm25 = BM25Family(
             [occupation_doc(o) for o in self.occupations],
             [self.family_index[o["family_code"]] for o in self.occupations],

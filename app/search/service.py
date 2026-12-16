@@ -14,6 +14,7 @@ from pipeline.build_records import is_catchall  # the one title rule (PRD §3 A4
 
 NOTICES = {"low": "MSG_LOW", "degraded": "MSG_DEGRADED", "loading": "MSG_LOADING", "empty": "MSG_EMPTY"}
 MEASURED_SCRIPTS = ("latin", "devanagari")
+EVIDENCE_CHARS = 90  # the evidence line shows the first 90 characters of the stored text (PRD §3 A5)
 
 
 def _ms(start: float, end: float) -> int:
@@ -75,14 +76,16 @@ class SearchService:
         ix = self.index
         dense_fam = family_dense(ix.V, ix.row_family, vector)
         occ_dense = occupation_dense(ix.V, ix.row_occ, vector, len(ix.occupations))
-        results = self._cards(self._fuse(dense_fam, bm25_fam), occ_dense, dense_fam, dense_fam, bm25_fam)
+        results = self._cards(self._fuse(dense_fam, bm25_fam), occ_dense, dense_fam, dense_fam, bm25_fam,
+                              row_sims=ix.V @ vector)
         return dense_fam, results
 
     def _keyword_results(self, doc_scores: np.ndarray, bm25_fam: np.ndarray) -> list[dict]:
         return self._cards(self._fuse(None, bm25_fam), doc_scores, None, None, bm25_fam)
 
     def _cards(self, fused: list[tuple[int, float]], occ_scores: np.ndarray, dense_scores: np.ndarray | None,
-               dense_for_rank: np.ndarray | None, bm25_fam: np.ndarray) -> list[dict]:
+               dense_for_rank: np.ndarray | None, bm25_fam: np.ndarray,
+               row_sims: np.ndarray | None = None) -> list[dict]:
         s, ix = self.settings, self.index
         dense_ranks = fuse_mod.ranks(dense_for_rank, top_n=s.top_n) if dense_for_rank is not None else {}
         bm25_ranks = fuse_mod.ranks(bm25_fam, True, top_n=s.top_n)
@@ -104,8 +107,19 @@ class SearchService:
                                 for i in members[: s.k_occupations]],
                 "n_occupations": len(members),
                 "is_catchall": self.family_catchall[f],
+                "evidence": self._evidence(f, row_sims, members[0] if members else None),
             })
         return cards
+
+    def _evidence(self, f: int, row_sims: np.ndarray | None, best_occ: int | None) -> dict:
+        """Display only: the stored text of the family's best dense row, or the best-matching occupation title."""
+        ix = self.index
+        if row_sims is not None:
+            rows = ix.family_rows[f]
+            row = int(rows[int(np.argmax(row_sims[rows]))])
+            return {"view": ix.row_view[row], "text": ix.row_text[row][:EVIDENCE_CHARS]}
+        title = ix.occupations[best_occ]["title"] if best_occ is not None else ""
+        return {"view": "keyword", "text": title}
 
     def _occupation(self, i: int, occ_scores: np.ndarray, with_dense: bool) -> dict:
         occ = self.index.occupations[i]

@@ -30,6 +30,14 @@ export interface OccupationHit {
   is_catchall?: boolean;
 }
 
+export type EvidenceView = "title" | "desc" | "family" | "hi" | "keyword";
+
+/** Which stored text matched (A5): the first 90 characters of the best row, or the matched occupation title. */
+export interface Evidence {
+  view: EvidenceView;
+  text: string;
+}
+
 export interface FamilyResult {
   rank: number;
   family_code: string;
@@ -42,6 +50,7 @@ export interface FamilyResult {
   occupations: OccupationHit[];
   n_occupations: number;
   is_catchall: boolean;
+  evidence: Evidence;
 }
 
 export interface Timing {

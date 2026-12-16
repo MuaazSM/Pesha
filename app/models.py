@@ -45,6 +45,11 @@ class OccupationHit(BaseModel):
     is_catchall: bool
 
 
+class Evidence(BaseModel):
+    view: str  # title | desc | family | hi | keyword
+    text: str
+
+
 class FamilyResult(BaseModel):
     rank: int
     family_code: str
@@ -57,6 +62,7 @@ class FamilyResult(BaseModel):
     occupations: list[OccupationHit]
     n_occupations: int
     is_catchall: bool
+    evidence: Evidence
 
 
 class Timing(BaseModel):
