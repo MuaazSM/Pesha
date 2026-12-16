@@ -63,7 +63,7 @@ export function useI18n(): I18n {
   return useContext(I18nContext);
 }
 
-/** `lang` attribute for text a person typed or an example query: Devanagari is "hi", other text "en". */
-export function textLang(text: string): Lang | undefined {
+/** `lang` attribute for text a person typed or an example query: the Indian script it uses, otherwise "en". */
+export function textLang(text: string): string | undefined {
   return langOf(text) ?? (text.trim() ? "en" : undefined);
 }

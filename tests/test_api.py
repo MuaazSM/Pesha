@@ -84,7 +84,9 @@ def test_compare_returns_keyword_results(client):
 
 
 def test_unmeasured_script_banner(client):
-    assert post(client, "வேலை செய்பவர்").json()["banners"] == ["MSG_UNMEASURED"]
+    # Sinhala is not among the measured scripts; Tamil is, since S2 (17 Dec).
+    assert post(client, "වැඩ කරන්නා").json()["banners"] == ["MSG_UNMEASURED"]
+    assert post(client, "வேலை செய்பவர்").json()["banners"] == []
     assert post(client, "brick mason").json()["banners"] == []
     assert post(client, "राजमिस्त्री").json()["banners"] == []
 

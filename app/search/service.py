@@ -13,7 +13,9 @@ from app.settings import Settings
 from pipeline.build_records import is_catchall  # the one title rule (PRD §3 A4); stdlib-only module
 
 NOTICES = {"low": "MSG_LOW", "degraded": "MSG_DEGRADED", "loading": "MSG_LOADING", "empty": "MSG_EMPTY"}
-MEASURED_SCRIPTS = ("latin", "devanagari")
+# Scripts with measured accuracy: the gate and S1 (latin, devanagari) and S2 (one Indian script each; AI-written).
+MEASURED_SCRIPTS = ("latin", "devanagari", "bengali", "gurmukhi", "gujarati", "odia", "tamil", "telugu", "kannada",
+                    "malayalam", "arabic")
 EVIDENCE_CHARS = 90  # the evidence line shows the first 90 characters of the stored text (PRD §3 A5)
 
 
@@ -36,17 +38,38 @@ class SearchService:
 
     def search(self, q: str, compare: bool = False) -> dict:
         start = time.perf_counter()
-        norm = normalize(q, self.settings.max_query_chars)
-        script = detect_script(norm)
-        query = {"raw": q, "normalized": norm, "script": script}
-        if not query_ok(norm):
-            return self._response(query, "empty", "none", [], None, 0, 0, start)
-
+        query = self._query(q)
+        if not query_ok(query["normalized"]):
+            return self._empty(query, start)
         embed_start = time.perf_counter()
-        vector, source = self.chain.embed_query(norm)
-        embed_end = time.perf_counter()
+        vector, source = self.chain.embed_query(query["normalized"])
+        return self._ranked(query, vector, source, compare, start, embed_start)
 
-        doc_scores, bm25_fam = self._bm25(tokens(norm))
+    def search_many(self, lines: list[str]) -> list[dict]:
+        """One /api/search response per line, ranked by the same function; every cache miss is embedded in one pass."""
+        start = time.perf_counter()
+        queries = [self._query(q) for q in lines]
+        todo = [i for i, query in enumerate(queries) if query_ok(query["normalized"])]
+        embed_start = time.perf_counter()
+        embedded = self.chain.embed_queries([queries[i]["normalized"] for i in todo]) if todo else []
+        answers: list[dict | None] = [None] * len(queries)
+        for i, (vector, source) in zip(todo, embedded):
+            answers[i] = self._ranked(queries[i], vector, source, False, start, embed_start)
+        return [answer if answer is not None else self._empty(query, start)
+                for answer, query in zip(answers, queries)]
+
+    def _query(self, q: str) -> dict:
+        norm = normalize(q, self.settings.max_query_chars)
+        return {"raw": q, "normalized": norm, "script": detect_script(norm)}
+
+    def _empty(self, query: dict, start: float) -> dict:
+        return self._response(query, "empty", "none", [], None, 0, 0, start)
+
+    def _ranked(self, query: dict, vector: np.ndarray | None, source: str, compare: bool,
+                start: float, embed_start: float) -> dict:
+        """Dense + BM25, weighted RRF and the state for one normalised query and its vector (or none)."""
+        embed_end = time.perf_counter()
+        doc_scores, bm25_fam = self._bm25(tokens(query["normalized"]))
         if vector is None:
             keyword = self._keyword_results(doc_scores, bm25_fam)
             state = fuse_mod.state(True, None, self.settings.t_low, bool(self.chain.loading))
