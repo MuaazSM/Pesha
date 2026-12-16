@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { occupation as fetchOccupation } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import type { OccupationHit, OccupationRecord } from "@/lib/types";
+import type { OccupationHit, OccupationRecord, QualificationPack } from "@/lib/types";
 import { OccupationCode } from "./Code";
 import { CheckIcon, ChevronIcon, CopyIcon } from "./Icons";
 import styles from "./OccupationRow.module.css";
@@ -20,6 +20,13 @@ function slipHref(code: string, q: string): string {
 /** The `q` of the page the row is on (the search box text), read when the slip link is used. */
 function currentQuery(): string {
   return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
+/** The values of one pack as published, in the order reference, name, level; a missing level is left out. */
+function packLine(pack: QualificationPack): string {
+  return [pack.qp_nos_reference, pack.qp_nos_name, pack.nsqf_level]
+    .filter((value): value is string => Boolean(value))
+    .join(" · ");
 }
 
 /** One occupation: code, official title, Copy code, Print slip, and (if a description exists) an expand control. */
@@ -119,6 +126,18 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
                 <p className={styles.description} lang="en">
                   {record.description}
                 </p>
+                {record.qp.length > 0 && (
+                  <section className={styles.packs}>
+                    <h4 className={styles.packsHead}>{t("QP_HEAD")}</h4>
+                    <ul className={styles.packList}>
+                      {record.qp.map((pack, index) => (
+                        <li key={index} lang="en">
+                          {packLine(pack)}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
                 <p className={styles.source}>{t("SRC_LINE")}</p>
               </>
             )}

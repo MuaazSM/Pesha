@@ -70,6 +70,13 @@ export interface SearchResponse {
   timing_ms: Timing;
 }
 
+/** One qualification pack as published; `nsqf_level` is absent when the source left it blank. */
+export interface QualificationPack {
+  qp_nos_reference: string;
+  qp_nos_name: string;
+  nsqf_level?: string;
+}
+
 /** GET /api/occupation/{code}: the occupation record (App. A) plus its family's description. */
 export interface OccupationRecord {
   code: string;
@@ -82,7 +89,7 @@ export interface OccupationRecord {
   family_code: string;
   family_title: string;
   description: string;
-  qp: unknown[];
+  qp: QualificationPack[];
   is_catchall: boolean;
   family_description: string;
 }
