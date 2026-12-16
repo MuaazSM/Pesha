@@ -7,6 +7,8 @@ it. Titles are kept as published. Columns: `title,nco2004,nco1968`.
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -93,6 +95,11 @@ def main() -> int:
         print(f"no index entries parsed from {pdf_path}", file=sys.stderr)
         return 1
     write_csv(root / "data" / "raw" / "index2004.csv", rows)
+    stats = {"pdf_sha256": hashlib.sha256(pdf_path.read_bytes()).hexdigest(), "entries_parsed": len(parsed),
+             "dropped_title_with_digit": len(parsed) - len(rows), "entries_kept": len(rows)}
+    out = root / "reports" / "index2004_parse.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"index2004 rows: {len(rows)} (dropped {len(parsed) - len(rows)} whose title contains a digit: "
           "codes printed with stray spaces were not recognised there, so two entries ran together)")
     return 0

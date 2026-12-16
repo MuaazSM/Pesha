@@ -7,6 +7,8 @@ no CSV is written and the run exits non-zero: nothing is transliterated or repai
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -122,6 +124,17 @@ def write_csv(rows: list[Row], dest: Path) -> None:
             writer.writerow([row.code, row.name_hi, row.sector, SOURCE_URL])
 
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_check(root: Path, result: dict) -> None:
+    """The T6 outcome, committed so the README can cite it (reports/hindi_check.json)."""
+    out = root / "reports" / "hindi_check.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     root = get_settings().data_root
     pdf_path = root / "data" / "raw" / PDF_NAME
@@ -138,6 +151,10 @@ def main() -> int:
           f"Devanagari code points in all text={devanagari_total}")
     print("dropped: " + ", ".join(f"{k}={v}" for k, v in drops.items()))
     print(f"conflicts (same code, different name; first kept)={conflicts}")
+    passed = bool(rows) and share >= T6_SHARE and has_word
+    write_check(root, {"source": SOURCE_URL, "pdf_sha256": sha256(pdf_path), "devanagari_code_points": devanagari_total,
+                       "hindi_part_rows": len(rows), "t6_share": round(share, 4), "t6_word_present": has_word,
+                       "t6_passed": passed})
     if not rows or share < T6_SHARE or not has_word:
         print("T6 FAILED: the Hindi text is not real Unicode; no CSV written (OQ2: E1 and the hi view are dropped)")
         return 1
