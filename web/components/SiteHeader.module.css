@@ -5,17 +5,19 @@
 
 .inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-4);
+  gap: var(--s-2) var(--s-4);
   padding-top: var(--s-4);
   padding-bottom: var(--s-4);
 }
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-5);
+  gap: 0 var(--s-5);
   font-size: var(--small-size);
   line-height: var(--small-lh);
   font-weight: 500;
@@ -25,6 +27,29 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch);
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-5);
+}
+
+.pages a[aria-current="page"] {
+  color: var(--indigo-900);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--marigold-500);
+}
+
+@media (max-width: 719px) {
+  .nav,
+  .pages {
+    gap: 0 var(--s-4);
+  }
 }
 
 /* Devanagari type scale (design tokens, Devanagari column) */

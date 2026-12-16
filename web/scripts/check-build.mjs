@@ -78,10 +78,12 @@ test("the built pages exist", () => {
   assert.ok(existsSync(join(OUT, "search", "index.html")), "out/search/index.html is missing");
   assert.ok(existsSync(join(OUT, "slip", "index.html")), "out/slip/index.html is missing");
   assert.ok(existsSync(join(OUT, "browse", "index.html")), "out/browse/index.html is missing");
+  assert.ok(existsSync(join(OUT, "batch", "index.html")), "out/batch/index.html is missing");
 });
 
 test("both pages switch off browser translation", () => {
-  for (const page of ["index.html", join("search", "index.html"), join("slip", "index.html"), join("browse", "index.html")]) {
+  for (const page of ["index.html", join("search", "index.html"), join("slip", "index.html"), join("browse", "index.html"),
+    join("batch", "index.html")]) {
     const html = read(join(OUT, page));
     assert.match(html, /<html[^>]*\blang="en"/, `${page}: <html lang="en"> missing`);
     assert.match(html, /<html[^>]*\btranslate="no"/, `${page}: translate="no" missing`);
@@ -97,6 +99,8 @@ test("the built search page switches off spell-checking", () => {
   assert.match(html, /autocapitalize="off"/i, "search page: autocapitalize=\"off\" missing");
   const landing = read(join(OUT, "index.html"));
   assert.match(landing, /spellcheck="false"/i, "landing page: spellcheck=\"false\" missing");
+  const batch = read(join(OUT, "batch", "index.html"));
+  assert.match(batch, /spellcheck="false"/i, "batch page: spellcheck=\"false\" missing");
 });
 
 test("no file in out/ points to another host, except the README and repository links", () => {

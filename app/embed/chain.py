@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import dataclasses
 import logging
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 
@@ -52,15 +52,47 @@ class EmbedChain:
         if vector is not None:
             return vector, "cache"
         if self.api is not None:
-            vector = self._from_api(text)
-            if vector is not None:
-                return vector, "api"
+            matrix = self._from_api([text])
+            if matrix is not None:
+                return matrix[0], "api"
         return None, "none"
 
-    def _from_api(self, text: str) -> np.ndarray | None:
+    def embed_queries(self, texts: Sequence[str]) -> list[tuple[np.ndarray | None, str]]:
+        """Many live queries at once (still C2): cache first, then every miss through the API in batches.
+
+        Identical texts are embedded once. Batches hold `settings.batch` texts and get the same retry policy
+        as one query. After a batch fails, the remaining misses are not sent: the API is treated as down for
+        this request and those texts are answered without a vector, like a single failed query.
+        """
+        out: list[tuple[np.ndarray | None, str]] = [(None, "none")] * len(texts)
+        misses: dict[str, list[int]] = {}
+        for position, text in enumerate(texts):
+            vector = self.cache.get(text, self.settings.q_instr)
+            if vector is not None:
+                out[position] = (vector, "cache")
+            else:
+                misses.setdefault(text, []).append(position)
+        if self.api is None or not misses:
+            return out
+        unique = list(misses)
+        size = max(1, int(self.settings.batch))
+        for start in range(0, len(unique), size):
+            chunk = unique[start:start + size]
+            matrix = self._from_api(chunk)
+            if matrix is None:
+                break
+            for row, text in enumerate(chunk):
+                for position in misses[text]:
+                    out[position] = (matrix[row].copy(), "api")
+        return out
+
+    def _from_api(self, texts: list[str]) -> np.ndarray | None:
         for attempt in range(1 + max(0, int(self.settings.query_retries))):
             try:
-                return normalize_rows(self.api.embed([text], self.settings.q_instr))[0]
+                matrix = normalize_rows(self.api.embed(texts, self.settings.q_instr))
+                if matrix.shape[0] != len(texts):
+                    raise ApiError(f"embedding API returned {matrix.shape[0]} rows for {len(texts)} texts")
+                return matrix
             except ApiError as exc:
                 log.warning("embedding API failed (attempt %d): status=%s", attempt + 1, exc.status)
             except Exception as exc:  # any client failure falls through to keyword results
