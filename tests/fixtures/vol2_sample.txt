@@ -1,0 +1,51 @@
+National Classification of Occupations – 2015 Division 1
+Family 1211
+Finance Managers
+Finance Managers plan, direct and co-
+ordinate the financial operations of an
+enterprise or organization.
+1211.0100
+General Manager, Bank
+General Manager, Bank organizes,
+controls and supervises activities of a
+bank.
+ISCO 08 Unit Group Details:
+Code 1211
+Title Finance Managers
+VOLUME II A
+18
+National Classification of Occupations – 2015 Divison 7
+Group 721
+Sheet and Structural Metal Workers
+Sheet and structural metal workers make
+and repair metal structures.
+Family 7212
+Welders and Flame Cutters
+Welders and flame cutters weld and cut
+metal parts.
+7212.0101
+Welder Fabricator
+Welder Fabricator joins metal parts using
+water-
+cooled torches.
+Qualification Pack Details:
+QP NOS Reference CSC/Q0204
+QP NOS Name Welder Fabricator
+(Structural)
+NSQF Level 4
+ISCO 08 Unit Group Details:
+Code 7212
+Title Welders and Flame Cutters
+7212.0200
+Gas Cutter
+Gas Cutter cuts metal using a gas torch.
+Qualification Pack Details:
+QP NOS Reference
+QP NOS Name
+NSQF Level
+ISCO 08 Unit Group Details:
+Code 7212
+Title Welders and Flame Cutters
+Sub Division 72
+Metal, Machinery and Related Trades Workers
+VOLUME II B 119
