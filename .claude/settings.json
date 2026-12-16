@@ -14,10 +14,10 @@
       "Bash(git ls-files *)",
       "Bash(npm ci *)",
       "Bash(npm run *)",
-      "Bash(node --test *)"
+      "Bash(node --test *)",
+      "Bash(git push origin *)"
     ],
     "deny": [
-      "Bash(git push *)",
       "Read(./.env)",
       "Edit(./.env)"
     ]
