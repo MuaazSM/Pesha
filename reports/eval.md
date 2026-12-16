@@ -37,3 +37,28 @@ Written and labelled by an AI assistant (Claude), not by workers or by us; the s
 | BM25 | 21.3% (13/61; 95% CI 12.9–33.1) | 34.4% (21/61; 95% CI 23.8–46.9) |
 | Dense | 70.5% (43/61; 95% CI 58.1–80.5) | 90.2% (55/61; 95% CI 80.2–95.4) |
 | Full | 70.5% (43/61; 95% CI 58.1–80.5) | 88.5% (54/61; 95% CI 78.2–94.3) |
+
+## S2: the same jobs in 12 languages (AI-written)
+
+The same 8 jobs described in 12 languages, written and labelled by an AI assistant (Claude), not by workers; it shows how results hold across languages and scripts, not evidence; 8 queries per language.
+
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 8.3% (8/96; 95% CI 4.3–15.6) | 8.3% (8/96; 95% CI 4.3–15.6) |
+| Dense | 72.9% (70/96; 95% CI 63.3–80.8) | 97.9% (94/96; 95% CI 92.7–99.4) |
+| Full | 75.0% (72/96; 95% CI 65.5–82.6) | 97.9% (94/96; 95% CI 92.7–99.4) |
+
+| Language | BM25 Hit@1 | BM25 Hit@5 | Dense Hit@1 | Dense Hit@5 | Full Hit@1 | Full Hit@5 |
+|---|---|---|---|---|---|---|
+| English | 8/8 | 8/8 | 5/8 | 8/8 | 7/8 | 8/8 |
+| Hindi | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+| Bengali | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+| Marathi | 0/8 | 0/8 | 5/8 | 7/8 | 5/8 | 7/8 |
+| Tamil | 0/8 | 0/8 | 5/8 | 8/8 | 5/8 | 8/8 |
+| Telugu | 0/8 | 0/8 | 6/8 | 8/8 | 6/8 | 8/8 |
+| Gujarati | 0/8 | 0/8 | 5/8 | 8/8 | 5/8 | 8/8 |
+| Kannada | 0/8 | 0/8 | 4/8 | 8/8 | 4/8 | 8/8 |
+| Malayalam | 0/8 | 0/8 | 6/8 | 7/8 | 6/8 | 7/8 |
+| Punjabi | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+| Odia | 0/8 | 0/8 | 6/8 | 8/8 | 6/8 | 8/8 |
+| Urdu | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |

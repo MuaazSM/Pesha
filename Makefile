@@ -22,7 +22,7 @@ e3:
 index:
 	$(PY) -m pipeline.embed_docs
 cache:
-	$(PY) -m pipeline.embed_queries --sets gate,e1,e2,e3,s1,demo
+	$(PY) -m pipeline.embed_queries --sets gate,e1,e2,e3,s1,s2,demo
 gate:
 	$(PY) -m pipeline.gate
 calibrate:

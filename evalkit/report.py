@@ -26,6 +26,10 @@ LABELS = {"systems": SYSTEM_LABEL, **METRIC_LABEL}
 E1_SENTENCE = ("Hindi names are hidden from the index for this set, so Full here is not the shipped product, "
                "and BM25 scores zero by construction.")
 GATE_NOTE = "smoke set, written by us, not evidence"
+S2_NOTE = ("the same 8 jobs described in 12 languages, written and labelled by an AI assistant (Claude), not by "
+           "workers; it shows how results hold across languages and scripts, not evidence; 8 queries per language")
+S2_LANGS = {"en": "English", "hi": "Hindi", "bn": "Bengali", "mr": "Marathi", "ta": "Tamil", "te": "Telugu",
+            "gu": "Gujarati", "kn": "Kannada", "ml": "Malayalam", "pa": "Punjabi", "or": "Odia", "ur": "Urdu"}
 S1_NOTE = ("written and labelled by an AI assistant (Claude), not by workers or by us; the same assistant chose the "
            "gold families, so this is a stress test across scripts, not evidence")
 N_FAILURES = 10
@@ -37,6 +41,7 @@ SETS = (
     ("e1", "e1.jsonl", None, "E1: Hindi family names (e-Shram list)", True),
     ("gate", "gate.jsonl", None, f"Gate ({GATE_NOTE})", False),
     ("s1", "s1.jsonl", None, "S1: AI-written job descriptions", False),
+    ("s2", "s2.jsonl", None, "S2: the same jobs in 12 languages (AI-written)", False),
 )
 
 
@@ -121,6 +126,9 @@ def evaluate(settings: Settings) -> tuple[dict, dict[str, list[QueryResult]]]:
             entry["note"] = GATE_NOTE
         if key == "s1":
             entry["note"] = S1_NOTE
+        if key == "s2":
+            entry["note"] = S2_NOTE
+            entry["by_language"] = by_language(rows, results)
         report["sets"][key] = entry
     return report, results_by_set
 
@@ -128,6 +136,28 @@ def evaluate(settings: Settings) -> tuple[dict, dict[str, list[QueryResult]]]:
 def pct(p: dict) -> str:
     return (f"{100 * p['rate']:.1f}% ({p['hits']}/{p['n']}; {METRIC_LABEL['ci']} "
             f"{100 * p['wilson'][0]:.1f}–{100 * p['wilson'][1]:.1f})")
+
+
+def by_language(rows: list[dict], results: list[QueryResult]) -> dict:
+    """Hit@1 and Hit@5 per language and system for a set whose rows carry `lang`."""
+    lang_of = {r["id"]: r.get("lang", "") for r in rows}
+    out: dict = {}
+    for lang in S2_LANGS:
+        subset = [q for q in results if lang_of.get(q.id) == lang]
+        if subset:
+            out[lang] = systems_table(subset)
+    return out
+
+
+def md_by_language(by_lang: dict) -> list[str]:
+    head = " | ".join(f"{SYSTEM_LABEL[s]} {METRIC_LABEL['hit1']} | {SYSTEM_LABEL[s]} {METRIC_LABEL['hit5']}"
+                      for s in SYSTEMS)
+    lines = [f"| Language | {head} |", "|---|" + "---|" * (2 * len(SYSTEMS))]
+    for lang, table in by_lang.items():
+        cells = " | ".join(f"{table[s]['hit1']['hits']}/{table[s]['hit1']['n']} | "
+                           f"{table[s]['hit5']['hits']}/{table[s]['hit5']['n']}" for s in SYSTEMS)
+        lines.append(f"| {S2_LANGS[lang]} | {cells} |")
+    return lines
 
 
 def md_systems(entry: dict) -> list[str]:
@@ -163,10 +193,14 @@ def render_md(report: dict) -> str:
             lines += [E1_SENTENCE, ""]
         if key == "s1":
             lines += [S1_NOTE[0].upper() + S1_NOTE[1:] + ".", ""]
+        if key == "s2":
+            lines += [S2_NOTE[0].upper() + S2_NOTE[1:] + ".", ""]
         if entry["status"] != "run":
             lines += [f"not run: {entry['reason']}", ""]
             continue
         lines += md_systems(entry) + [""]
+        if key == "s2" and entry.get("by_language"):
+            lines += md_by_language(entry["by_language"]) + [""]
         if key == "e3":
             agreement = entry.get("agreement")
             lines += [f"Label agreement before discussion: {pct(agreement)}" if agreement
