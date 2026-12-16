@@ -10,6 +10,11 @@ export interface SearchRequest {
   compare: boolean;
 }
 
+export interface ConfirmRequest {
+  q: string;
+  code: string;
+}
+
 export interface QueryInfo {
   raw: string;
   normalized: string;

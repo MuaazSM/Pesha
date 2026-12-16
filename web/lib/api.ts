@@ -1,5 +1,12 @@
 // Same-origin API client. Every request goes to this site's own /api routes; nothing else is fetched.
-import type { EvalReport, HealthResponse, OccupationRecord, SearchRequest, SearchResponse } from "./types";
+import type {
+  ConfirmRequest,
+  EvalReport,
+  HealthResponse,
+  OccupationRecord,
+  SearchRequest,
+  SearchResponse,
+} from "./types";
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string) {
@@ -28,6 +35,15 @@ export function search(body: SearchRequest, signal?: AbortSignal): Promise<Searc
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     signal,
+  });
+}
+
+/** Log that the person chose this occupation for this query. Sends the query and the code, nothing else. */
+export function confirm(body: ConfirmRequest): Promise<{ ok: boolean }> {
+  return request<{ ok: boolean }>("/api/confirm", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ q: body.q, code: body.code }),
   });
 }
 
