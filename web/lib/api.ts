@@ -4,6 +4,7 @@ import type {
   EvalReport,
   HealthResponse,
   OccupationRecord,
+  RelatedResponse,
   SearchRequest,
   SearchResponse,
 } from "./types";
@@ -49,6 +50,10 @@ export function confirm(body: ConfirmRequest): Promise<{ ok: boolean }> {
 
 export function occupation(code: string): Promise<OccupationRecord> {
   return request<OccupationRecord>(`/api/occupation/${encodeURIComponent(code)}`);
+}
+
+export function related(familyCode: string): Promise<RelatedResponse> {
+  return request<RelatedResponse>(`/api/related/${encodeURIComponent(familyCode)}`);
 }
 
 export function health(): Promise<HealthResponse> {

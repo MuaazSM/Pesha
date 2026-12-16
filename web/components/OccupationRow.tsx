@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { confirm as confirmChoice, occupation as fetchOccupation } from "@/lib/api";
+import { confirm as confirmChoice, occupation as fetchOccupation, related as fetchRelated } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import type { OccupationHit, OccupationRecord, QualificationPack } from "@/lib/types";
-import { OccupationCode } from "./Code";
+import type { OccupationHit, OccupationRecord, QualificationPack, RelatedFamily } from "@/lib/types";
+import { FamilyCode, OccupationCode } from "./Code";
 import { CheckIcon, ChevronIcon, CopyIcon } from "./Icons";
 import styles from "./OccupationRow.module.css";
 
@@ -36,6 +37,7 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const [record, setRecord] = useState<OccupationRecord | null>(null);
+  const [relatedFamilies, setRelatedFamilies] = useState<RelatedFamily[]>([]);
   const [copied, setCopied] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [hasQuery, setHasQuery] = useState(false);
@@ -60,10 +62,21 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
     setOpen(next);
     if (next && !record) {
       try {
-        setRecord(await fetchOccupation(hit.code));
+        const loaded = await fetchOccupation(hit.code);
+        setRecord(loaded);
+        void loadRelated(loaded.family_code);
       } catch {
         setOpen(false);
       }
+    }
+  }
+
+  /** Related families are an extra: a failure shows nothing. */
+  async function loadRelated(familyCode: string) {
+    try {
+      setRelatedFamilies((await fetchRelated(familyCode)).related);
+    } catch {
+      setRelatedFamilies([]);
     }
   }
 
@@ -151,9 +164,11 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
                 <p className={styles.description} lang="en">
                   {record.description}
                 </p>
+                <p className={styles.source}>{t("SRC_LINE")}</p>
                 {record.qp.length > 0 && (
                   <section className={styles.packs}>
                     <h4 className={styles.packsHead}>{t("QP_HEAD")}</h4>
+                    <p className={styles.sectionNote}>{t("QP_NOTE")}</p>
                     <ul className={styles.packList}>
                       {record.qp.map((pack, index) => (
                         <li key={index} lang="en">
@@ -163,7 +178,22 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
                     </ul>
                   </section>
                 )}
-                <p className={styles.source}>{t("SRC_LINE")}</p>
+                {relatedFamilies.length > 0 && (
+                  <section className={styles.related}>
+                    <h4 className={styles.packsHead}>{t("RELATED_HEAD")}</h4>
+                    <p className={styles.sectionNote}>{t("RELATED_NOTE")}</p>
+                    <ul className={styles.relatedList}>
+                      {relatedFamilies.map((family) => (
+                        <li key={family.family_code}>
+                          <Link href={`/browse/?family=${encodeURIComponent(family.family_code)}`} className={styles.relatedLink}>
+                            <FamilyCode code={family.family_code} />
+                            <span lang="en">{family.family_title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
               </>
             )}
           </div>

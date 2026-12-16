@@ -99,6 +99,20 @@ export interface OccupationRecord {
   family_description: string;
 }
 
+/** One related family (GET /api/related/{family_code}), nearest first. */
+export interface RelatedFamily {
+  family_code: string;
+  family_title: string;
+  division_title: string;
+  n_occupations: number;
+  score: number;
+}
+
+export interface RelatedResponse {
+  family_code: string;
+  related: RelatedFamily[];
+}
+
 export interface HealthResponse {
   status: string;
   embed_backend: string;

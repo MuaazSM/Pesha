@@ -1,5 +1,6 @@
 // Every visible string in the interface. English and Hindi columns are copied verbatim from the
-// product specification's fixed-string tables (App. D, then I14, then I15). Nothing here is
+// product specification's fixed-string tables (App. D, then I14, then I15), then the strings the team
+// added for batch coding and related occupations. Nothing here is
 // produced by a model. Format rule (read by scripts/check-build.mjs): one entry per line,
 // `  KEY: { en: "...", hi: "..." },`.
 
@@ -64,6 +65,34 @@ export const STRINGS = {
   LP_NOT_MEASURED: { en: "not measured", hi: "मापा नहीं गया" },
   LNK_README: { en: "How it was built", hi: "यह कैसे बना" },
   LNK_SOURCE: { en: "Source code", hi: "सोर्स कोड" },
+  // Added by the team: batch coding and related occupations
+  NAV_SEARCH: { en: "Search", hi: "खोज" },
+  NAV_BATCH: { en: "Many at once", hi: "एक साथ कई" },
+  NAV_BROWSE: { en: "Browse the list", hi: "सूची देखें" },
+  BATCH_TITLE: { en: "Code many workers at once", hi: "एक साथ कई कामगारों का कोड" },
+  BATCH_SUB: { en: "Paste one description per line, in any language, or open a CSV file. You get the closest official occupation for each line, and every line the tool is unsure about is marked for a person to check.", hi: "हर लाइन में एक विवरण चिपकाइए, किसी भी भाषा में, या CSV फ़ाइल खोलिए। हर लाइन के लिए सबसे नज़दीकी आधिकारिक व्यवसाय मिलेगा, और जिस लाइन पर टूल को भरोसा नहीं है उसे किसी व्यक्ति के जाँचने के लिए चिह्नित किया जाएगा।" },
+  BATCH_INPUT_LABEL: { en: "Descriptions, one per line", hi: "विवरण, हर लाइन में एक" },
+  BATCH_OPEN_CSV: { en: "Open a CSV file", hi: "CSV फ़ाइल खोलें" },
+  BATCH_CSV_HINT: { en: "The first column of each row is used. A first row named text or description is skipped.", hi: "हर पंक्ति का पहला कॉलम लिया जाता है। text या description नाम की पहली पंक्ति छोड़ दी जाती है।" },
+  BATCH_LIMIT: { en: "Up to 200 lines at a time.", hi: "एक बार में अधिकतम 200 लाइनें।" },
+  BATCH_TOO_MANY: { en: "Only the first 200 lines will be coded.", hi: "केवल पहली 200 लाइनों का कोड निकाला जाएगा।" },
+  BTN_BATCH_RUN: { en: "Find codes", hi: "कोड खोजें" },
+  BATCH_RUNNING: { en: "Finding codes…", hi: "कोड खोजे जा रहे हैं…" },
+  BTN_BATCH_DOWNLOAD: { en: "Download CSV", hi: "CSV डाउनलोड करें" },
+  BATCH_SUMMARY_OK: { en: "Confident", hi: "भरोसेमंद" },
+  BATCH_SUMMARY_CHECK: { en: "Check by hand", hi: "हाथ से जाँचें" },
+  BATCH_COL_LINE: { en: "Line", hi: "लाइन" },
+  BATCH_COL_TEXT: { en: "Description", hi: "विवरण" },
+  BATCH_COL_FAMILY: { en: "Closest family", hi: "सबसे नज़दीकी परिवार" },
+  BATCH_COL_OCCUPATION: { en: "Closest occupation", hi: "सबसे नज़दीकी व्यवसाय" },
+  BATCH_COL_STATUS: { en: "Status", hi: "स्थिति" },
+  BATCH_STATUS_OK: { en: "ok", hi: "ठीक" },
+  BATCH_STATUS_CHECK: { en: "check", hi: "जाँचें" },
+  BATCH_STATUS_SKIPPED: { en: "skipped (empty)", hi: "छोड़ा गया (ख़ाली)" },
+  BATCH_OPEN_ROW: { en: "Open in search", hi: "खोज में खोलें" },
+  RELATED_HEAD: { en: "Related occupation families", hi: "मिलते-जुलते व्यवसाय परिवार" },
+  RELATED_NOTE: { en: "Families whose official descriptions are closest in meaning to this one. Useful when the first answer is near but not right, or to see neighbouring work and training.", hi: "वे परिवार जिनके आधिकारिक विवरण अर्थ में इसके सबसे क़रीब हैं। तब काम आते हैं जब पहला उत्तर क़रीब हो पर सही न हो, या आसपास के काम और प्रशिक्षण देखने के लिए।" },
+  QP_NOTE: { en: "National Skills Qualification Framework packs for this occupation, as published.", hi: "इस व्यवसाय के लिए राष्ट्रीय कौशल योग्यता ढांचा (NSQF) पैक, जैसे प्रकाशित हैं।" },
 
 } as const;
 
