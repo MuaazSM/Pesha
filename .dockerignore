@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+.git/
+data/raw/
+models/
+var/
+docs-local/
+CLAUDE.md
+CLAUDE.local.md
+tests/
+web/node_modules/
+web/.next/
+**/__pycache__/
