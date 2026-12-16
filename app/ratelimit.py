@@ -23,14 +23,26 @@ class RateLimiter:
 
     def allow(self, address: str) -> bool:
         """Record one search for `address` and return True, or return False (recording nothing) over a limit."""
+        return self.allow_n(address, 1)
+
+    def allow_n(self, address: str, n: int, per_minute: int | None = None) -> bool:
+        """Record `n` hits for `address` only if all `n` fit; otherwise record nothing and return False.
+
+        All `n` must fit under the day limit and under the minute limit, which is `per_minute` when given
+        and `self.per_minute` otherwise. Hits already recorded by any caller count against both windows.
+        """
+        n = int(n)
+        if n < 1:
+            raise ValueError("allow_n needs n >= 1")
+        minute_limit = self.per_minute if per_minute is None else int(per_minute)
         now = self._clock()
         with self._lock:
             hits = self._hits.setdefault(address, deque())
             while hits and now - hits[0] >= DAY_S:
                 hits.popleft()
-            if len(hits) >= self.per_day or self._in_last_minute(hits, now) >= self.per_minute:
+            if len(hits) + n > self.per_day or self._in_last_minute(hits, now) + n > minute_limit:
                 return False
-            hits.append(now)
+            hits.extend([now] * n)
             if len(self._hits) > _SWEEP_ABOVE:
                 self._sweep(now)
             return True

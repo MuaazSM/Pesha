@@ -45,11 +45,25 @@ export function parseCsv(input: string): string[][] {
 
 const HEADER_NAMES = new Set(["text", "description"]);
 
-/** The first column of every row, without a header row named text or description. Line breaks become spaces. */
-export function firstColumn(input: string): string[] {
-  const rows = parseCsv(input);
-  if (rows.length > 0 && HEADER_NAMES.has((rows[0][0] ?? "").trim().toLowerCase())) rows.shift();
-  return rows.map((row) => (row[0] ?? "").replace(/\r\n|\r|\n/g, " "));
+/** The first column of each data row, with the spreadsheet row it came from. */
+export interface CsvLines {
+  /** First-column text per data row; line breaks inside a quoted cell become spaces. */
+  lines: string[];
+  /** 1-based spreadsheet row of each entry in `lines`. A header row, when present, is row 1. */
+  rows: number[];
+}
+
+/** The first column of every row, without a header row named text or description. */
+export function firstColumn(input: string): CsvLines {
+  const parsed = parseCsv(input);
+  const skip = parsed.length > 0 && HEADER_NAMES.has((parsed[0][0] ?? "").trim().toLowerCase()) ? 1 : 0;
+  const lines: string[] = [];
+  const rows: number[] = [];
+  for (let i = skip; i < parsed.length; i++) {
+    lines.push((parsed[i][0] ?? "").replace(/\r\n|\r|\n/g, " "));
+    rows.push(i + 1); // each parsed record is one spreadsheet row, even if a quoted cell spans lines
+  }
+  return { lines, rows };
 }
 
 const COLUMNS = [
@@ -67,12 +81,22 @@ const COLUMNS = [
   "embed_source",
 ];
 
-function cell(value: string | number | null | undefined): string {
-  const s = value === null || value === undefined ? "" : String(value);
+// OWASP CSV injection guidance: a cell that starts with one of these could be run as a formula by a
+// spreadsheet program, so it gets a leading apostrophe. Applied to every cell, user text or not.
+const FORMULA_START = new Set(["=", "+", "-", "@", "\t", "\r"]);
+
+/** The value with a leading apostrophe if its first character could start a spreadsheet formula. */
+export function guardFormula(value: string): string {
+  return value.length > 0 && FORMULA_START.has(value[0]) ? `'${value}` : value;
+}
+
+/** One CSV cell: formula guard first, then RFC 4180 quoting. */
+export function cell(value: string | number | null | undefined): string {
+  const s = guardFormula(value === null || value === undefined ? "" : String(value));
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** The results as CSV text, official titles exactly as returned. */
+/** The results as CSV text, official titles exactly as returned (apart from the formula guard in `cell`). */
 export function resultsCsv(rows: BatchRow[]): string {
   const lines = [COLUMNS.join(",")];
   for (const row of rows) {

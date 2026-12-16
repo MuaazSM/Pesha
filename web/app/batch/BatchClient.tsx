@@ -5,11 +5,22 @@ import { FamilyCode, OccupationCode } from "@/components/Code";
 import { Notice } from "@/components/Notice";
 import { SourceLine } from "@/components/SourceLine";
 import { ApiError } from "@/lib/api";
-import { BATCH_MAX_LINES, batch, needsCheck, type BatchResponse, type BatchRow, type BatchSource, type BatchStatus } from "@/lib/batch";
+import {
+  BATCH_MAX_LINES,
+  batch,
+  needsCheck,
+  tooLongLines,
+  withSourceLines,
+  type BatchResponse,
+  type BatchRow,
+  type BatchSource,
+  type BatchStatus,
+} from "@/lib/batch";
 import { textLang, useI18n } from "@/lib/i18n";
 import { searchHref } from "@/lib/links";
 import { type StringKey } from "@/lib/strings";
 import type { EmbedSource, FamilyResult } from "@/lib/types";
+import noticeStyles from "@/components/Notice.module.css";
 import { downloadCsv, firstColumn } from "./csv";
 import styles from "./batch.module.css";
 
@@ -29,7 +40,15 @@ const SOURCE_ORDER: [BatchSource, EmbedSource][] = [
   ["keyword", "none"],
 ];
 
-type Outcome = { kind: "idle" } | { kind: "busy" } | { kind: "failed" } | { kind: "done"; response: BatchResponse };
+type Outcome =
+  | { kind: "idle" }
+  | { kind: "busy" }
+  | { kind: "tooLong" }
+  | { kind: "failed" }
+  | { kind: "done"; response: BatchResponse };
+
+/** Lines loaded from a CSV file: the textarea text they produced and the spreadsheet row of each line. */
+type CsvSource = { text: string; rows: number[] };
 
 /** The textarea's lines, without blank lines at the end. */
 function splitLines(text: string): string[] {
@@ -38,9 +57,29 @@ function splitLines(text: string): string[] {
   return lines;
 }
 
+/**
+ * The row number the user sees for each line: the spreadsheet row while the textarea still holds exactly what
+ * was loaded from a CSV file, otherwise the 1-based textarea line (empty lines count).
+ */
+function sourceLines(lines: string[], text: string, csv: CsvSource | null): number[] {
+  if (csv !== null && csv.text === text) return csv.rows.slice(0, lines.length);
+  return lines.map((_, i) => i + 1);
+}
+
+/** A failure notice in the shared notice style, announced at once. */
+function AlertNotice({ message }: { message: StringKey }) {
+  const { t } = useI18n();
+  return (
+    <p className={`${noticeStyles.notice} ${noticeStyles.error}`} role="alert">
+      {t(message)}
+    </p>
+  );
+}
+
 export function BatchClient() {
   const { t } = useI18n();
   const [text, setText] = useState("");
+  const [csv, setCsv] = useState<CsvSource | null>(null);
   const [pending, setPending] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
   const controller = useRef<AbortController | null>(null);
@@ -54,15 +93,20 @@ export function BatchClient() {
     event.preventDefault();
     const send = lines.slice(0, BATCH_MAX_LINES);
     if (send.length === 0 || pending) return;
+    const rows = sourceLines(send, text, csv);
+    if (tooLongLines(send, rows).length > 0) {
+      setOutcome({ kind: "tooLong" });
+      return;
+    }
     controller.current?.abort();
     const current = new AbortController();
     controller.current = current;
     setPending(true);
     batch(send, current.signal)
-      .then((response) => setOutcome({ kind: "done", response }))
+      .then((response) => setOutcome({ kind: "done", response: withSourceLines(response, rows) }))
       .catch((error: unknown) => {
         if (current.signal.aborted) return;
-        setOutcome(error instanceof ApiError && error.status === 429 ? { kind: "busy" } : { kind: "failed" });
+        setOutcome(failure(error));
       })
       .finally(() => {
         if (!current.signal.aborted) setPending(false);
@@ -75,7 +119,12 @@ export function BatchClient() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") setText(firstColumn(reader.result).join("\n"));
+      if (typeof reader.result === "string") {
+        const loaded = firstColumn(reader.result);
+        const joined = loaded.lines.join("\n");
+        setText(joined);
+        setCsv({ text: joined, rows: loaded.rows });
+      }
       input.value = "";
     };
     reader.readAsText(file, "utf-8");
@@ -137,11 +186,20 @@ export function BatchClient() {
 
         <section className={styles.results} aria-live="polite" aria-busy={pending}>
           {outcome.kind === "busy" && <Notice message="MSG_BUSY" />}
+          {outcome.kind === "tooLong" && <AlertNotice message="BATCH_TOO_LONG" />}
+          {outcome.kind === "failed" && <AlertNotice message="BATCH_FAILED" />}
           {outcome.kind === "done" && <Results response={outcome.response} pending={pending} />}
         </section>
       </div>
     </main>
   );
+}
+
+/** 429 -> the busy notice; too_long -> the length notice; any other failure -> the generic failure notice. */
+function failure(error: unknown): Outcome {
+  if (error instanceof ApiError && error.status === 429) return { kind: "busy" };
+  if (error instanceof ApiError && error.code === "too_long") return { kind: "tooLong" };
+  return { kind: "failed" };
 }
 
 function Results({ response, pending }: { response: BatchResponse; pending: boolean }) {
