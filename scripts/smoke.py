@@ -17,7 +17,7 @@ import numpy as np  # noqa: E402
 from app.embed.api import ApiEmbedder, ApiError  # noqa: E402
 from app.settings import get_settings  # noqa: E402
 
-HINT = "check docs-local/api_notes.md against IMPLEMENTATION.md I11"
+HINT = "check PARAM2_API_BASE, PARAM2_API_MODEL and PARAM2_API_AUTH_HEADER against the organisers' example request"
 BATCH = 32
 
 
