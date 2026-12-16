@@ -1,0 +1,140 @@
+.row {
+  border-top: var(--border);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--s-4);
+  padding: var(--s-2) 0;
+}
+
+.title {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+}
+
+.expand,
+.static {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--touch);
+  text-align: left;
+}
+
+.expand {
+  background: none;
+  border: 0;
+  padding: var(--s-1) var(--s-2);
+  margin-left: calc(-1 * var(--s-2));
+  border-radius: var(--radius-sm);
+  justify-content: space-between;
+}
+
+.expand:hover .title {
+  color: var(--indigo-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chevron {
+  flex: none;
+  color: var(--ink-muted);
+  transition: transform var(--dur-expand) var(--ease);
+}
+
+.expand[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0 var(--s-3);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--indigo-700);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.copy:hover {
+  border-color: var(--rule-strong);
+  background: var(--indigo-100);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: expand var(--dur-expand) var(--ease) both;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.description {
+  white-space: pre-line;
+  padding: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-2);
+  background: var(--surface-sunk);
+  border-radius: var(--radius-md);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  max-width: 72ch;
+}
+
+.source {
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  color: var(--ink-muted);
+  padding: 0 var(--s-4) var(--s-3);
+}
+
+@keyframes expand {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 719px) {
+  .line {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "code copy"
+      "title title";
+    row-gap: 0;
+  }
+
+  .line > :first-child {
+    grid-area: code;
+  }
+
+  .expand,
+  .static {
+    grid-area: title;
+  }
+
+  .copy {
+    grid-area: copy;
+  }
+}

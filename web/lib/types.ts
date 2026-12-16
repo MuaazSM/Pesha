@@ -1,0 +1,125 @@
+// API shapes. These mirror the specification's App. D and the server's app/models.py exactly.
+
+export type SearchState = "ok" | "low" | "degraded" | "loading" | "empty";
+export type NoticeKey = "MSG_LOW" | "MSG_DEGRADED" | "MSG_LOADING" | "MSG_EMPTY";
+export type BannerKey = "MSG_UNMEASURED";
+export type EmbedSource = "local" | "api" | "cache" | "none";
+
+export interface SearchRequest {
+  q: string;
+  compare: boolean;
+}
+
+export interface QueryInfo {
+  raw: string;
+  normalized: string;
+  script: string;
+}
+
+export interface Score {
+  dense: number | null;
+  rrf: number | null;
+}
+
+export interface OccupationHit {
+  code: string;
+  title: string;
+  dense: number | null;
+  has_description: boolean;
+}
+
+export interface FamilyResult {
+  rank: number;
+  family_code: string;
+  family_title: string;
+  division_code: string;
+  division_title: string;
+  score: Score;
+  dense_rank: number | null;
+  bm25_rank: number | null;
+  occupations: OccupationHit[];
+  n_occupations: number;
+}
+
+export interface Timing {
+  embed: number;
+  search: number;
+  total: number;
+}
+
+export interface SearchResponse {
+  query: QueryInfo;
+  state: SearchState;
+  notice: NoticeKey | null;
+  banners: BannerKey[];
+  embed_source: EmbedSource;
+  results: FamilyResult[];
+  keyword_results: FamilyResult[] | null;
+  timing_ms: Timing;
+}
+
+/** GET /api/occupation/{code}: the occupation record (App. A) plus its family's description. */
+export interface OccupationRecord {
+  code: string;
+  title: string;
+  nco2004: string;
+  division_code: string;
+  division_title: string;
+  group_code: string;
+  group_title: string;
+  family_code: string;
+  family_title: string;
+  description: string;
+  qp: unknown[];
+  is_catchall: boolean;
+  family_description: string;
+}
+
+export interface HealthResponse {
+  status: string;
+  embed_backend: string;
+  api_key_present: boolean;
+  version: string;
+  cache_entries: number;
+  index: { rows: number; occupations: number; families: number };
+  calibrated: boolean;
+  example_query: string;
+}
+
+export interface ApiErrorBody {
+  error: { code: "bad_request" | "not_found" | "rate_limited" | "internal" | string; message: string };
+}
+
+/** GET /api/eval: reports/eval.json as written by evalkit/report.py. */
+export interface Proportion {
+  hits: number;
+  n: number;
+  rate: number;
+  wilson: [number, number];
+}
+
+export interface HitMetrics {
+  n: number;
+  hit1: Proportion;
+  hit5: Proportion;
+}
+
+export type SystemKey = "bm25" | "dense" | "full";
+
+export interface EvalSetRun {
+  status: "run";
+  n: number;
+  systems: Record<SystemKey, HitMetrics>;
+  note?: string;
+}
+
+export interface EvalSetNotRun {
+  status: "not run";
+  reason: string;
+}
+
+export interface EvalReport {
+  t_low: number;
+  calibrated: boolean;
+  sets: Record<string, EvalSetRun | EvalSetNotRun>;
+}

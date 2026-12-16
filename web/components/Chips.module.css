@@ -1,0 +1,25 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--s-4);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--indigo-900);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  text-decoration: none;
+}
+
+.chip:hover {
+  color: var(--indigo-900);
+  border-color: var(--rule-strong);
+  background: var(--indigo-100);
+}

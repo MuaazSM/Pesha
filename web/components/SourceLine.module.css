@@ -1,0 +1,7 @@
+.source {
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  color: var(--ink-muted);
+  padding-top: var(--s-3);
+  border-top: var(--border);
+}

@@ -1,0 +1,27 @@
+.family {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: var(--code-family-size);
+  line-height: var(--code-family-lh);
+  letter-spacing: 0.04em;
+  color: var(--indigo-900);
+  background: var(--surface-sunk);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--s-2);
+}
+
+.occupation {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  font-size: var(--code-occ-size);
+  line-height: var(--code-occ-lh);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tail {
+  color: var(--ink-muted);
+}

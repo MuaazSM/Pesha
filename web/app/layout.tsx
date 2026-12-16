@@ -1,0 +1,28 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { t } from "@/lib/strings";
+import { plexDevanagari, plexMono, plexSans, plexSerif } from "./fonts";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+
+export const metadata: Metadata = {
+  title: t("APP_NAME"),
+  description: t("TAGLINE"),
+  other: { google: "notranslate" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FAF7F0",
+};
+
+const fontVars = [plexSans.variable, plexDevanagari.variable, plexSerif.variable, plexMono.variable].join(" ");
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" translate="no" className={fontVars}>
+      <body>{children}</body>
+    </html>
+  );
+}

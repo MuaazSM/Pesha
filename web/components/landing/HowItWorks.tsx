@@ -1,0 +1,28 @@
+import { t, type StringKey } from "@/lib/strings";
+import styles from "./Landing.module.css";
+
+const STEPS: StringKey[] = ["LP_HOW_1", "LP_HOW_2", "LP_HOW_3"];
+
+export function HowItWorks() {
+  return (
+    <section className={styles.section} aria-labelledby="how-title">
+      <div className="container">
+        <header className={styles.sectionHead}>
+          <h2 id="how-title" className={styles.h2}>
+            {t("LP_HOW_TITLE")}
+          </h2>
+        </header>
+        <ol className={styles.steps}>
+          {STEPS.map((key, i) => (
+            <li key={key} className={styles.step}>
+              <span className={styles.stepNumber} aria-hidden="true">
+                {i + 1}
+              </span>
+              <p>{t(key)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,44 @@
+// Same-origin API client. Every request goes to this site's own /api routes; nothing else is fetched.
+import type { EvalReport, HealthResponse, OccupationRecord, SearchRequest, SearchResponse } from "./types";
+
+export class ApiError extends Error {
+  constructor(public status: number, public code: string) {
+    super(code);
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(path, { credentials: "same-origin", cache: "no-store", ...init });
+  if (!response.ok) {
+    let code = "internal";
+    try {
+      const body = await response.json();
+      code = body?.error?.code ?? code;
+    } catch {
+      // body was not JSON; keep the generic code
+    }
+    throw new ApiError(response.status, code);
+  }
+  return (await response.json()) as T;
+}
+
+export function search(body: SearchRequest, signal?: AbortSignal): Promise<SearchResponse> {
+  return request<SearchResponse>("/api/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+export function occupation(code: string): Promise<OccupationRecord> {
+  return request<OccupationRecord>(`/api/occupation/${encodeURIComponent(code)}`);
+}
+
+export function health(): Promise<HealthResponse> {
+  return request<HealthResponse>("/api/health");
+}
+
+export function evalReport(): Promise<EvalReport> {
+  return request<EvalReport>("/api/eval");
+}

@@ -1,0 +1,123 @@
+/* Design tokens (colour, type, space, shape, motion). Values are the design's own; change them here only. */
+:root {
+  /* Colour */
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --surface-sunk: #f3eee3;
+  --rule: #e4dccb;
+  --rule-strong: #c9bea8;
+  --ink: #1f2430;
+  --ink-muted: #575d6b;
+  --indigo-900: #1b2559;
+  --indigo-700: #2e3a87;
+  --indigo-100: #e6e8f5;
+  --marigold-500: #e3a21a;
+  --marigold-800: #7d5200;
+  --marigold-100: #fdf3dc;
+  --amber-800: #7a4a00;
+  --amber-100: #fff4d9;
+  --amber-500: #c98a12;
+  --slate-800: #2f3a4a;
+  --slate-100: #edf0f4;
+  --slate-500: #6b7789;
+  --danger-700: #9b2c1f;
+
+  /* Families (self-hosted IBM Plex; Devanagari falls through to Plex Sans Devanagari per glyph) */
+  --font-sans: var(--font-plex-sans), var(--font-plex-deva), system-ui, sans-serif;
+  --font-deva: var(--font-plex-deva), var(--font-plex-sans), system-ui, sans-serif;
+  --font-serif: var(--font-plex-serif), var(--font-plex-deva), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* Type scale, Latin (size / line-height) */
+  --display-size: 56px;
+  --display-lh: 64px;
+  --h2-size: 36px;
+  --h2-lh: 44px;
+  --h3-size: 22px;
+  --h3-lh: 30px;
+  --body-lg-size: 20px;
+  --body-lg-lh: 32px;
+  --body-size: 17px;
+  --body-lh: 28px;
+  --small-size: 15px;
+  --small-lh: 24px;
+  --eyebrow-size: 13px;
+  --eyebrow-lh: 20px;
+  --code-family-size: 20px;
+  --code-family-lh: 28px;
+  --code-occ-size: 15px;
+  --code-occ-lh: 24px;
+
+  /* Type scale, Devanagari */
+  --deva-display-size: 48px;
+  --deva-display-lh: 68px;
+  --deva-h2-size: 32px;
+  --deva-h2-lh: 48px;
+  --deva-h3-size: 21px;
+  --deva-h3-lh: 34px;
+  --deva-body-lg-size: 19px;
+  --deva-body-lg-lh: 34px;
+  --deva-body-size: 17px;
+  --deva-body-lh: 30px;
+  --deva-small-size: 15px;
+  --deva-small-lh: 26px;
+  --deva-eyebrow-size: 14px;
+  --deva-eyebrow-lh: 22px;
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --border: 1px solid var(--rule);
+  --shadow-raise: 0 1px 2px rgba(27, 37, 89, 0.06), 0 4px 16px rgba(27, 37, 89, 0.06);
+  --focus-ring: 3px solid var(--marigold-500);
+  --focus-offset: 2px;
+  --best-rule: 4px solid var(--marigold-500);
+  --touch: 44px;
+
+  /* Layout */
+  --content-max: 1200px;
+  --gutter: 32px;
+  --side: 20px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-settle: 180ms;
+  --stagger: 40ms;
+  --dur-expand: 200ms;
+  --dur-notice: 120ms;
+  --settle-shift: 8px;
+}
+
+@media (max-width: 719px) {
+  :root {
+    --display-size: 36px;
+    --display-lh: 44px;
+    --h2-size: 28px;
+    --h2-lh: 36px;
+    --deva-display-size: 32px;
+    --deva-display-lh: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-settle: 0ms;
+    --stagger: 0ms;
+    --dur-expand: 0ms;
+    --dur-notice: 0ms;
+    --settle-shift: 0px;
+  }
+}
