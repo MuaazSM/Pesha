@@ -1,0 +1,30 @@
+{"id": "gate-01", "set": "gate", "split": "dev", "text": "raj mistri ka kaam", "script": "latin", "gold_family": "7112", "subset": "roman"}
+{"id": "gate-02", "set": "gate", "split": "dev", "text": "darzi hoon, kapde silta hoon", "script": "latin", "gold_family": "7531", "subset": "roman"}
+{"id": "gate-03", "set": "gate", "split": "dev", "text": "kheton mein majdoori", "script": "latin", "gold_family": "9211", "subset": "roman"}
+{"id": "gate-04", "set": "gate", "split": "dev", "text": "bijli mistri", "script": "latin", "gold_family": "7411", "subset": "roman"}
+{"id": "gate-05", "set": "gate", "split": "dev", "text": "gharon mein jhaadu pocha", "script": "latin", "gold_family": "9111", "subset": "roman"}
+{"id": "gate-06", "set": "gate", "split": "dev", "text": "nai ki dukaan", "script": "latin", "gold_family": "5141", "subset": "roman"}
+{"id": "gate-07", "set": "gate", "split": "dev", "text": "truck chalata hoon", "script": "latin", "gold_family": "8332", "subset": "roman"}
+{"id": "gate-08", "set": "gate", "split": "dev", "text": "chowkidar", "script": "latin", "gold_family": "5414", "subset": "roman"}
+{"id": "gate-09", "set": "gate", "split": "dev", "text": "kapde press karta hoon", "script": "latin", "gold_family": "9121", "subset": "roman"}
+{"id": "gate-10", "set": "gate", "split": "dev", "text": "gaadi ka mistri", "script": "latin", "gold_family": "7231", "subset": "roman"}
+{"id": "gate-11", "set": "gate", "split": "dev", "text": "welding ka kaam", "script": "latin", "gold_family": "7212", "subset": "roman"}
+{"id": "gate-12", "set": "gate", "split": "dev", "text": "putai ka kaam", "script": "latin", "gold_family": "7131", "subset": "roman"}
+{"id": "gate-13", "set": "gate", "split": "dev", "text": "बढ़ई का काम", "script": "devanagari", "gold_family": "7115", "subset": "deva"}
+{"id": "gate-14", "set": "gate", "split": "dev", "text": "मोची", "script": "devanagari", "gold_family": "7536", "subset": "deva"}
+{"id": "gate-15", "set": "gate", "split": "dev", "text": "नल फिटिंग का काम", "script": "devanagari", "gold_family": "7126", "subset": "deva"}
+{"id": "gate-16", "set": "gate", "split": "dev", "text": "होटल में खाना बनाता हूँ", "script": "devanagari", "gold_family": "5120", "subset": "deva"}
+{"id": "gate-17", "set": "gate", "split": "dev", "text": "गाय भैंस पालते हैं, दूध बेचते हैं", "script": "devanagari", "gold_family": "6121", "subset": "deva"}
+{"id": "gate-18", "set": "gate", "split": "dev", "text": "कचरा उठाने का काम", "script": "devanagari", "gold_family": "9611", "subset": "deva"}
+{"id": "gate-19", "set": "gate", "split": "dev", "text": "साइकिल रिक्शा चलाता हूँ", "script": "devanagari", "gold_family": "9331", "subset": "deva"}
+{"id": "gate-20", "set": "gate", "split": "dev", "text": "मछली पकड़ते हैं", "script": "devanagari", "gold_family": "6222", "subset": "deva"}
+{"id": "gate-21", "set": "gate", "split": "dev", "text": "tile fitting", "script": "latin", "gold_family": "7122", "subset": "english"}
+{"id": "gate-22", "set": "gate", "split": "dev", "text": "press wala", "script": "latin", "gold_family": "9121", "subset": "english"}
+{"id": "gate-23", "set": "gate", "split": "dev", "text": "watchman", "script": "latin", "gold_family": "5414", "subset": "english"}
+{"id": "gate-24", "set": "gate", "split": "dev", "text": "maid", "script": "latin", "gold_family": "9111", "subset": "english"}
+{"id": "gate-25", "set": "gate", "split": "dev", "text": "delivery boy", "script": "latin", "gold_family": "9621", "subset": "english"}
+{"id": "gate-26", "set": "gate", "split": "dev", "text": "loading unloading", "script": "latin", "gold_family": "9333", "subset": "english"}
+{"id": "gate-27", "set": "gate", "split": "dev", "text": "plaster work", "script": "latin", "gold_family": "7123", "subset": "english"}
+{"id": "gate-28", "set": "gate", "split": "dev", "text": "gardener at a bungalow", "script": "latin", "gold_family": "6113", "subset": "english"}
+{"id": "gate-29", "set": "gate", "split": "dev", "text": "beauty parlour", "script": "latin", "gold_family": "5142", "subset": "english"}
+{"id": "gate-30", "set": "gate", "split": "dev", "text": "waiter in a hotel", "script": "latin", "gold_family": "5131", "subset": "english"}

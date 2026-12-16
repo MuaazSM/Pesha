@@ -1,0 +1,14 @@
+{
+  "descriptions_dropped_not_in_table": 17,
+  "duplicate_rows_dropped": 10,
+  "families": 373,
+  "families_with_description": 370,
+  "family_descriptions_dropped_not_in_table": 64,
+  "hindi_names_dropped_not_in_table": 0,
+  "occupations": 3437,
+  "rows": 3447,
+  "rows_bad_code": 0,
+  "with_description": 3429,
+  "with_hindi_name": 0,
+  "with_qp": 825
+}
