@@ -38,10 +38,16 @@ earlier for that exact text (the cache), or keyword search only with no model us
 
 ## 3. Results
 
-E3 (real people's one-line job descriptions, our lead set) is not yet measured: its labels have not been made, so
-there is no E3 number anywhere in this README. E2 is not run: the NCO-2004 index PDF could not be downloaded from the
-listed URL. E1 is not run: no Hindi family list was ingested. The only numbers below are from the gate, 30 queries we
-wrote ourselves; they are a smoke test, not evidence.
+- **E3** (real people's one-line job descriptions, meant as our lead set): **not measured.** The descriptions were
+  not collected and no labels were made, so there is no E3 number anywhere in this README.
+- **E2** (titles from the NCO-2004 alphabetical index): run. Each index title's NCO-2004 code is looked up in the
+  title table's own NCO-2004 column; a title is kept when every matching 2015 occupation is in one family, which
+  becomes its gold family. The index is read from the Internet Archive copy listed under [Data](#5-data). These are
+  official titles, not workers' words, so they favour keyword search; on them BM25 alone is level with Full at Hit@1 and slightly above it at Hit@5.
+- **E1** (Hindi family names): **not run.** The e-Shram file has no Hindi text (see [Data](#5-data)).
+- **Gate:** 30 queries we wrote ourselves. They are a smoke test, not evidence.
+- **S1:** 61 job descriptions written and labelled by an AI assistant (Claude), not by workers or by us. They are a
+  stress test across scripts, **not evidence and not user data**.
 
 The block between the markers is copied verbatim from [`reports/eval.md`](reports/eval.md) by `make readme`; no number
 in it is typed by hand.
@@ -101,7 +107,8 @@ names it is testing, so its "Full" is **not** the shipped product, and BM25 scor
 
 The query instruction was chosen on the gate (30 queries we wrote ourselves) after the documents were embedded;
 documents are embedded with no instruction, so the choice changes only how queries are embedded. The comparison is in
-[`reports/gate.json`](reports/gate.json). Whether fusion beats dense search alone has not yet been checked on E3.
+[`reports/gate.json`](reports/gate.json). Whether fusion beats dense search alone on real people's descriptions is not
+measured (that needs E3).
 
 ## 4. Every model call
 
@@ -216,14 +223,41 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
 
 ## 7. Limits
 
-- **E3 is not measured.** Until it is, there is no evidence of accuracy on real people's descriptions; the gate
-  numbers are our own queries.
-- **Ten failures:** not run ([`reports/failures.md`](reports/failures.md)); they need E3 or E2.
-- **Confidence threshold.** The low-confidence line is calibrated on the gate queries only, because the E2 dev split
-  does not exist. The share of E3 in `ok` and accuracy inside `ok` and `low` are not measured.
+- **E3 is not measured.** Real people's descriptions were not collected, so there is no evidence of accuracy on
+  them. The gate numbers come from our own queries. S1 was written and labelled by an AI assistant (Claude); it
+  is a stress test, not evidence, and not user data.
+- **E2 measures official titles, not workers' words.** The NCO-2004 index is no longer served by dge.gov.in, so we
+  use the Internet Archive copy (URL and SHA-256 under [Data](#5-data)). While parsing it, 372 index entries whose
+  title contains a digit were dropped: codes printed with stray spaces were not recognised, so two entries ran
+  together (`pipeline/parse_index2004.py`; `make evalsets` prints the count).
+- **No Hindi.** The e-Shram file served on 17 December 2026 has no Devanagari text (`pipeline/load_hindi.py`), so E1,
+  the Hindi family-name view and the romanised-Hindi channel that depends on those names were not built. No Hindi
+  family names are in the index.
+- **Confidence threshold.** The low-confidence line is calibrated on the gate queries and the E2 dev split
+  ([`config/thresholds.json`](config/thresholds.json)), so it is calibrated on official titles and our own queries,
+  not on real people's descriptions. The share of E3 in `ok` and accuracy inside `ok` and `low` are not measured.
 - **Scripts.** A query in any script other than Latin or Devanagari shows "We have not yet measured accuracy for this
   script." Accuracy on Latin and Devanagari queries from real people is not measured either (that is E3).
-- **No Hindi family names** are in the index (see Data).
+- **Not deployed.** There is no public deployment yet. The live timing above is from a local server.
+
+**Ten failures.** These are the first ten E2 test queries, in id order, where Full's top family is not the gold
+family. E3 was not run, so they come from E2. The first four columns are copied from
+[`reports/failures.md`](reports/failures.md), which `make eval` regenerates. The last column is our own reading of the
+stored data (the query, the gold family, our top five and the official texts of those families). It is not a claim
+about how the model works inside.
+
+| Id | Query | Gold family | Our top 1 | Our reading: cause |
+|---|---|---|---|---|
+| e2-00009 | Accountant, Auditors and Others | 2412 Financial and Investment Advisors | 2411 Accountants | The title table's NCO-2004 column maps this entry to "Financial and Investment Advisors, Other". Our #1 has occupations titled "Accountant" and "Auditor". Gold is in our top 5. |
+| e2-00010 | Accounts Clerk | 4313 Payroll Clerks | 4311 Accounting and Bookkeeping Clerks | Gold holds "Accounts Clerk/Accounts Executive (Payroll)"; our #1 has several "Accounts Executive" titles and "Clerk, Cost Accounting". BM25 alone ranked gold first; Full puts it second. |
+| e2-00019 | Adhikari (Village Official) | 4419 Clerical Support Workers Not Elsewhere Classified | 3353 Government Social Benefits Officials | "Adhikari" appears only inside the description of Patwari (4419). Our #1 holds "Village Level Worker". Gold is second. |
+| e2-00022 | Administrative Clerk, Court | 4110 General Office Clerks | 2619 Legal Professionals, Not Elsewhere Classified | Gold is "Clerk, General", and no 4110 title has "Court" in it. Several 2619 titles do (High Court registrars, "Court Receiver and Liquidator"). Gold is second. |
+| e2-00048 | Agriculture Officer | 2132 Farming, Forestry and Fisheries Advisors | 2412 Financial and Investment Advisors | The title table's NCO-2004 column maps this entry to "Agronomist"; no 2132 title has "agriculture" or "officer" in it. Our #1 holds "Agriculture Field Officer", a bank role that promotes loans to farmers. Gold is not in our top 5. |
+| e2-00054 | Aircraft Assemblers and Mechanics, Other | 7232 Aircraft Engine Mechanics and Repairers | 8211 Mechanical Machinery Assemblers | Our #1 has many titles starting "Assembler". Gold is "Aircraft Mechanics, Other". BM25 alone ranked gold first; Full puts it second. |
+| e2-00057 | Aircraft Field Technician | 7232 Aircraft Engine Mechanics and Repairers | 7421 Electronic Mechanics and Servicers | Our #1 has many "Field Technician: …" titles (appliances and electronics). Gold's title is "Mechanic Aircraft Engine, Field Service". Dense alone ranked gold first; Full puts it second. |
+| e2-00060 | Air Frame Erector | 7232 Aircraft Engine Mechanics and Repairers | 7214 Structural Metal Preparers and Erectors | The query writes "Air Frame" as two words, but the gold title is "Airframe Erector". Our #1 holds "Erector, Structural". Dense alone ranked gold first; Full puts it second. |
+| e2-00067 | Air Service Traffic Assistant | 1324 Supply, Distribution and Related Managers | 3154 Air Traffic Controllers | Two families hold near-identical titles: "Traffic Controller, Air Service" (3154, our #1) and "Traffic Officer, Air Service/Traffic Controller" (1324, gold). Gold is second. |
+| e2-00071 | Alcohol Still Operator | 8131 Chemical Products Plant and Machine Operators | 3133 Chemical Processing Plant Controllers | Our #1 holds "Batch Still Operator, Chemical", whose text mentions alcohol. The title table's NCO-2004 column maps this entry to "Extraction Attendant, Chemical", whose text has neither "still" nor "alcohol". Gold is not in our top 5. |
 
 ## 8. What we did not verify
 
