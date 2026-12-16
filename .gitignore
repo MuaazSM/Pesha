@@ -1,0 +1,17 @@
+.env
+.venv/
+data/raw/
+models/
+var/
+__pycache__/
+*.safetensors
+.claude/worktrees/
+CLAUDE.md
+CLAUDE.local.md
+docs-local/
+web/node_modules/
+web/.next/
+web/out/
+.DS_Store
+.pytest_cache/
+*.egg-info/

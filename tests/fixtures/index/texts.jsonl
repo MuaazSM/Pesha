@@ -1,0 +1,37 @@
+{"text_sha1": "eba0780e14a2fbea447bbb12cd6b6627429c8863", "text": "Brick Mason. Fixture Bricklayers.", "level": "occupation", "target": "9001.0100", "family": "9001", "view": "title", "in_eval": true}
+{"text_sha1": "bc6a17b115635acbdcc1455b1e62acae44fd0cd4", "text": "Stone Setter. Fixture Bricklayers.", "level": "occupation", "target": "9001.0200", "family": "9001", "view": "title", "in_eval": true}
+{"text_sha1": "15739d9a1c0740ef462b69aa2aa726a32dfb524b", "text": "Wall Builder. Fixture Bricklayers.", "level": "occupation", "target": "9001.0300", "family": "9001", "view": "title", "in_eval": true}
+{"text_sha1": "908c6d529b390140355698f3edd524ffad9291e1", "text": "Chimney Builder. Fixture Bricklayers.", "level": "occupation", "target": "9001.0400", "family": "9001", "view": "title", "in_eval": true}
+{"text_sha1": "b6d17633ad01d78f17b48790feba5333bf6fa693", "text": "Block Layer. Fixture Bricklayers.", "level": "occupation", "target": "9001.0500", "family": "9001", "view": "title", "in_eval": true}
+{"text_sha1": "6e20212871cd3329e2abfcbc9c9498a3417bced4", "text": "Garment Stitcher. Fixture Tailors.", "level": "occupation", "target": "9002.0100", "family": "9002", "view": "title", "in_eval": true}
+{"text_sha1": "e2ac6052065c85f1036a2877e2bcc9e260edffd4", "text": "Dress Cutter. Fixture Tailors.", "level": "occupation", "target": "9002.0200", "family": "9002", "view": "title", "in_eval": true}
+{"text_sha1": "a4f4239b150f22f30ccd8526a76929d87316fb16", "text": "Hat Maker. Fixture Tailors.", "level": "occupation", "target": "9002.0300", "family": "9002", "view": "title", "in_eval": true}
+{"text_sha1": "e9811a0597355d7ec70bb5b1d57362394aef81ad", "text": "Fur Sewer. Fixture Tailors.", "level": "occupation", "target": "9002.0400", "family": "9002", "view": "title", "in_eval": true}
+{"text_sha1": "082d72f688f322b3d7f0aeb8c156228e59af0370", "text": "Alteration Worker. Fixture Tailors.", "level": "occupation", "target": "9002.0500", "family": "9002", "view": "title", "in_eval": true}
+{"text_sha1": "c2004645929d6158eb53b28d66fb94b8ae3ac51d", "text": "Field Hand. Fixture Farm Labourers.", "level": "occupation", "target": "9003.0100", "family": "9003", "view": "title", "in_eval": true}
+{"text_sha1": "e4e78812b9709d76ec9264c30a19fae030a5a7c5", "text": "Harvest Picker. Fixture Farm Labourers.", "level": "occupation", "target": "9003.0200", "family": "9003", "view": "title", "in_eval": true}
+{"text_sha1": "e1a6c28f1e18b2f02f20a019357c9465ef5b74b1", "text": "Paddy Planter. Fixture Farm Labourers.", "level": "occupation", "target": "9003.0300", "family": "9003", "view": "title", "in_eval": true}
+{"text_sha1": "707e74bfc0dd309b46d42a4940f2cceb1026d4f3", "text": "Weeding Labourer. Fixture Farm Labourers.", "level": "occupation", "target": "9003.0400", "family": "9003", "view": "title", "in_eval": true}
+{"text_sha1": "98264d195e9eb9e48ccafdec690ec2ba406acaaa", "text": "Seed Sower. Fixture Farm Labourers.", "level": "occupation", "target": "9003.0500", "family": "9003", "view": "title", "in_eval": true}
+{"text_sha1": "227f127dac04c55e5c583c851c76bfcb0cfc05e6", "text": "House Wireman. Fixture Electricians.", "level": "occupation", "target": "9004.0100", "family": "9004", "view": "title", "in_eval": true}
+{"text_sha1": "ad3d3737399781e41b927a8ba810b1355c4dafeb", "text": "Panel Fitter. Fixture Electricians.", "level": "occupation", "target": "9004.0200", "family": "9004", "view": "title", "in_eval": true}
+{"text_sha1": "ade2b612629a061d710706c6ced1155cb0229977", "text": "Cable Jointer. Fixture Electricians.", "level": "occupation", "target": "9004.0300", "family": "9004", "view": "title", "in_eval": true}
+{"text_sha1": "f27c57ba4458b046a223ec88081982077fc71143", "text": "Lamp Repairer. Fixture Electricians.", "level": "occupation", "target": "9004.0400", "family": "9004", "view": "title", "in_eval": true}
+{"text_sha1": "5f13c2775df050b09a61e468a5525037cb7838c9", "text": "Meter Installer. Fixture Electricians.", "level": "occupation", "target": "9004.0500", "family": "9004", "view": "title", "in_eval": true}
+{"text_sha1": "3e926b2c6e6f34b5bc7d8c8ce96bc8e7cb60d411", "text": "Floor Sweeper. Fixture Cleaners.", "level": "occupation", "target": "9005.0100", "family": "9005", "view": "title", "in_eval": true}
+{"text_sha1": "8e5fd5c25f1e4c278cdec02ed61e33930cca4edd", "text": "Window Washer. Fixture Cleaners.", "level": "occupation", "target": "9005.0200", "family": "9005", "view": "title", "in_eval": true}
+{"text_sha1": "ef05cb0b601f32bd5e84e71b45b3eeff60bbdfec", "text": "Dish Cleaner. Fixture Cleaners.", "level": "occupation", "target": "9005.0300", "family": "9005", "view": "title", "in_eval": true}
+{"text_sha1": "ce1ce64d9ba270fe0a8208bf2e20c17a8e14cc0c", "text": "Toilet Cleaner. Fixture Cleaners.", "level": "occupation", "target": "9005.0400", "family": "9005", "view": "title", "in_eval": true}
+{"text_sha1": "f5e253b3e797c4659fb07969241c2a54f7621da1", "text": "Office Duster. Fixture Cleaners.", "level": "occupation", "target": "9005.0500", "family": "9005", "view": "title", "in_eval": true}
+{"text_sha1": "a44c75fce3e1352c47cd75a54471a3c2e20d9c2c", "text": "Night Watchman. Fixture Guards.", "level": "occupation", "target": "9006.0100", "family": "9006", "view": "title", "in_eval": true}
+{"text_sha1": "9ed558d3459c38fd4bb91afb617d2b731b08dc9b", "text": "Gate Keeper. Fixture Guards.", "level": "occupation", "target": "9006.0200", "family": "9006", "view": "title", "in_eval": true}
+{"text_sha1": "82455c5a60aeb3f232d6805b83cceb9bdb2210a6", "text": "Patrol Guard. Fixture Guards.", "level": "occupation", "target": "9006.0300", "family": "9006", "view": "title", "in_eval": true}
+{"text_sha1": "28c7233b3882fe433fbbe8184a10e0a3fcac69f1", "text": "Bank Guard. Fixture Guards.", "level": "occupation", "target": "9006.0400", "family": "9006", "view": "title", "in_eval": true}
+{"text_sha1": "63ff221f1c7f054fa2483cd25e1220b3e2aa4893", "text": "Store Detective. Fixture Guards.", "level": "occupation", "target": "9006.0500", "family": "9006", "view": "title", "in_eval": true}
+{"text_sha1": "d2570e611458d59882aaef58162861791ad2bce9", "text": "Fixture Bricklayers.", "level": "family", "target": "9001", "family": "9001", "view": "family", "in_eval": true}
+{"text_sha1": "dce0c3adb6b8ab20dfb905e42ded77f646ee09bf", "text": "राजमिस्त्री", "level": "family", "target": "9001", "family": "9001", "view": "hi", "in_eval": false}
+{"text_sha1": "b8a30141e92df13a874913048839f32bff518c4b", "text": "Fixture Tailors.", "level": "family", "target": "9002", "family": "9002", "view": "family", "in_eval": true}
+{"text_sha1": "fad5421a906595d192bbe68424db93fbe3b41d1c", "text": "Fixture Farm Labourers.", "level": "family", "target": "9003", "family": "9003", "view": "family", "in_eval": true}
+{"text_sha1": "ab789087a6a58f1974b6e3df4c209dec1d464795", "text": "Fixture Electricians.", "level": "family", "target": "9004", "family": "9004", "view": "family", "in_eval": true}
+{"text_sha1": "f927683e038c3b5dfa31fdc74c293276e9c3ad78", "text": "Fixture Cleaners.", "level": "family", "target": "9005", "family": "9005", "view": "family", "in_eval": true}
+{"text_sha1": "b5349ba6d37b1ce04db85b146963d249f22c06fd", "text": "Fixture Guards.", "level": "family", "target": "9006", "family": "9006", "view": "family", "in_eval": true}

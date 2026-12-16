@@ -1,0 +1,24 @@
+[embed]
+model = "bharatgenai/Param2-Embedding-1.4B"
+revision = ""            # commit hash, filled after access is granted
+q_instr = "Retrieve text based on user query."
+q_instr_alt = "Given a worker's description of their job, retrieve the official occupation that matches it."
+dims = 64
+max_length = 2048
+batch = 32
+concurrency = 2
+timeout_s = 20
+
+[search]
+rrf_k = 60
+top_n = 50
+w_dense = 1.0
+w_bm25 = 0.5
+k_families = 5
+k_occupations = 3
+bm25_k1 = 1.5
+bm25_b = 0.75
+max_query_chars = 500
+
+[web]
+example_query = "press wala"   # set at H6.3 to the chosen first-screen example
