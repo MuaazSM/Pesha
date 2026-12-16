@@ -1,0 +1,88 @@
+{
+  "calibrated": true,
+  "sets": {
+    "e1": {
+      "reason": "eval/e1.jsonl not present",
+      "status": "not run"
+    },
+    "e2_test": {
+      "reason": "eval/e2.jsonl not present",
+      "status": "not run"
+    },
+    "e3": {
+      "reason": "eval/e3.jsonl not present",
+      "status": "not run"
+    },
+    "gate": {
+      "n": 30,
+      "note": "smoke set, written by us, not evidence",
+      "status": "run",
+      "systems": {
+        "bm25": {
+          "hit1": {
+            "hits": 6,
+            "n": 30,
+            "rate": 0.2,
+            "wilson": [
+              0.095,
+              0.3731
+            ]
+          },
+          "hit5": {
+            "hits": 10,
+            "n": 30,
+            "rate": 0.3333,
+            "wilson": [
+              0.1923,
+              0.5122
+            ]
+          },
+          "n": 30
+        },
+        "dense": {
+          "hit1": {
+            "hits": 16,
+            "n": 30,
+            "rate": 0.5333,
+            "wilson": [
+              0.3614,
+              0.6977
+            ]
+          },
+          "hit5": {
+            "hits": 23,
+            "n": 30,
+            "rate": 0.7667,
+            "wilson": [
+              0.5907,
+              0.8821
+            ]
+          },
+          "n": 30
+        },
+        "full": {
+          "hit1": {
+            "hits": 15,
+            "n": 30,
+            "rate": 0.5,
+            "wilson": [
+              0.3315,
+              0.6685
+            ]
+          },
+          "hit5": {
+            "hits": 23,
+            "n": 30,
+            "rate": 0.7667,
+            "wilson": [
+              0.5907,
+              0.8821
+            ]
+          },
+          "n": 30
+        }
+      }
+    }
+  },
+  "t_low": 0.6581135630607605
+}

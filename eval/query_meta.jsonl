@@ -58,3 +58,8 @@
 {"row": 57, "key": "991f5ea3250f02a54deb06321a4ef8aeed925b82", "text": "gardener at a bungalow", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "gate"}
 {"row": 58, "key": "5dccb2ca03f1d430cb585dd21912c9619d0ac8ab", "text": "beauty parlour", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "gate"}
 {"row": 59, "key": "3930fe08733ec0eacde8eefa01ff048a5224fd74", "text": "waiter in a hotel", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "gate"}
+{"row": 60, "key": "b61f614363f228680c720bf8c988cd54e471b60d", "text": "centring work", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "demo"}
+{"row": 61, "key": "fd23c06cc4ea22edf2af03eacf30c808dfeb72c9", "text": "helper at construction site", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "demo"}
+{"row": 62, "key": "3e21b1be2497fe552de600b01554d29f13330293", "text": "cycle puncture shop", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "demo"}
+{"row": 63, "key": "7b2b03968b2246e30928aa126eb5eb995d4a1403", "text": "ragpicker", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "demo"}
+{"row": 64, "key": "6add567de3e6be74169a6d817228cc82f780b79a", "text": "tea stall", "instruction": "Given a worker's description of their job, retrieve the official occupation that matches it.", "set": "demo"}
