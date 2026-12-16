@@ -1,0 +1,61 @@
+{"id": "s1-01", "set": "s1", "split": "test", "text": "main taxi chalata hoon, apni gaadi hai", "script": "latin", "gold_family": "8322", "subset": "roman"}
+{"id": "s1-02", "set": "s1", "split": "test", "text": "ghar mein bijli ki wiring karta hoon", "script": "latin", "gold_family": "7411", "subset": "roman"}
+{"id": "s1-03", "set": "s1", "split": "test", "text": "nal aur pipe fitting ka kaam karta hoon", "script": "latin", "gold_family": "7126", "subset": "roman"}
+{"id": "s1-04", "set": "s1", "split": "test", "text": "khet mein gehu aur dhaan ugata hoon", "script": "latin", "gold_family": "6111", "subset": "roman"}
+{"id": "s1-05", "set": "s1", "split": "test", "text": "bhains palta hoon, doodh bechta hoon", "script": "latin", "gold_family": "6121", "subset": "roman"}
+{"id": "s1-06", "set": "s1", "split": "test", "text": "murgi farm chalata hoon", "script": "latin", "gold_family": "6122", "subset": "roman"}
+{"id": "s1-07", "set": "s1", "split": "test", "text": "nadi mein machhli pakadta hoon", "script": "latin", "gold_family": "6222", "subset": "roman"}
+{"id": "s1-08", "set": "s1", "split": "test", "text": "deewaron pe rang rogan karta hoon", "script": "latin", "gold_family": "7131", "subset": "roman"}
+{"id": "s1-09", "set": "s1", "split": "test", "text": "welding ka kaam karta hoon workshop mein", "script": "latin", "gold_family": "7212", "subset": "roman"}
+{"id": "s1-10", "set": "s1", "split": "test", "text": "bike aur scooter repair karta hoon", "script": "latin", "gold_family": "7231", "subset": "roman"}
+{"id": "s1-11", "set": "s1", "split": "test", "text": "salon mein baal kaatta hoon", "script": "latin", "gold_family": "5141", "subset": "roman"}
+{"id": "s1-12", "set": "s1", "split": "test", "text": "dhabe mein khana banata hoon", "script": "latin", "gold_family": "5120", "subset": "roman"}
+{"id": "s1-13", "set": "s1", "split": "test", "text": "hotel mein khana parosta hoon", "script": "latin", "gold_family": "5131", "subset": "roman"}
+{"id": "s1-14", "set": "s1", "split": "test", "text": "ghar ghar jaake jhaadu pocha karti hoon", "script": "latin", "gold_family": "9111", "subset": "roman"}
+{"id": "s1-15", "set": "s1", "split": "test", "text": "building ka chowkidar hoon", "script": "latin", "gold_family": "5414", "subset": "roman"}
+{"id": "s1-16", "set": "s1", "split": "test", "text": "lambi route pe truck chalata hoon", "script": "latin", "gold_family": "8332", "subset": "roman"}
+{"id": "s1-17", "set": "s1", "split": "test", "text": "cycle rickshaw chalata hoon", "script": "latin", "gold_family": "9331", "subset": "roman"}
+{"id": "s1-18", "set": "s1", "split": "test", "text": "sone chaandi ke gehne banata hoon", "script": "latin", "gold_family": "7313", "subset": "roman"}
+{"id": "s1-19", "set": "s1", "split": "test", "text": "mitti ke bartan banata hoon chaak pe", "script": "latin", "gold_family": "7314", "subset": "roman"}
+{"id": "s1-20", "set": "s1", "split": "test", "text": "mochi hoon, joote banata aur silta hoon", "script": "latin", "gold_family": "7536", "subset": "roman"}
+{"id": "s1-21", "set": "s1", "split": "test", "text": "istri wala hoon, kapde press karta hoon", "script": "latin", "gold_family": "9121", "subset": "roman"}
+{"id": "s1-22", "set": "s1", "split": "test", "text": "nagar nigam mein sadak pe jhaadu lagata hoon", "script": "latin", "gold_family": "9613", "subset": "roman"}
+{"id": "s1-23", "set": "s1", "split": "test", "text": "gaadi mein kooda uthata hoon", "script": "latin", "gold_family": "9611", "subset": "roman"}
+{"id": "s1-24", "set": "s1", "split": "test", "text": "bakery mein bread aur biscuit banata hoon", "script": "latin", "gold_family": "7512", "subset": "roman"}
+{"id": "s1-25", "set": "s1", "split": "test", "text": "halwai hoon, mithai banata hoon", "script": "latin", "gold_family": "7512", "subset": "roman"}
+{"id": "s1-26", "set": "s1", "split": "test", "text": "creche mein bachchon ki dekhbhal karti hoon", "script": "latin", "gold_family": "5311", "subset": "roman"}
+{"id": "s1-27", "set": "s1", "split": "test", "text": "AC aur fridge repair karta hoon", "script": "latin", "gold_family": "7127", "subset": "roman"}
+{"id": "s1-28", "set": "s1", "split": "test", "text": "courier ke parcel ghar ghar deliver karta hoon", "script": "latin", "gold_family": "9621", "subset": "roman"}
+{"id": "s1-29", "set": "s1", "split": "test", "text": "godam mein bori uthata aur rakhta hoon", "script": "latin", "gold_family": "9333", "subset": "roman"}
+{"id": "s1-30", "set": "s1", "split": "test", "text": "deewar pe plaster karta hoon", "script": "latin", "gold_family": "7123", "subset": "roman"}
+{"id": "s1-31", "set": "s1", "split": "test", "text": "factory mein silai machine chalati hoon", "script": "latin", "gold_family": "8153", "subset": "roman"}
+{"id": "s1-32", "set": "s1", "split": "test", "text": "मैं खेत में मजदूरी करता हूँ", "script": "devanagari", "gold_family": "9211", "subset": "deva"}
+{"id": "s1-33", "set": "s1", "split": "test", "text": "मधुमक्खी पालन करता हूँ, शहद बेचता हूँ", "script": "devanagari", "gold_family": "6123", "subset": "deva"}
+{"id": "s1-34", "set": "s1", "split": "test", "text": "मैं बस चलाता हूँ", "script": "devanagari", "gold_family": "8331", "subset": "deva"}
+{"id": "s1-35", "set": "s1", "split": "test", "text": "बस में टिकट काटता हूँ", "script": "devanagari", "gold_family": "5112", "subset": "deva"}
+{"id": "s1-36", "set": "s1", "split": "test", "text": "दूध से पनीर और दही बनाता हूँ", "script": "devanagari", "gold_family": "7513", "subset": "deva"}
+{"id": "s1-37", "set": "s1", "split": "test", "text": "बढ़ई हूँ, दरवाज़े और खिड़कियाँ बनाता हूँ", "script": "devanagari", "gold_family": "7115", "subset": "deva"}
+{"id": "s1-38", "set": "s1", "split": "test", "text": "बोरवेल और कुएँ खोदता हूँ", "script": "devanagari", "gold_family": "8113", "subset": "deva"}
+{"id": "s1-39", "set": "s1", "split": "test", "text": "लोहार हूँ, लोहे के औज़ार बनाता हूँ", "script": "devanagari", "gold_family": "7221", "subset": "deva"}
+{"id": "s1-40", "set": "s1", "split": "test", "text": "पेट्रोल पंप पर गाड़ियों में तेल भरता हूँ", "script": "devanagari", "gold_family": "5245", "subset": "deva"}
+{"id": "s1-41", "set": "s1", "split": "test", "text": "छत पर खपरैल लगाता हूँ", "script": "devanagari", "gold_family": "7121", "subset": "deva"}
+{"id": "s1-42", "set": "s1", "split": "test", "text": "होटल के कमरे साफ़ करती हूँ", "script": "devanagari", "gold_family": "9112", "subset": "deva"}
+{"id": "s1-43", "set": "s1", "split": "test", "text": "गाड़ियाँ धोता हूँ", "script": "devanagari", "gold_family": "9122", "subset": "deva"}
+{"id": "s1-44", "set": "s1", "split": "test", "text": "दर्ज़ी हूँ, ब्लाउज़ सिलता हूँ", "script": "devanagari", "gold_family": "7531", "subset": "deva"}
+{"id": "s1-45", "set": "s1", "split": "test", "text": "फ़ायर ब्रिगेड में आग बुझाता हूँ", "script": "devanagari", "gold_family": "5411", "subset": "deva"}
+{"id": "s1-46", "set": "s1", "split": "test", "text": "माली हूँ, बगीचे की देखभाल करता हूँ", "script": "devanagari", "gold_family": "6113", "subset": "deva"}
+{"id": "s1-47", "set": "s1", "split": "test", "text": "कसाई हूँ, मटन काटता और बेचता हूँ", "script": "devanagari", "gold_family": "7511", "subset": "deva"}
+{"id": "s1-48", "set": "s1", "split": "test", "text": "घर पर बीड़ी बनाती हूँ", "script": "devanagari", "gold_family": "7516", "subset": "deva"}
+{"id": "s1-49", "set": "s1", "split": "test", "text": "बाँस की टोकरी बुनता हूँ", "script": "devanagari", "gold_family": "7317", "subset": "deva"}
+{"id": "s1-50", "set": "s1", "split": "test", "text": "कपड़ों पर कढ़ाई का काम करती हूँ", "script": "devanagari", "gold_family": "7533", "subset": "deva"}
+{"id": "s1-51", "set": "s1", "split": "test", "text": "पुलिस में सिपाही हूँ", "script": "devanagari", "gold_family": "5412", "subset": "deva"}
+{"id": "s1-52", "set": "s1", "split": "test", "text": "I drive a crane at the port", "script": "latin", "gold_family": "8343", "subset": "en"}
+{"id": "s1-53", "set": "s1", "split": "test", "text": "forklift driver in a warehouse", "script": "latin", "gold_family": "8344", "subset": "en"}
+{"id": "s1-54", "set": "s1", "split": "test", "text": "I repair tractors and farm machines", "script": "latin", "gold_family": "7233", "subset": "en"}
+{"id": "s1-55", "set": "s1", "split": "test", "text": "I put up and repair power lines on poles", "script": "latin", "gold_family": "7413", "subset": "en"}
+{"id": "s1-56", "set": "s1", "split": "test", "text": "I pack boxes by hand in a factory", "script": "latin", "gold_family": "9321", "subset": "en"}
+{"id": "s1-57", "set": "s1", "split": "test", "text": "I make glass bangles", "script": "latin", "gold_family": "7315", "subset": "en"}
+{"id": "s1-58", "set": "s1", "split": "test", "text": "I print wedding cards on a printing press", "script": "latin", "gold_family": "7322", "subset": "en"}
+{"id": "s1-59", "set": "s1", "split": "test", "text": "I bind books", "script": "latin", "gold_family": "7323", "subset": "en"}
+{"id": "s1-60", "set": "s1", "split": "test", "text": "I go door to door reading electricity meters", "script": "latin", "gold_family": "9623", "subset": "en"}
+{"id": "s1-61", "set": "s1", "split": "test", "text": "I drive a JCB on construction sites", "script": "latin", "gold_family": "8342", "subset": "en"}
