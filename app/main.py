@@ -73,5 +73,12 @@ def _include_route_modules() -> None:
 
 _include_route_modules()
 
+
+@app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+async def _unknown_api(path: str) -> JSONResponse:
+    """Unknown /api paths answer with the JSON error shape, never with the site's 404 page."""
+    raise ApiProblem(404, "not_found", "no such API path")
+
+
 if WEB_OUT.is_dir():  # after every /api route
     app.mount("/", StaticFiles(directory=WEB_OUT, html=True), name="site")
