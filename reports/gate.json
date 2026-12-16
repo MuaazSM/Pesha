@@ -1,0 +1,897 @@
+{
+  "band": "18 or more of 30",
+  "chosen": "q_instr_alt",
+  "chosen_hits": 24,
+  "chosen_text": "Given a worker's description of their job, retrieve the official occupation that matches it.",
+  "decision": "Proceed.",
+  "q_instr": {
+    "by_subset": {
+      "deva": {
+        "hits": 7,
+        "total": 8
+      },
+      "english": {
+        "hits": 10,
+        "total": 10
+      },
+      "roman": {
+        "hits": 4,
+        "total": 12
+      }
+    },
+    "hits": 21,
+    "text": "Retrieve text based on user query.",
+    "total": 30
+  },
+  "q_instr_alt": {
+    "by_subset": {
+      "deva": {
+        "hits": 8,
+        "total": 8
+      },
+      "english": {
+        "hits": 10,
+        "total": 10
+      },
+      "roman": {
+        "hits": 6,
+        "total": 12
+      }
+    },
+    "hits": 24,
+    "text": "Given a worker's description of their job, retrieve the official occupation that matches it.",
+    "total": 30
+  },
+  "queries": [
+    {
+      "gold_family": "7112",
+      "id": "gate-01",
+      "q_instr": {
+        "best_score": 0.561409,
+        "hit": false,
+        "top5": [
+          "7313",
+          "9313",
+          "2612",
+          "8190",
+          "4323"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.643082,
+        "hit": false,
+        "top5": [
+          "3341",
+          "4323",
+          "2612",
+          "7313",
+          "9313"
+        ]
+      },
+      "subset": "roman",
+      "text": "raj mistri ka kaam"
+    },
+    {
+      "gold_family": "7531",
+      "id": "gate-02",
+      "q_instr": {
+        "best_score": 0.595999,
+        "hit": false,
+        "top5": [
+          "3118",
+          "9121",
+          "9321",
+          "7322",
+          "7318"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.684406,
+        "hit": false,
+        "top5": [
+          "9121",
+          "9112",
+          "8151",
+          "8154",
+          "7318"
+        ]
+      },
+      "subset": "roman",
+      "text": "darzi hoon, kapde silta hoon"
+    },
+    {
+      "gold_family": "9211",
+      "id": "gate-03",
+      "q_instr": {
+        "best_score": 0.624044,
+        "hit": false,
+        "top5": [
+          "6111",
+          "6130",
+          "1311",
+          "6121",
+          "6112"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.746027,
+        "hit": true,
+        "top5": [
+          "6130",
+          "8341",
+          "9211",
+          "6112",
+          "1311"
+        ]
+      },
+      "subset": "roman",
+      "text": "kheton mein majdoori"
+    },
+    {
+      "gold_family": "7411",
+      "id": "gate-04",
+      "q_instr": {
+        "best_score": 0.568825,
+        "hit": true,
+        "top5": [
+          "8212",
+          "7411",
+          "9313",
+          "3323",
+          "3131"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.652766,
+        "hit": true,
+        "top5": [
+          "9313",
+          "7413",
+          "8212",
+          "7411",
+          "7124"
+        ]
+      },
+      "subset": "roman",
+      "text": "bijli mistri"
+    },
+    {
+      "gold_family": "9111",
+      "id": "gate-05",
+      "q_instr": {
+        "best_score": 0.628262,
+        "hit": false,
+        "top5": [
+          "5152",
+          "5120",
+          "5414",
+          "7111",
+          "5243"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.73153,
+        "hit": false,
+        "top5": [
+          "5152",
+          "5131",
+          "5311",
+          "9112",
+          "9313"
+        ]
+      },
+      "subset": "roman",
+      "text": "gharon mein jhaadu pocha"
+    },
+    {
+      "gold_family": "5141",
+      "id": "gate-06",
+      "q_instr": {
+        "best_score": 0.586146,
+        "hit": false,
+        "top5": [
+          "3323",
+          "5243",
+          "9520",
+          "5212",
+          "4321"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.671178,
+        "hit": false,
+        "top5": [
+          "4321",
+          "5249",
+          "5211",
+          "5131",
+          "3323"
+        ]
+      },
+      "subset": "roman",
+      "text": "nai ki dukaan"
+    },
+    {
+      "gold_family": "8332",
+      "id": "gate-07",
+      "q_instr": {
+        "best_score": 0.710147,
+        "hit": true,
+        "top5": [
+          "8332",
+          "8322",
+          "8331",
+          "9332",
+          "4323"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.777049,
+        "hit": true,
+        "top5": [
+          "8332",
+          "8322",
+          "8331",
+          "9331",
+          "9333"
+        ]
+      },
+      "subset": "roman",
+      "text": "truck chalata hoon"
+    },
+    {
+      "gold_family": "5414",
+      "id": "gate-08",
+      "q_instr": {
+        "best_score": 0.623064,
+        "hit": false,
+        "top5": [
+          "3434",
+          "7318",
+          "7314",
+          "5120",
+          "9321"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.628512,
+        "hit": false,
+        "top5": [
+          "5131",
+          "7314",
+          "9211",
+          "9321",
+          "9629"
+        ]
+      },
+      "subset": "roman",
+      "text": "chowkidar"
+    },
+    {
+      "gold_family": "9121",
+      "id": "gate-09",
+      "q_instr": {
+        "best_score": 0.68566,
+        "hit": true,
+        "top5": [
+          "7322",
+          "8171",
+          "7321",
+          "9121",
+          "3122"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.731683,
+        "hit": true,
+        "top5": [
+          "7322",
+          "8171",
+          "7321",
+          "4131",
+          "9121"
+        ]
+      },
+      "subset": "roman",
+      "text": "kapde press karta hoon"
+    },
+    {
+      "gold_family": "7231",
+      "id": "gate-10",
+      "q_instr": {
+        "best_score": 0.700688,
+        "hit": false,
+        "top5": [
+          "7125",
+          "8321",
+          "8322",
+          "9122",
+          "9332"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.72915,
+        "hit": true,
+        "top5": [
+          "8321",
+          "8322",
+          "7231",
+          "7125",
+          "7132"
+        ]
+      },
+      "subset": "roman",
+      "text": "gaadi ka mistri"
+    },
+    {
+      "gold_family": "7212",
+      "id": "gate-11",
+      "q_instr": {
+        "best_score": 0.750074,
+        "hit": true,
+        "top5": [
+          "7212",
+          "3122",
+          "8212",
+          "7313",
+          "7221"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.820496,
+        "hit": true,
+        "top5": [
+          "7212",
+          "8212",
+          "3122",
+          "7221",
+          "7213"
+        ]
+      },
+      "subset": "roman",
+      "text": "welding ka kaam"
+    },
+    {
+      "gold_family": "7131",
+      "id": "gate-12",
+      "q_instr": {
+        "best_score": 0.6379,
+        "hit": false,
+        "top5": [
+          "7522",
+          "9211",
+          "7322",
+          "7112",
+          "8171"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.688167,
+        "hit": false,
+        "top5": [
+          "5131",
+          "6112",
+          "9211",
+          "7522",
+          "5311"
+        ]
+      },
+      "subset": "roman",
+      "text": "putai ka kaam"
+    },
+    {
+      "gold_family": "7115",
+      "id": "gate-13",
+      "q_instr": {
+        "best_score": 0.694833,
+        "hit": true,
+        "top5": [
+          "9313",
+          "6210",
+          "7115",
+          "7521",
+          "8111"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.725923,
+        "hit": true,
+        "top5": [
+          "9313",
+          "7115",
+          "7112",
+          "7214",
+          "7221"
+        ]
+      },
+      "subset": "deva",
+      "text": "बढ़ई का काम"
+    },
+    {
+      "gold_family": "7536",
+      "id": "gate-14",
+      "q_instr": {
+        "best_score": 0.61338,
+        "hit": false,
+        "top5": [
+          "3434",
+          "5212",
+          "8160",
+          "5120",
+          "2612"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.640032,
+        "hit": true,
+        "top5": [
+          "7318",
+          "8160",
+          "7314",
+          "7313",
+          "7536"
+        ]
+      },
+      "subset": "deva",
+      "text": "मोची"
+    },
+    {
+      "gold_family": "7126",
+      "id": "gate-15",
+      "q_instr": {
+        "best_score": 0.683658,
+        "hit": true,
+        "top5": [
+          "7126",
+          "7212",
+          "7412",
+          "8141",
+          "3123"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.788056,
+        "hit": true,
+        "top5": [
+          "7126",
+          "7212",
+          "7112",
+          "3123",
+          "7412"
+        ]
+      },
+      "subset": "deva",
+      "text": "नल फिटिंग का काम"
+    },
+    {
+      "gold_family": "5120",
+      "id": "gate-16",
+      "q_instr": {
+        "best_score": 0.712875,
+        "hit": true,
+        "top5": [
+          "3434",
+          "5131",
+          "5120",
+          "5151",
+          "9412"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.774041,
+        "hit": true,
+        "top5": [
+          "5120",
+          "5151",
+          "5131",
+          "1411",
+          "9412"
+        ]
+      },
+      "subset": "deva",
+      "text": "होटल में खाना बनाता हूँ"
+    },
+    {
+      "gold_family": "6121",
+      "id": "gate-17",
+      "q_instr": {
+        "best_score": 0.747668,
+        "hit": true,
+        "top5": [
+          "6121",
+          "7513",
+          "6129",
+          "6122",
+          "1311"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.789653,
+        "hit": true,
+        "top5": [
+          "6121",
+          "7513",
+          "1311",
+          "6122",
+          "6130"
+        ]
+      },
+      "subset": "deva",
+      "text": "गाय भैंस पालते हैं, दूध बेचते हैं"
+    },
+    {
+      "gold_family": "9611",
+      "id": "gate-18",
+      "q_instr": {
+        "best_score": 0.757985,
+        "hit": true,
+        "top5": [
+          "9611",
+          "7318",
+          "8111",
+          "9333",
+          "8342"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.795811,
+        "hit": true,
+        "top5": [
+          "9611",
+          "9333",
+          "7318",
+          "8342",
+          "9613"
+        ]
+      },
+      "subset": "deva",
+      "text": "कचरा उठाने का काम"
+    },
+    {
+      "gold_family": "9331",
+      "id": "gate-19",
+      "q_instr": {
+        "best_score": 0.740962,
+        "hit": true,
+        "top5": [
+          "9331",
+          "8321",
+          "7231",
+          "7233",
+          "8141"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.784328,
+        "hit": true,
+        "top5": [
+          "9331",
+          "8321",
+          "7233",
+          "7231",
+          "8331"
+        ]
+      },
+      "subset": "deva",
+      "text": "साइकिल रिक्शा चलाता हूँ"
+    },
+    {
+      "gold_family": "6222",
+      "id": "gate-20",
+      "q_instr": {
+        "best_score": 0.75264,
+        "hit": true,
+        "top5": [
+          "6224",
+          "6223",
+          "6222",
+          "6221",
+          "7541"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.795471,
+        "hit": true,
+        "top5": [
+          "6223",
+          "6222",
+          "6224",
+          "6221",
+          "2132"
+        ]
+      },
+      "subset": "deva",
+      "text": "मछली पकड़ते हैं"
+    },
+    {
+      "gold_family": "7122",
+      "id": "gate-21",
+      "q_instr": {
+        "best_score": 0.743271,
+        "hit": true,
+        "top5": [
+          "7122",
+          "7121",
+          "8181",
+          "7112",
+          "7412"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.775549,
+        "hit": true,
+        "top5": [
+          "7122",
+          "8181",
+          "7121",
+          "7112",
+          "7314"
+        ]
+      },
+      "subset": "english",
+      "text": "tile fitting"
+    },
+    {
+      "gold_family": "9121",
+      "id": "gate-22",
+      "q_instr": {
+        "best_score": 0.643365,
+        "hit": true,
+        "top5": [
+          "7322",
+          "8171",
+          "9121",
+          "8157",
+          "5243"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.674341,
+        "hit": true,
+        "top5": [
+          "8171",
+          "7322",
+          "9121",
+          "3122",
+          "8157"
+        ]
+      },
+      "subset": "english",
+      "text": "press wala"
+    },
+    {
+      "gold_family": "5414",
+      "id": "gate-23",
+      "q_instr": {
+        "best_score": 0.755265,
+        "hit": true,
+        "top5": [
+          "5414",
+          "5413",
+          "5132",
+          "5131",
+          "7311"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.79514,
+        "hit": true,
+        "top5": [
+          "5414",
+          "5413",
+          "9629",
+          "3341",
+          "5412"
+        ]
+      },
+      "subset": "english",
+      "text": "watchman"
+    },
+    {
+      "gold_family": "9111",
+      "id": "gate-24",
+      "q_instr": {
+        "best_score": 0.610273,
+        "hit": true,
+        "top5": [
+          "5152",
+          "9111",
+          "5141",
+          "5311",
+          "5131"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.709566,
+        "hit": true,
+        "top5": [
+          "9111",
+          "5152",
+          "5131",
+          "9112",
+          "5311"
+        ]
+      },
+      "subset": "english",
+      "text": "maid"
+    },
+    {
+      "gold_family": "9621",
+      "id": "gate-25",
+      "q_instr": {
+        "best_score": 0.694274,
+        "hit": true,
+        "top5": [
+          "8321",
+          "9621",
+          "5243",
+          "9321",
+          "9333"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.712429,
+        "hit": true,
+        "top5": [
+          "9621",
+          "8321",
+          "9333",
+          "5243",
+          "9321"
+        ]
+      },
+      "subset": "english",
+      "text": "delivery boy"
+    },
+    {
+      "gold_family": "9333",
+      "id": "gate-26",
+      "q_instr": {
+        "best_score": 0.729291,
+        "hit": true,
+        "top5": [
+          "9333",
+          "9321",
+          "8342",
+          "8111",
+          "8311"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.842365,
+        "hit": true,
+        "top5": [
+          "9333",
+          "8344",
+          "8342",
+          "8332",
+          "8343"
+        ]
+      },
+      "subset": "english",
+      "text": "loading unloading"
+    },
+    {
+      "gold_family": "7123",
+      "id": "gate-27",
+      "q_instr": {
+        "best_score": 0.760094,
+        "hit": true,
+        "top5": [
+          "7123",
+          "7112",
+          "7132",
+          "7131",
+          "7114"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.831208,
+        "hit": true,
+        "top5": [
+          "7123",
+          "7114",
+          "7112",
+          "7131",
+          "7314"
+        ]
+      },
+      "subset": "english",
+      "text": "plaster work"
+    },
+    {
+      "gold_family": "6113",
+      "id": "gate-28",
+      "q_instr": {
+        "best_score": 0.643733,
+        "hit": true,
+        "top5": [
+          "6113",
+          "6112",
+          "6310",
+          "6130",
+          "6210"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.698292,
+        "hit": true,
+        "top5": [
+          "6113",
+          "5152",
+          "6112",
+          "6210",
+          "6310"
+        ]
+      },
+      "subset": "english",
+      "text": "gardener at a bungalow"
+    },
+    {
+      "gold_family": "5142",
+      "id": "gate-29",
+      "q_instr": {
+        "best_score": 0.698203,
+        "hit": true,
+        "top5": [
+          "5142",
+          "5141",
+          "4226",
+          "7531",
+          "7313"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.760592,
+        "hit": true,
+        "top5": [
+          "5142",
+          "5141",
+          "4226",
+          "7531",
+          "7313"
+        ]
+      },
+      "subset": "english",
+      "text": "beauty parlour"
+    },
+    {
+      "gold_family": "5131",
+      "id": "gate-30",
+      "q_instr": {
+        "best_score": 0.80241,
+        "hit": true,
+        "top5": [
+          "5131",
+          "4224",
+          "5151",
+          "9621",
+          "1411"
+        ]
+      },
+      "q_instr_alt": {
+        "best_score": 0.792745,
+        "hit": true,
+        "top5": [
+          "5131",
+          "5151",
+          "4224",
+          "9621",
+          "9112"
+        ]
+      },
+      "subset": "english",
+      "text": "waiter in a hotel"
+    }
+  ],
+  "romanised": {
+    "a6_score_condition_met": true,
+    "hits": 6,
+    "total": 12
+  },
+  "top_k": 5,
+  "views": [
+    "title",
+    "family"
+  ]
+}

@@ -1,8 +1,8 @@
 [embed]
 model = "bharatgenai/Param2-Embedding-1.4B"
 revision = ""            # commit hash, filled after access is granted
-q_instr = "Retrieve text based on user query."
-q_instr_alt = "Given a worker's description of their job, retrieve the official occupation that matches it."
+q_instr = "Given a worker's description of their job, retrieve the official occupation that matches it."
+q_instr_alt = "Retrieve text based on user query."   # the model card's instruction; lost the gate 21 vs 24 of 30
 dims = 2048
 max_length = 2048
 batch = 32
