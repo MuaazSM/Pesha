@@ -361,3 +361,54 @@
     padding: var(--s-3);
   }
 }
+
+/* Devanagari type scale (design tokens, Devanagari column) */
+.eyebrow:lang(hi) {
+  font-size: var(--deva-eyebrow-size);
+  line-height: var(--deva-eyebrow-lh);
+}
+
+.lede:lang(hi) {
+  font-size: var(--deva-body-lg-size);
+  line-height: var(--deva-body-lg-lh);
+}
+
+.heroInput:lang(hi) {
+  font-size: var(--deva-body-lg-size);
+}
+
+.primary:lang(hi),
+.secondary:lang(hi) {
+  font-size: var(--deva-body-size);
+}
+
+.privacy:lang(hi) {
+  font-size: var(--deva-small-size);
+  line-height: var(--deva-small-lh);
+}
+
+.sectionSub:lang(hi) {
+  font-size: var(--deva-body-lg-size);
+  line-height: var(--deva-body-lg-lh);
+}
+
+.exampleQuery:lang(hi) {
+  font-size: var(--deva-body-lg-size);
+  line-height: var(--deva-body-lg-lh);
+}
+
+.step:lang(hi) {
+  font-size: var(--deva-body-lg-size);
+  line-height: var(--deva-body-lg-lh);
+}
+
+.table thead th:lang(hi),
+.table thead td:lang(hi) {
+  font-size: var(--deva-eyebrow-size);
+  line-height: var(--deva-eyebrow-lh);
+}
+
+.notMeasured:lang(hi) {
+  font-size: var(--deva-small-size);
+  line-height: var(--deva-small-lh);
+}

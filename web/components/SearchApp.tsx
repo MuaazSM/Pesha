@@ -5,8 +5,8 @@ import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
 import { ApiError, search } from "@/lib/api";
 import { APP_CHIPS } from "@/lib/examples";
 import { searchHref } from "@/lib/links";
-import { langOf } from "@/lib/script";
-import { isStringKey, t } from "@/lib/strings";
+import { textLang, useI18n } from "@/lib/i18n";
+import { isStringKey } from "@/lib/strings";
 import type { SearchResponse } from "@/lib/types";
 import { Chips } from "./Chips";
 import { CompareColumns } from "./CompareColumns";
@@ -27,6 +27,7 @@ interface Props {
 type Outcome = { kind: "idle" } | { kind: "busy" } | { kind: "failed" } | { kind: "done"; response: SearchResponse };
 
 export function SearchApp({ q, compare }: Props) {
+  const { t } = useI18n();
   const router = useRouter();
   const [text, setText] = useState(q ?? "");
   const [rerun, setRerun] = useState(0);
@@ -104,7 +105,7 @@ export function SearchApp({ q, compare }: Props) {
                 maxLength={MAX_CHARS}
                 placeholder={t("PLACEHOLDER")}
                 value={text}
-                lang={langOf(text)}
+                lang={textLang(text)}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={onKeyDown}
                 spellCheck={false}
@@ -144,6 +145,7 @@ interface ResultsProps {
 }
 
 function Results({ outcome, compare, pending, onToggleCompare }: ResultsProps) {
+  const { t } = useI18n();
   if (outcome.kind === "busy") return <Notice message="MSG_BUSY" />;
   if (outcome.kind !== "done") return null;
   const { response } = outcome;

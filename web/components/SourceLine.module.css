@@ -5,3 +5,9 @@
   padding-top: var(--s-3);
   border-top: var(--border);
 }
+
+/* Devanagari type scale (design tokens, Devanagari column) */
+.source:lang(hi) {
+  font-size: var(--deva-small-size);
+  line-height: var(--deva-small-lh);
+}

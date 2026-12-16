@@ -131,3 +131,42 @@ test("every line of the STRINGS table is in the checked format", () => {
   const lines = read(join(WEB, "lib", "strings.ts")).split("\n").filter((l) => /^\s{2}[A-Z][A-Z0-9_]*:/.test(l));
   assert.equal(stringTable().size, lines.length);
 });
+
+test("both built pages carry the EN | हिं toggle, and the page starts in English", () => {
+  for (const page of ["index.html", join("search", "index.html")]) {
+    const html = read(join(OUT, page));
+    assert.match(html, /<button[^>]*\blang="en"[^>]*>EN<\/button>/, `${page}: EN toggle button missing`);
+    assert.match(html, /<button[^>]*\blang="hi"[^>]*>हिं<\/button>/, `${page}: हिं toggle button missing`);
+    assert.match(html, /<html[^>]*\blang="en"/, `${page}: the built page must start with lang="en"`);
+  }
+});
+
+test("components read strings through the language context, not the English-only t()", () => {
+  const offenders = walk(WEB, (p) => p.endsWith(".tsx"))
+    .filter((file) => /import\s*\{[^}]*\bt\b[^}]*\}\s*from\s*"@\/lib\/strings"/.test(read(file)))
+    .map((file) => relative(WEB, file))
+    // app/layout.tsx uses the English t() for the static page metadata, where no React context exists.
+    .filter((file) => file !== join("app", "layout.tsx"));
+  assert.deepEqual(offenders, [], `use useI18n().t in: ${offenders.join(", ")}`);
+});
+
+test("localStorage is only touched inside try/catch", () => {
+  const source = read(join(WEB, "lib", "i18n.tsx"));
+  const uses = source.match(/localStorage\./g) ?? [];
+  assert.ok(uses.length > 0, "i18n.tsx does not use localStorage");
+  for (const m of source.matchAll(/localStorage\./g)) {
+    const before = source.slice(0, m.index);
+    const lastTry = before.lastIndexOf("try {");
+    const lastCatch = before.lastIndexOf("} catch");
+    assert.ok(lastTry > lastCatch, `localStorage use at offset ${m.index} is outside a try block`);
+  }
+});
+
+test("official titles and descriptions are marked lang=\"en\"", () => {
+  const checks = [
+    ["components/FamilyCard.tsx", /<h3[^>]*lang="en"/],
+    ["components/OccupationRow.tsx", /className=\{styles\.description\} lang="en"/],
+    ["components/OccupationRow.tsx", /className=\{styles\.title\} lang="en"/],
+  ];
+  for (const [file, pattern] of checks) assert.match(read(join(WEB, file)), pattern, `${file}: ${pattern}`);
+});

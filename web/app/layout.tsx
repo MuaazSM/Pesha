@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { LangProvider } from "@/lib/i18n";
 import { t } from "@/lib/strings";
 import { plexDevanagari, plexMono, plexSans, plexSerif } from "./fonts";
 import "@/styles/tokens.css";
@@ -22,7 +23,9 @@ const fontVars = [plexSans.variable, plexDevanagari.variable, plexSerif.variable
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" translate="no" className={fontVars}>
-      <body>{children}</body>
+      <body>
+        <LangProvider>{children}</LangProvider>
+      </body>
     </html>
   );
 }

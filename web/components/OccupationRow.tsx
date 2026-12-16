@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { occupation as fetchOccupation } from "@/lib/api";
-import { langOf } from "@/lib/script";
-import { t } from "@/lib/strings";
+import { useI18n } from "@/lib/i18n";
 import type { OccupationHit, OccupationRecord } from "@/lib/types";
 import { OccupationCode } from "./Code";
 import { CheckIcon, ChevronIcon, CopyIcon } from "./Icons";
@@ -13,6 +12,7 @@ const COPIED_MS = 2000;
 
 /** One occupation: code, official title, Copy code, and (if a description exists) an expand control. */
 export function OccupationRow({ hit }: { hit: OccupationHit }) {
+  const { t } = useI18n();
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const [record, setRecord] = useState<OccupationRecord | null>(null);
@@ -47,7 +47,7 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
   }
 
   const title = (
-    <span className={styles.title} lang={langOf(hit.title)}>
+    <span className={styles.title} lang="en">
       {hit.title}
     </span>
   );
@@ -85,7 +85,7 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
           <div className={styles.panelInner}>
             {record && (
               <>
-                <p className={styles.description} lang={langOf(record.description)}>
+                <p className={styles.description} lang="en">
                   {record.description}
                 </p>
                 <p className={styles.source}>{t("SRC_LINE")}</p>

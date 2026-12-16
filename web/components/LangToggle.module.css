@@ -1,0 +1,44 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bar {
+  color: var(--rule-strong);
+}
+
+.button {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--s-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+}
+
+.button:lang(hi) {
+  font-size: var(--deva-small-size);
+  line-height: var(--deva-small-lh);
+}
+
+.button:hover {
+  color: var(--indigo-700);
+}
+
+.button[aria-pressed="true"] {
+  color: var(--indigo-900);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--marigold-500);
+}

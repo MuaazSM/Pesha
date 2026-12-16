@@ -1,4 +1,7 @@
-import { t, type StringKey } from "@/lib/strings";
+"use client";
+
+import { useI18n } from "@/lib/i18n";
+import { type StringKey } from "@/lib/strings";
 import type { EmbedSource } from "@/lib/types";
 import styles from "./SourceLine.module.css";
 
@@ -10,6 +13,7 @@ const SOURCE_KEY: Partial<Record<EmbedSource, StringKey>> = {
 };
 
 export function SourceLine({ source }: { source: EmbedSource }) {
+  const { t } = useI18n();
   const key = SOURCE_KEY[source];
   if (!key) return null;
   return <p className={styles.source}>{t(key)}</p>;

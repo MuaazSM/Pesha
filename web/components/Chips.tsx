@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { searchHref } from "@/lib/links";
-import { langOf } from "@/lib/script";
+import { textLang } from "@/lib/i18n";
 import styles from "./Chips.module.css";
 
 interface Props {
@@ -15,11 +15,11 @@ export function Chips({ queries, onPick }: Props) {
       {queries.map((query) => (
         <li key={query}>
           {onPick ? (
-            <button type="button" className={styles.chip} lang={langOf(query)} onClick={() => onPick(query)}>
+            <button type="button" className={styles.chip} lang={textLang(query)} onClick={() => onPick(query)}>
               {query}
             </button>
           ) : (
-            <Link className={styles.chip} lang={langOf(query)} href={searchHref(query)}>
+            <Link className={styles.chip} lang={textLang(query)} href={searchHref(query)}>
               {query}
             </Link>
           )}

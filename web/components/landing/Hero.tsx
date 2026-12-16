@@ -4,8 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { LANDING_CHIPS } from "@/lib/examples";
 import { searchHref } from "@/lib/links";
-import { langOf } from "@/lib/script";
-import { t } from "@/lib/strings";
+import { textLang, useI18n } from "@/lib/i18n";
 import { Chips } from "../Chips";
 import { ArrowIcon } from "../Icons";
 import styles from "./Landing.module.css";
@@ -13,6 +12,7 @@ import styles from "./Landing.module.css";
 const MAX_CHARS = 500;
 
 export function Hero() {
+  const { t } = useI18n();
   const router = useRouter();
   const [text, setText] = useState("");
 
@@ -39,7 +39,7 @@ export function Hero() {
               maxLength={MAX_CHARS}
               placeholder={t("PLACEHOLDER")}
               value={text}
-              lang={langOf(text)}
+              lang={textLang(text)}
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               autoCorrect="off"

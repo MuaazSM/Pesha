@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { health, search } from "@/lib/api";
 import { searchHref } from "@/lib/links";
-import { langOf } from "@/lib/script";
-import { isStringKey, t } from "@/lib/strings";
+import { textLang, useI18n } from "@/lib/i18n";
+import { isStringKey } from "@/lib/strings";
 import type { SearchResponse } from "@/lib/types";
 import { CompareColumns } from "../CompareColumns";
 import { ArrowIcon } from "../Icons";
@@ -15,6 +15,7 @@ import styles from "./Landing.module.css";
 
 /** Real output: keyword search's top five beside ours, for the configured example query. */
 export function LiveCompare() {
+  const { t } = useI18n();
   const [response, setResponse] = useState<SearchResponse | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -45,7 +46,7 @@ export function LiveCompare() {
           {response && (
             <>
               <p className={styles.exampleQuery}>
-                <span className={styles.quote} lang={langOf(query)}>
+                <span className={styles.quote} lang={textLang(query)}>
                   {query}
                 </span>
               </p>

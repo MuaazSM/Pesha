@@ -1,4 +1,6 @@
-import { t } from "@/lib/strings";
+"use client";
+
+import { useI18n } from "@/lib/i18n";
 import type { FamilyResult } from "@/lib/types";
 import { ResultList } from "./ResultList";
 import styles from "./CompareColumns.module.css";
@@ -12,6 +14,7 @@ interface Props {
 
 /** Keyword search beside meaning search. On narrow screens the meaning column comes first. */
 export function CompareColumns({ keyword, meaning, compact = false, headingLevel = "h2" }: Props) {
+  const { t } = useI18n();
   const Heading = headingLevel;
   return (
     <div className={styles.columns}>

@@ -1,9 +1,13 @@
-import { t, type StringKey } from "@/lib/strings";
+"use client";
+
+import { useI18n } from "@/lib/i18n";
+import { type StringKey } from "@/lib/strings";
 import styles from "./Landing.module.css";
 
 const STEPS: StringKey[] = ["LP_HOW_1", "LP_HOW_2", "LP_HOW_3"];
 
 export function HowItWorks() {
+  const { t } = useI18n();
   return (
     <section className={styles.section} aria-labelledby="how-title">
       <div className="container">

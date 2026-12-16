@@ -87,7 +87,7 @@ export function str(key: StringKey, lang: Lang): string {
   return STRINGS[key][lang];
 }
 
-/** The interface string for a key. English for now; the language toggle (a later task) switches this. */
+/** The English string for a key. Used where no React context exists (page metadata); components use useI18n().t. */
 export function t(key: StringKey): string {
   return str(key, "en");
 }

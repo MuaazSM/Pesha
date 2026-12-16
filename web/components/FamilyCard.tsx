@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { langOf } from "@/lib/script";
 import type { FamilyResult } from "@/lib/types";
 import { FamilyCode } from "./Code";
 import { OccupationRow } from "./OccupationRow";
@@ -19,10 +18,10 @@ export function FamilyCard({ result, order, compact = false }: Props) {
       <div className={styles.head}>
         <FamilyCode code={result.family_code} />
         <div className={styles.titles}>
-          <h3 className={styles.title} lang={langOf(result.family_title)}>
+          <h3 className={styles.title} lang="en">
             {result.family_title}
           </h3>
-          <p className={styles.division} lang={langOf(result.division_title)}>
+          <p className={styles.division} lang="en">
             {result.division_title}
           </p>
         </div>

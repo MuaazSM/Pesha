@@ -154,3 +154,18 @@
     width: 100%;
   }
 }
+
+/* Devanagari type scale (design tokens, Devanagari column) */
+.input:lang(hi) {
+  font-size: var(--deva-body-lg-size);
+  line-height: var(--deva-body-lg-lh);
+}
+
+.submit:lang(hi) {
+  font-size: var(--deva-body-size);
+}
+
+.privacy:lang(hi) {
+  font-size: var(--deva-small-size);
+  line-height: var(--deva-small-lh);
+}

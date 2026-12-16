@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { evalReport } from "@/lib/api";
-import { t, type StringKey } from "@/lib/strings";
+import { useI18n } from "@/lib/i18n";
+import { type StringKey } from "@/lib/strings";
 import type { EvalReport, HitMetrics, Proportion, SystemKey } from "@/lib/types";
 import styles from "./Landing.module.css";
 
@@ -14,6 +15,7 @@ const SYSTEMS: [SystemKey, StringKey][] = [
 
 /** E3 Hit@1 and Hit@5 per system from reports/eval.json; anything missing reads "not measured". */
 export function EvalResults() {
+  const { t } = useI18n();
   const [report, setReport] = useState<EvalReport | null>(null);
 
   useEffect(() => {
@@ -75,6 +77,7 @@ function pct(x: number): string {
 }
 
 function Cell({ p }: { p: Proportion | undefined }) {
+  const { t } = useI18n();
   if (!p || !p.n) return <span className={styles.notMeasured}>{t("LP_NOT_MEASURED")}</span>;
   return (
     <span className={styles.metric}>
