@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from app.embed.base import cache_key
+from app.embed.base import cache_key, normalize_rows
 from app.search.dense import family_dense
 from app.search.fuse import fuse
 from app.search.lexical import BM25Family, occupation_doc
@@ -82,18 +82,18 @@ class QueryVectors:
         vec_path = root / "eval" / "query_vectors.f16.npy"
         if not meta_path.exists() or not vec_path.exists():
             return cls({}, np.zeros((0, 0), dtype=np.float32))
-        vectors = np.load(vec_path).astype(np.float32)
+        vectors = normalize_rows(np.load(vec_path).astype(np.float32))  # same rescaling as the run-time cache
         by_key = {m["key"]: int(m["row"]) for m in read_jsonl(meta_path)}
         return cls(by_key, vectors)
 
     def get(self, text: str, instruction: str) -> np.ndarray:
-        key = cache_key(text, instruction)
+        key = cache_key(normalize(text), instruction)  # stored under the normalised text (embed_queries)
         if key not in self.by_key:
             raise MissingVectorError(f"no stored vector for query {text!r}")
         return self.vectors[self.by_key[key]]
 
     def missing(self, texts: list[str], instruction: str) -> list[str]:
-        return [t for t in texts if cache_key(t, instruction) not in self.by_key]
+        return [t for t in texts if cache_key(normalize(t), instruction) not in self.by_key]
 
 
 @dataclass

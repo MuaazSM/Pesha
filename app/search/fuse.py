@@ -9,8 +9,8 @@ RRF_K, TOP_N = 60, 50
 
 
 def ranks(scores: np.ndarray, positive_only: bool = False, top_n: int = TOP_N) -> dict[int, int]:
-    """family index -> 1-based rank for the top top_n."""
-    order = np.argsort(-scores)[:top_n]
+    """family index -> 1-based rank for the top top_n. Stable sort: ties keep family-index order everywhere."""
+    order = np.argsort(-scores, kind="stable")[:top_n]
     return {int(f): r + 1 for r, f in enumerate(order) if not positive_only or scores[f] > 0}
 
 
