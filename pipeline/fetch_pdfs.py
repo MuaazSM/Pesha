@@ -20,8 +20,10 @@ PDFS: dict[str, str] = {
         "https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-A-2015.pdf",
     "National_Classification_of_Occupations_Vol_II-B-2015.pdf":
         "https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-B-2015.pdf",
+    # The dge.gov.in page and file now return 404; this is the Internet Archive's copy of that same address
+    # (captured 13 Dec 2024, sha256 563bcd35...8e92, 127 pages).
     "AlphabeticalIndex.pdf":
-        "https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf",
+        "https://web.archive.org/web/20241213092149id_/https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf",
 }
 VOL_IIA = "National_Classification_of_Occupations_Vol_II-A-2015.pdf"
 VOL_IIB = "National_Classification_of_Occupations_Vol_II-B-2015.pdf"

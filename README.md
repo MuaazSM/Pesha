@@ -48,7 +48,11 @@ not run: eval/e3.jsonl not present
 
 ## E2 test: NCO-2004 index titles
 
-not run: eval/e2.jsonl not present
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 53.1% (2023/3811; 95% CI 51.5–54.7) | 89.6% (3414/3811; 95% CI 88.6–90.5) |
+| Dense | 38.3% (1460/3811; 95% CI 36.8–39.9) | 67.4% (2570/3811; 95% CI 65.9–68.9) |
+| Full | 44.3% (1689/3811; 95% CI 42.8–45.9) | 77.9% (2968/3811; 95% CI 76.5–79.2) |
 
 ## E1: Hindi family names (e-Shram list)
 
@@ -138,7 +142,7 @@ the final image. There is no UI kit, icon font, analytics or font CDN: fonts are
 | NCO-2015 title table | https://dge.gov.in/nat?page=0 to `page=6` | codes, titles, hierarchy (source of truth) | ingested |
 | Volume II-A | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-A-2015.pdf | descriptions, Divisions 1 to 5 | ingested |
 | Volume II-B | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-B-2015.pdf | descriptions, Divisions 6 to 9 | ingested |
-| NCO-2004 alphabetical index | https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf | E2 | not ingested, so E2 is not run (see `reports/eval.md`) |
+| NCO-2004 alphabetical index | https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf, no longer served; we use the Internet Archive copy of that address captured on 13 December 2024: https://web.archive.org/web/20241213092149/https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf (SHA-256 `563bcd3559d683905589d50f6a66292ecb600a31ba1d4f2cab0e959db2858e92`) | E2 | ingested |
 | e-Shram family list | https://register.eshram.gov.in/assets/file/NCO-codes5.pdf | E1 and a Hindi family-name view | not ingested |
 
 **Date ingested:** 17 December 2026 (from `git log` of `data/processed/occupations.jsonl`).
