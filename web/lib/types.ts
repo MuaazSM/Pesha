@@ -148,6 +148,8 @@ export interface EvalSetRun {
   status: "run";
   n: number;
   systems: Record<SystemKey, HitMetrics>;
+  /** S2 only: per-language metrics, in the report's order. */
+  by_language?: Record<string, Record<SystemKey, HitMetrics>>;
   note?: string;
 }
 
@@ -162,6 +164,8 @@ export interface EvalLabels {
   hit1: string;
   hit5: string;
   ci: string;
+  /** Language code to English name (S2 report). */
+  languages?: Record<string, string>;
 }
 
 export interface EvalReport {
