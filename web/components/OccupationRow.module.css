@@ -4,7 +4,7 @@
 
 .line {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   column-gap: var(--s-4);
   padding: var(--s-2) 0;
@@ -50,7 +50,8 @@
   transform: rotate(180deg);
 }
 
-.copy {
+.copy,
+.slip {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
@@ -67,7 +68,12 @@
   white-space: nowrap;
 }
 
-.copy:hover {
+.slip {
+  text-decoration: none;
+}
+
+.copy:hover,
+.slip:hover {
   border-color: var(--rule-strong);
   background: var(--indigo-100);
 }
@@ -118,10 +124,10 @@
 
 @media (max-width: 719px) {
   .line {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     grid-template-areas:
-      "code copy"
-      "title title";
+      "code copy slip"
+      "title title title";
     row-gap: 0;
   }
 
@@ -137,6 +143,10 @@
   .copy {
     grid-area: copy;
   }
+
+  .slip {
+    grid-area: slip;
+  }
 }
 
 /* Devanagari type scale (design tokens, Devanagari column) */
@@ -145,7 +155,8 @@
   line-height: var(--deva-body-lh);
 }
 
-.copy:lang(hi) {
+.copy:lang(hi),
+.slip:lang(hi) {
   font-size: var(--deva-small-size);
   line-height: var(--deva-small-lh);
 }

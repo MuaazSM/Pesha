@@ -76,10 +76,11 @@ function usedKeys() {
 test("the built pages exist", () => {
   assert.ok(existsSync(join(OUT, "index.html")), "out/index.html is missing");
   assert.ok(existsSync(join(OUT, "search", "index.html")), "out/search/index.html is missing");
+  assert.ok(existsSync(join(OUT, "slip", "index.html")), "out/slip/index.html is missing");
 });
 
 test("both pages switch off browser translation", () => {
-  for (const page of ["index.html", join("search", "index.html")]) {
+  for (const page of ["index.html", join("search", "index.html"), join("slip", "index.html")]) {
     const html = read(join(OUT, page));
     assert.match(html, /<html[^>]*\blang="en"/, `${page}: <html lang="en"> missing`);
     assert.match(html, /<html[^>]*\btranslate="no"/, `${page}: translate="no" missing`);

@@ -10,14 +10,31 @@ import styles from "./OccupationRow.module.css";
 
 const COPIED_MS = 2000;
 
-/** One occupation: code, official title, Copy code, and (if a description exists) an expand control. */
+/** The worker slip for one occupation; the search words travel along when there are some. */
+function slipHref(code: string, q: string): string {
+  const params = new URLSearchParams({ code });
+  if (q.trim()) params.set("q", q);
+  return `/slip/?${params.toString()}`;
+}
+
+/** The `q` of the page the row is on (the search box text), read when the slip link is used. */
+function currentQuery(): string {
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
+/** One occupation: code, official title, Copy code, Print slip, and (if a description exists) an expand control. */
 export function OccupationRow({ hit }: { hit: OccupationHit }) {
   const { t } = useI18n();
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const [record, setRecord] = useState<OccupationRecord | null>(null);
   const [copied, setCopied] = useState(false);
+  const [slip, setSlip] = useState(() => slipHref(hit.code, ""));
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setSlip(slipHref(hit.code, currentQuery()));
+  }, [hit.code]);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
@@ -76,6 +93,17 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
           {copied ? <CheckIcon /> : <CopyIcon />}
           <span>{copied ? t("COPIED") : t("BTN_COPY")}</span>
         </button>
+        <a
+          href={slip}
+          target="_blank"
+          rel="noopener"
+          className={styles.slip}
+          onClick={(event) => {
+            event.currentTarget.href = slipHref(hit.code, currentQuery());
+          }}
+        >
+          {t("BTN_SLIP")}
+        </a>
       </div>
       <span className="visually-hidden" aria-live="polite">
         {copied ? t("COPIED") : ""}
