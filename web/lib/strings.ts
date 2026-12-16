@@ -49,7 +49,7 @@ export const STRINGS = {
   // I15: landing page
   LP_EYEBROW: { en: "Built on Param 2 Embedding · BharatGen Embeddathon 2026", hi: "Param 2 Embedding पर बना · BharatGen Embeddathon 2026" },
   LP_TITLE: { en: "Find the official occupation for any job, in the worker's own words.", hi: "कामगार के अपने शब्दों में, किसी भी काम का आधिकारिक व्यवसाय खोजिए।" },
-  LP_SUB: { en: "Type how a worker describes their work, in Hindi, Hinglish or English. You get the closest occupations from India's National Classification of Occupations (NCO-2015), with their codes and the government's own descriptions.", hi: "कामगार अपने काम के बारे में जैसे बताता है, वैसे ही हिंदी, हिंग्लिश या अंग्रेज़ी में लिखिए। आपको भारत के राष्ट्रीय व्यवसाय वर्गीकरण (एनसीओ-2015) से सबसे नज़दीकी व्यवसाय, उनके कोड और सरकार के अपने विवरण के साथ मिलेंगे।" },
+  LP_SUB: { en: "Type how a worker describes their work, in any Indian language or English. You get the closest occupations from India's National Classification of Occupations (NCO-2015), with their codes and the government's own descriptions.", hi: "कामगार अपने काम के बारे में जैसे बताता है, वैसे ही किसी भी भारतीय भाषा या अंग्रेज़ी में लिखिए। आपको भारत के राष्ट्रीय व्यवसाय वर्गीकरण (एनसीओ-2015) से सबसे नज़दीकी व्यवसाय मिलेंगे, उनके कोड और सरकार के अपने विवरण के साथ।" },
   LP_CTA: { en: "Try it", hi: "आज़माएँ" },
   LP_COMPARE_TITLE: { en: "Meaning, not just matching words", hi: "केवल शब्द नहीं, अर्थ" },
   LP_COMPARE_SUB: { en: "The same words through plain keyword search and through this tool. This is live output, not a mock-up.", hi: "एक ही शब्द, साधारण शब्द-खोज में और इस टूल में। यह असली नतीजा है, नमूना नहीं।" },
@@ -94,11 +94,14 @@ export const STRINGS = {
   RELATED_NOTE: { en: "Families whose official descriptions are closest in meaning to this one. Useful when the first answer is near but not right, or to see neighbouring work and training.", hi: "वे परिवार जिनके आधिकारिक विवरण अर्थ में इसके सबसे क़रीब हैं। तब काम आते हैं जब पहला उत्तर क़रीब हो पर सही न हो, या आसपास के काम और प्रशिक्षण देखने के लिए।" },
   QP_NOTE: { en: "National Skills Qualification Framework packs for this occupation, as published.", hi: "इस व्यवसाय के लिए राष्ट्रीय कौशल योग्यता ढांचा (NSQF) पैक, जैसे प्रकाशित हैं।" },
   LP_LANG_TITLE: { en: "Any Indian language in, the official code out", hi: "कोई भी भारतीय भाषा लिखिए, आधिकारिक कोड पाइए" },
-  LP_LANG_SUB: { en: "The official descriptions are in English. Param 2 matches meaning across languages, so a description in Tamil or Urdu still finds them, where keyword search finds nothing. Measured on the same 8 jobs written in 12 languages by an AI assistant: a test of languages, not evidence from real workers.", hi: "आधिकारिक विवरण अंग्रेज़ी में हैं। Param 2 भाषाओं के पार अर्थ मिलाता है, इसलिए तमिल या उर्दू में लिखा विवरण भी उन्हें ढूँढ लेता है, जहाँ शब्द-खोज कुछ नहीं ढूँढती। एक एआई सहायक द्वारा 12 भाषाओं में लिखे गए उन्हीं 8 कामों पर मापा गया: यह भाषाओं की जाँच है, असली कामगारों से मिला प्रमाण नहीं।" },
+  LP_LANG_SUB: { en: "The official descriptions are in English. Param 2 matches meaning across languages, so a description in Tamil or Urdu can still find them, where keyword search cannot. Try a prepared example below. Accuracy for each language is not measured yet.", hi: "आधिकारिक विवरण अंग्रेज़ी में हैं। Param 2 भाषाओं के पार अर्थ मिलाता है, इसलिए तमिल या उर्दू में लिखा विवरण भी उन्हें ढूँढ सकता है, जहाँ कीवर्ड खोज नहीं ढूँढ पाती। नीचे दिया तैयार उदाहरण आज़माइए। हर भाषा की सटीकता अभी मापी नहीं गई है।" },
   LP_LANG_COL: { en: "Right family in the top 5, out of 8", hi: "सही परिवार शीर्ष 5 में, 8 में से" },
   LP_BATCH_TITLE: { en: "One worker or two hundred", hi: "एक कामगार या दो सौ" },
   LP_BATCH_BODY: { en: "Registration desks, NGOs and survey teams can paste a list or open a CSV file and get codes for every line at once. Lines the tool is unsure about are marked for a person to check.", hi: "पंजीकरण डेस्क, एनजीओ और सर्वे टीमें सूची चिपका सकती हैं या CSV फ़ाइल खोल सकती हैं और हर लाइन का कोड एक साथ पा सकती हैं। जिन लाइनों पर टूल को भरोसा नहीं है, उन्हें किसी व्यक्ति के जाँचने के लिए चिह्नित किया जाता है।" },
   LP_BATCH_LINK: { en: "Code many workers at once", hi: "एक साथ कई कामगारों का कोड" },
+  BATCH_FAILED: { en: "The codes could not be found this time. Nothing was saved. Try again in a minute.", hi: "इस बार कोड नहीं मिल सके। कुछ भी सहेजा नहीं गया। एक मिनट बाद फिर कोशिश करें।" },
+  BATCH_TOO_LONG: { en: "Some lines are longer than 500 characters. Shorten them and try again.", hi: "कुछ लाइनें 500 अक्षरों से लंबी हैं। उन्हें छोटा करके फिर कोशिश करें।" },
+  LP_RESULTS_PENDING: { en: "Descriptions from real people are being collected. Until two people have labelled them, every number here says not measured.", hi: "असली लोगों के विवरण इकट्ठा किए जा रहे हैं। जब तक दो लोग उन्हें लेबल नहीं कर देते, यहाँ हर आँकड़ा 'मापा नहीं गया' दिखाएगा।" },
 
 } as const;
 

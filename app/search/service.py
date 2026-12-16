@@ -13,9 +13,9 @@ from app.settings import Settings
 from pipeline.build_records import is_catchall  # the one title rule (PRD §3 A4); stdlib-only module
 
 NOTICES = {"low": "MSG_LOW", "degraded": "MSG_DEGRADED", "loading": "MSG_LOADING", "empty": "MSG_EMPTY"}
-# Scripts with measured accuracy: the gate and S1 (latin, devanagari) and S2 (one Indian script each; AI-written).
-MEASURED_SCRIPTS = ("latin", "devanagari", "bengali", "gurmukhi", "gujarati", "odia", "tamil", "telugu", "kannada",
-                    "malayalam", "arabic")
+# Scripts with measured accuracy: those in the gate set (latin, devanagari). AI-written sets (S1, S2) never count:
+# a script leaves this list only when real, blind-labelled descriptions (E3) measure it.
+MEASURED_SCRIPTS = ("latin", "devanagari")
 EVIDENCE_CHARS = 90  # the evidence line shows the first 90 characters of the stored text (PRD §3 A5)
 
 

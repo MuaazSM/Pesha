@@ -35,7 +35,7 @@ export function EvalResults() {
           <h2 id="results-title" className={styles.h2}>
             {t("LP_RESULTS_TITLE")}
           </h2>
-          <p className={styles.sectionSub}>{t("LP_RESULTS_SUB")}</p>
+          <p className={styles.sectionSub}>{t(systems ? "LP_RESULTS_SUB" : "LP_RESULTS_PENDING")}</p>
         </header>
         {labels === null ? (
           <p className={styles.notMeasured}>{t("LP_NOT_MEASURED")}</p>

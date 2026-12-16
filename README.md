@@ -13,10 +13,9 @@ spreadsheet. It says when it is not sure.
 | Workers and job seekers | see the official name of their work, its description, the NSQF training packs for it and related occupations |
 
 **Any Indian language in.** The official texts are in English. Param 2 Embedding matches meaning across languages,
-so a description in Tamil, Bengali or Urdu still finds them; keyword search cannot. On S2, the same 8 jobs written in
-12 languages by an AI assistant (a test of languages, not evidence from workers), the right family is in the top 5
-for 94 of 96 descriptions with this tool and 8 of 96 with keyword search, all 8 of them English
-([`reports/eval.md`](reports/eval.md), per-language table below).
+so a description in Tamil, Bengali or Urdu can still find them, where keyword search cannot match a single word.
+How accurate this is for each language on real people's descriptions is **not measured yet** (that is E3, below);
+the S2 language check further down uses sentences an AI assistant wrote, so it shows the behaviour, not accuracy.
 
 **Example: `courier ke parcel ghar ghar deliver karta hoon`** ("I deliver courier parcels door to door"; try it in
 the Compare view). From [`reports/first_screen.md`](reports/first_screen.md), written by `make readme` from the stored
@@ -298,16 +297,20 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
 - **Confidence threshold.** The low-confidence line is calibrated on the gate queries and the E2 dev split
   ([`config/thresholds.json`](config/thresholds.json)), so it is calibrated on official titles and our own queries,
   not on real people's descriptions. The share of E3 in `ok` and accuracy inside `ok` and `low` are not measured.
-- **Scripts and languages.** Latin and Devanagari are tested by the gate and S1; Bengali, Gurmukhi, Gujarati, Odia,
-  Tamil, Telugu, Kannada, Malayalam and Urdu script by S2 only (8 AI-written queries each). A query in any other
-  script shows "We have not yet measured accuracy for this script." Accuracy on real people's words is not measured
-  in any language (that is E3). The interface itself is in English and Hindi only.
+- **Scripts and languages.** Only Latin and Devanagari count as measured scripts, and only by our own gate queries.
+  S1 and S2 are AI-written, so they do not count: a query in any other script shows "We have not yet measured
+  accuracy for this script." Accuracy on real people's words is not measured in any language (that is E3). The
+  interface itself is in English and Hindi only.
 - **Known misses we have seen** (single examples from trying the tool, not measured): "mobile repair shop" finds
   "Mobile Equipment Maintenance" (mobile machinery) instead of phone repair; "naai ka kaam, baal kaatna" (barber)
   does not find Hairdressers, though it is marked "check". Informal words with two meanings, or rare romanised words,
   are where it fails.
-- **Batch.** Up to 200 lines per request; each request costs one search per ten lines against the same per-address
-  limit as search. If the API fails partway, the remaining lines fall back to keyword search and are marked "check".
+- **Batch.** Up to 200 lines per request, each at most 500 characters (a longer line rejects the whole request,
+  naming only line numbers). A batch costs one search per line that is not already in the query cache (at least one),
+  charged at once against the same per-address day limit as search, so batch cannot spend more of the shared API
+  quota than single searches. If the API fails partway, the remaining lines fall back to keyword search and are
+  marked "check". Downloaded cells that begin with `=`, `+`, `-` or `@` get a leading apostrophe so a spreadsheet
+  does not run them as formulas.
 - **Not deployed.** There is no public deployment yet. The live timing above is from a local server.
 
 **Ten failures.** These are the first ten E2 test queries, in id order, where Full's top family is not the gold
