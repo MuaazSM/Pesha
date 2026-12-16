@@ -25,4 +25,4 @@ rate_per_minute = 30     # /api/search per client address
 rate_per_day = 600
 
 [web]
-example_query = "press wala"   # set at H6.3 to the chosen first-screen example
+example_query = "ragpicker"   # first-screen example (H6.3): keyword search returns nothing; 9611 ranks first

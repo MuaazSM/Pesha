@@ -2,7 +2,16 @@
 
 पेशा (pesha) means "occupation".
 
-<!-- FIRST-SCREEN: example chosen by the team goes here (PRD §8.4) -->
+**Example: `ragpicker`** (try it in the Compare view; answered from the stored query vectors)
+
+| | Top families |
+|---|---|
+| Keyword search (BM25) | *no results* (the word is not in any official title or description) |
+| This tool | **9611 Garbage and Recycling Collectors**, 8151, 9321, 8171, 8122 |
+
+The tool marks this answer "may not fit" (its score is below the calibrated threshold), so it asks the user to
+read the official description before choosing. One example shows how the tool behaves; the evaluation below is the
+evidence.
 
 ## 1. What it is
 
@@ -143,7 +152,7 @@ the final image. There is no UI kit, icon font, analytics or font CDN: fonts are
 | Volume II-A | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-A-2015.pdf | descriptions, Divisions 1 to 5 | ingested |
 | Volume II-B | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-B-2015.pdf | descriptions, Divisions 6 to 9 | ingested |
 | NCO-2004 alphabetical index | https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf, no longer served; we use the Internet Archive copy of that address captured on 13 December 2024: https://web.archive.org/web/20241213092149/https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf (SHA-256 `563bcd3559d683905589d50f6a66292ecb600a31ba1d4f2cab0e959db2858e92`) | E2 | ingested |
-| e-Shram family list | https://register.eshram.gov.in/assets/file/NCO-codes5.pdf | E1 and a Hindi family-name view | not ingested |
+| e-Shram family list | https://register.eshram.gov.in/assets/file/NCO-codes5.pdf | E1 and a Hindi family-name view | not used: the file served on 17 December 2026 has no Hindi text (`pipeline/load_hindi.py` finds 0 Devanagari characters), so E1 and the Hindi view are not built |
 
 **Date ingested:** 17 December 2026 (from `git log` of `data/processed/occupations.jsonl`).
 
