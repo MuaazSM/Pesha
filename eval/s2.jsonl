@@ -1,0 +1,96 @@
+{"id": "s2-bn-1", "set": "s2", "split": "test", "text": "আমি দর্জি, জামাকাপড় সেলাই করি", "script": "bengali", "gold_family": "7531", "lang": "bn", "job": 1}
+{"id": "s2-bn-2", "set": "s2", "split": "test", "text": "আমি দূরপাল্লার ট্রাক চালাই", "script": "bengali", "gold_family": "8332", "lang": "bn", "job": 2}
+{"id": "s2-bn-3", "set": "s2", "split": "test", "text": "আমি বাড়িতে বিদ্যুতের ওয়্যারিং করি", "script": "bengali", "gold_family": "7411", "lang": "bn", "job": 3}
+{"id": "s2-bn-4", "set": "s2", "split": "test", "text": "আমি নদীতে মাছ ধরি", "script": "bengali", "gold_family": "6222", "lang": "bn", "job": 4}
+{"id": "s2-bn-5", "set": "s2", "split": "test", "text": "আমি রাজমিস্ত্রি, ইট গাঁথি", "script": "bengali", "gold_family": "7112", "lang": "bn", "job": 5}
+{"id": "s2-bn-6", "set": "s2", "split": "test", "text": "আমি লোকের বাড়িতে ঝাঁট দিই আর ঘর মুছি", "script": "bengali", "gold_family": "9111", "lang": "bn", "job": 6}
+{"id": "s2-bn-7", "set": "s2", "split": "test", "text": "আমি রাস্তার ধারের হোটেলে রান্না করি", "script": "bengali", "gold_family": "5120", "lang": "bn", "job": 7}
+{"id": "s2-bn-8", "set": "s2", "split": "test", "text": "আমি একটা বিল্ডিংয়ে সিকিউরিটি গার্ডের কাজ করি", "script": "bengali", "gold_family": "5414", "lang": "bn", "job": 8}
+{"id": "s2-en-1", "set": "s2", "split": "test", "text": "I am a tailor, I stitch clothes", "script": "latin", "gold_family": "7531", "lang": "en", "job": 1}
+{"id": "s2-en-2", "set": "s2", "split": "test", "text": "I drive a truck on long routes", "script": "latin", "gold_family": "8332", "lang": "en", "job": 2}
+{"id": "s2-en-3", "set": "s2", "split": "test", "text": "I do electrical wiring in houses", "script": "latin", "gold_family": "7411", "lang": "en", "job": 3}
+{"id": "s2-en-4", "set": "s2", "split": "test", "text": "I catch fish in the river", "script": "latin", "gold_family": "6222", "lang": "en", "job": 4}
+{"id": "s2-en-5", "set": "s2", "split": "test", "text": "I am a mason, I lay bricks", "script": "latin", "gold_family": "7112", "lang": "en", "job": 5}
+{"id": "s2-en-6", "set": "s2", "split": "test", "text": "I sweep and mop floors in people's homes", "script": "latin", "gold_family": "9111", "lang": "en", "job": 6}
+{"id": "s2-en-7", "set": "s2", "split": "test", "text": "I cook food at a roadside dhaba", "script": "latin", "gold_family": "5120", "lang": "en", "job": 7}
+{"id": "s2-en-8", "set": "s2", "split": "test", "text": "I work as a security guard in a building", "script": "latin", "gold_family": "5414", "lang": "en", "job": 8}
+{"id": "s2-gu-1", "set": "s2", "split": "test", "text": "હું દરજી છું, કપડાં સીવું છું", "script": "gujarati", "gold_family": "7531", "lang": "gu", "job": 1}
+{"id": "s2-gu-2", "set": "s2", "split": "test", "text": "હું લાંબા રૂટ પર ટ્રક ચલાવું છું", "script": "gujarati", "gold_family": "8332", "lang": "gu", "job": 2}
+{"id": "s2-gu-3", "set": "s2", "split": "test", "text": "હું ઘરોમાં વીજળીનું વાયરિંગ કરું છું", "script": "gujarati", "gold_family": "7411", "lang": "gu", "job": 3}
+{"id": "s2-gu-4", "set": "s2", "split": "test", "text": "હું નદીમાં માછલી પકડું છું", "script": "gujarati", "gold_family": "6222", "lang": "gu", "job": 4}
+{"id": "s2-gu-5", "set": "s2", "split": "test", "text": "હું કડિયો છું, ઈંટો ચણું છું", "script": "gujarati", "gold_family": "7112", "lang": "gu", "job": 5}
+{"id": "s2-gu-6", "set": "s2", "split": "test", "text": "હું લોકોના ઘરે કચરા-પોતાં કરું છું", "script": "gujarati", "gold_family": "9111", "lang": "gu", "job": 6}
+{"id": "s2-gu-7", "set": "s2", "split": "test", "text": "હું ઢાબા પર રસોઈ બનાવું છું", "script": "gujarati", "gold_family": "5120", "lang": "gu", "job": 7}
+{"id": "s2-gu-8", "set": "s2", "split": "test", "text": "હું એક બિલ્ડિંગમાં ચોકીદાર છું", "script": "gujarati", "gold_family": "5414", "lang": "gu", "job": 8}
+{"id": "s2-hi-1", "set": "s2", "split": "test", "text": "मैं दर्ज़ी हूँ, कपड़े सिलता हूँ", "script": "devanagari", "gold_family": "7531", "lang": "hi", "job": 1}
+{"id": "s2-hi-2", "set": "s2", "split": "test", "text": "मैं लंबे रूट पर ट्रक चलाता हूँ", "script": "devanagari", "gold_family": "8332", "lang": "hi", "job": 2}
+{"id": "s2-hi-3", "set": "s2", "split": "test", "text": "मैं घरों में बिजली की वायरिंग करता हूँ", "script": "devanagari", "gold_family": "7411", "lang": "hi", "job": 3}
+{"id": "s2-hi-4", "set": "s2", "split": "test", "text": "मैं नदी में मछली पकड़ता हूँ", "script": "devanagari", "gold_family": "6222", "lang": "hi", "job": 4}
+{"id": "s2-hi-5", "set": "s2", "split": "test", "text": "मैं राजमिस्त्री हूँ, ईंटें जोड़ता हूँ", "script": "devanagari", "gold_family": "7112", "lang": "hi", "job": 5}
+{"id": "s2-hi-6", "set": "s2", "split": "test", "text": "मैं लोगों के घरों में झाड़ू-पोछा करती हूँ", "script": "devanagari", "gold_family": "9111", "lang": "hi", "job": 6}
+{"id": "s2-hi-7", "set": "s2", "split": "test", "text": "मैं ढाबे पर खाना बनाता हूँ", "script": "devanagari", "gold_family": "5120", "lang": "hi", "job": 7}
+{"id": "s2-hi-8", "set": "s2", "split": "test", "text": "मैं एक बिल्डिंग में सिक्योरिटी गार्ड हूँ", "script": "devanagari", "gold_family": "5414", "lang": "hi", "job": 8}
+{"id": "s2-kn-1", "set": "s2", "split": "test", "text": "ನಾನು ದರ್ಜಿ, ಬಟ್ಟೆ ಹೊಲಿಯುತ್ತೇನೆ", "script": "kannada", "gold_family": "7531", "lang": "kn", "job": 1}
+{"id": "s2-kn-2", "set": "s2", "split": "test", "text": "ನಾನು ದೂರದ ಮಾರ್ಗದಲ್ಲಿ ಲಾರಿ ಓಡಿಸುತ್ತೇನೆ", "script": "kannada", "gold_family": "8332", "lang": "kn", "job": 2}
+{"id": "s2-kn-3", "set": "s2", "split": "test", "text": "ನಾನು ಮನೆಗಳಿಗೆ ವಿದ್ಯುತ್ ವೈರಿಂಗ್ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "7411", "lang": "kn", "job": 3}
+{"id": "s2-kn-4", "set": "s2", "split": "test", "text": "ನಾನು ನದಿಯಲ್ಲಿ ಮೀನು ಹಿಡಿಯುತ್ತೇನೆ", "script": "kannada", "gold_family": "6222", "lang": "kn", "job": 4}
+{"id": "s2-kn-5", "set": "s2", "split": "test", "text": "ನಾನು ಮೇಸ್ತ್ರಿ, ಇಟ್ಟಿಗೆ ಕಟ್ಟುತ್ತೇನೆ", "script": "kannada", "gold_family": "7112", "lang": "kn", "job": 5}
+{"id": "s2-kn-6", "set": "s2", "split": "test", "text": "ನಾನು ಜನರ ಮನೆಗಳಲ್ಲಿ ಕಸ ಗುಡಿಸಿ ನೆಲ ಒರೆಸುತ್ತೇನೆ", "script": "kannada", "gold_family": "9111", "lang": "kn", "job": 6}
+{"id": "s2-kn-7", "set": "s2", "split": "test", "text": "ನಾನು ರಸ್ತೆ ಬದಿಯ ಹೋಟೆಲಿನಲ್ಲಿ ಅಡುಗೆ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "5120", "lang": "kn", "job": 7}
+{"id": "s2-kn-8", "set": "s2", "split": "test", "text": "ನಾನು ಒಂದು ಕಟ್ಟಡದಲ್ಲಿ ಸೆಕ್ಯುರಿಟಿ ಗಾರ್ಡ್ ಆಗಿ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "5414", "lang": "kn", "job": 8}
+{"id": "s2-ml-1", "set": "s2", "split": "test", "text": "ഞാൻ തയ്യൽക്കാരനാണ്, വസ്ത്രങ്ങൾ തയ്ക്കുന്നു", "script": "malayalam", "gold_family": "7531", "lang": "ml", "job": 1}
+{"id": "s2-ml-2", "set": "s2", "split": "test", "text": "ഞാൻ ദീർഘദൂര ലോറി ഓടിക്കുന്നു", "script": "malayalam", "gold_family": "8332", "lang": "ml", "job": 2}
+{"id": "s2-ml-3", "set": "s2", "split": "test", "text": "ഞാൻ വീടുകളിൽ ഇലക്ട്രിക്കൽ വയറിംഗ് ചെയ്യുന്നു", "script": "malayalam", "gold_family": "7411", "lang": "ml", "job": 3}
+{"id": "s2-ml-4", "set": "s2", "split": "test", "text": "ഞാൻ പുഴയിൽ മീൻ പിടിക്കുന്നു", "script": "malayalam", "gold_family": "6222", "lang": "ml", "job": 4}
+{"id": "s2-ml-5", "set": "s2", "split": "test", "text": "ഞാൻ കൽപ്പണിക്കാരനാണ്, ഇഷ്ടിക കെട്ടുന്നു", "script": "malayalam", "gold_family": "7112", "lang": "ml", "job": 5}
+{"id": "s2-ml-6", "set": "s2", "split": "test", "text": "ഞാൻ ആളുകളുടെ വീടുകളിൽ അടിച്ചുവാരി തുടയ്ക്കുന്നു", "script": "malayalam", "gold_family": "9111", "lang": "ml", "job": 6}
+{"id": "s2-ml-7", "set": "s2", "split": "test", "text": "ഞാൻ വഴിയോര ഹോട്ടലിൽ പാചകം ചെയ്യുന്നു", "script": "malayalam", "gold_family": "5120", "lang": "ml", "job": 7}
+{"id": "s2-ml-8", "set": "s2", "split": "test", "text": "ഞാൻ ഒരു കെട്ടിടത്തിൽ സെക്യൂരിറ്റി ഗാർഡാണ്", "script": "malayalam", "gold_family": "5414", "lang": "ml", "job": 8}
+{"id": "s2-mr-1", "set": "s2", "split": "test", "text": "मी शिंपी आहे, कपडे शिवतो", "script": "devanagari", "gold_family": "7531", "lang": "mr", "job": 1}
+{"id": "s2-mr-2", "set": "s2", "split": "test", "text": "मी लांबच्या मार्गावर ट्रक चालवतो", "script": "devanagari", "gold_family": "8332", "lang": "mr", "job": 2}
+{"id": "s2-mr-3", "set": "s2", "split": "test", "text": "मी घरांमध्ये वीज वायरिंगचे काम करतो", "script": "devanagari", "gold_family": "7411", "lang": "mr", "job": 3}
+{"id": "s2-mr-4", "set": "s2", "split": "test", "text": "मी नदीत मासे पकडतो", "script": "devanagari", "gold_family": "6222", "lang": "mr", "job": 4}
+{"id": "s2-mr-5", "set": "s2", "split": "test", "text": "मी गवंडी आहे, विटा रचतो", "script": "devanagari", "gold_family": "7112", "lang": "mr", "job": 5}
+{"id": "s2-mr-6", "set": "s2", "split": "test", "text": "मी लोकांच्या घरी झाडू-पोछा करते", "script": "devanagari", "gold_family": "9111", "lang": "mr", "job": 6}
+{"id": "s2-mr-7", "set": "s2", "split": "test", "text": "मी ढाब्यावर स्वयंपाक करतो", "script": "devanagari", "gold_family": "5120", "lang": "mr", "job": 7}
+{"id": "s2-mr-8", "set": "s2", "split": "test", "text": "मी एका इमारतीत सुरक्षा रक्षक आहे", "script": "devanagari", "gold_family": "5414", "lang": "mr", "job": 8}
+{"id": "s2-or-1", "set": "s2", "split": "test", "text": "ମୁଁ ଦରଜି, ଲୁଗା ସିଲେଇ କରେ", "script": "odia", "gold_family": "7531", "lang": "or", "job": 1}
+{"id": "s2-or-2", "set": "s2", "split": "test", "text": "ମୁଁ ଦୂର ରାସ୍ତାରେ ଟ୍ରକ ଚଲାଏ", "script": "odia", "gold_family": "8332", "lang": "or", "job": 2}
+{"id": "s2-or-3", "set": "s2", "split": "test", "text": "ମୁଁ ଘରେ ବିଜୁଳି ୱାୟାରିଂ କାମ କରେ", "script": "odia", "gold_family": "7411", "lang": "or", "job": 3}
+{"id": "s2-or-4", "set": "s2", "split": "test", "text": "ମୁଁ ନଦୀରେ ମାଛ ଧରେ", "script": "odia", "gold_family": "6222", "lang": "or", "job": 4}
+{"id": "s2-or-5", "set": "s2", "split": "test", "text": "ମୁଁ ରାଜମିସ୍ତ୍ରୀ, ଇଟା ଗାନ୍ଥେ", "script": "odia", "gold_family": "7112", "lang": "or", "job": 5}
+{"id": "s2-or-6", "set": "s2", "split": "test", "text": "ମୁଁ ଲୋକଙ୍କ ଘରେ ଝାଡୁ ପୋଛା କରେ", "script": "odia", "gold_family": "9111", "lang": "or", "job": 6}
+{"id": "s2-or-7", "set": "s2", "split": "test", "text": "ମୁଁ ରାସ୍ତା କଡ଼ ହୋଟେଲରେ ରୋଷେଇ କରେ", "script": "odia", "gold_family": "5120", "lang": "or", "job": 7}
+{"id": "s2-or-8", "set": "s2", "split": "test", "text": "ମୁଁ ଗୋଟିଏ ବିଲ୍ଡିଂରେ ସିକ୍ୟୁରିଟି ଗାର୍ଡ ଅଛି", "script": "odia", "gold_family": "5414", "lang": "or", "job": 8}
+{"id": "s2-pa-1", "set": "s2", "split": "test", "text": "ਮੈਂ ਦਰਜ਼ੀ ਹਾਂ, ਕੱਪੜੇ ਸਿਲਾਈ ਕਰਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "7531", "lang": "pa", "job": 1}
+{"id": "s2-pa-2", "set": "s2", "split": "test", "text": "ਮੈਂ ਲੰਮੇ ਰੂਟ 'ਤੇ ਟਰੱਕ ਚਲਾਉਂਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "8332", "lang": "pa", "job": 2}
+{"id": "s2-pa-3", "set": "s2", "split": "test", "text": "ਮੈਂ ਘਰਾਂ ਵਿੱਚ ਬਿਜਲੀ ਦੀ ਵਾਇਰਿੰਗ ਕਰਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "7411", "lang": "pa", "job": 3}
+{"id": "s2-pa-4", "set": "s2", "split": "test", "text": "ਮੈਂ ਦਰਿਆ ਵਿੱਚ ਮੱਛੀਆਂ ਫੜਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "6222", "lang": "pa", "job": 4}
+{"id": "s2-pa-5", "set": "s2", "split": "test", "text": "ਮੈਂ ਮਿਸਤਰੀ ਹਾਂ, ਇੱਟਾਂ ਦੀ ਚਿਣਾਈ ਕਰਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "7112", "lang": "pa", "job": 5}
+{"id": "s2-pa-6", "set": "s2", "split": "test", "text": "ਮੈਂ ਲੋਕਾਂ ਦੇ ਘਰਾਂ ਵਿੱਚ ਝਾੜੂ-ਪੋਚਾ ਕਰਦੀ ਹਾਂ", "script": "gurmukhi", "gold_family": "9111", "lang": "pa", "job": 6}
+{"id": "s2-pa-7", "set": "s2", "split": "test", "text": "ਮੈਂ ਢਾਬੇ 'ਤੇ ਖਾਣਾ ਬਣਾਉਂਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "5120", "lang": "pa", "job": 7}
+{"id": "s2-pa-8", "set": "s2", "split": "test", "text": "ਮੈਂ ਇੱਕ ਇਮਾਰਤ ਵਿੱਚ ਸਿਕਿਓਰਿਟੀ ਗਾਰਡ ਹਾਂ", "script": "gurmukhi", "gold_family": "5414", "lang": "pa", "job": 8}
+{"id": "s2-ta-1", "set": "s2", "split": "test", "text": "நான் தையல்காரர், துணிகளைத் தைக்கிறேன்", "script": "tamil", "gold_family": "7531", "lang": "ta", "job": 1}
+{"id": "s2-ta-2", "set": "s2", "split": "test", "text": "நான் நீண்ட தூரம் லாரி ஓட்டுகிறேன்", "script": "tamil", "gold_family": "8332", "lang": "ta", "job": 2}
+{"id": "s2-ta-3", "set": "s2", "split": "test", "text": "நான் வீடுகளில் மின் வயரிங் வேலை செய்கிறேன்", "script": "tamil", "gold_family": "7411", "lang": "ta", "job": 3}
+{"id": "s2-ta-4", "set": "s2", "split": "test", "text": "நான் ஆற்றில் மீன் பிடிக்கிறேன்", "script": "tamil", "gold_family": "6222", "lang": "ta", "job": 4}
+{"id": "s2-ta-5", "set": "s2", "split": "test", "text": "நான் கொத்தனார், செங்கல் கட்டுகிறேன்", "script": "tamil", "gold_family": "7112", "lang": "ta", "job": 5}
+{"id": "s2-ta-6", "set": "s2", "split": "test", "text": "நான் மற்றவர்களின் வீடுகளில் பெருக்கி துடைக்கிறேன்", "script": "tamil", "gold_family": "9111", "lang": "ta", "job": 6}
+{"id": "s2-ta-7", "set": "s2", "split": "test", "text": "நான் சாலையோர உணவகத்தில் சமைக்கிறேன்", "script": "tamil", "gold_family": "5120", "lang": "ta", "job": 7}
+{"id": "s2-ta-8", "set": "s2", "split": "test", "text": "நான் ஒரு கட்டிடத்தில் காவலாளியாக வேலை செய்கிறேன்", "script": "tamil", "gold_family": "5414", "lang": "ta", "job": 8}
+{"id": "s2-te-1", "set": "s2", "split": "test", "text": "నేను దర్జీని, బట్టలు కుడతాను", "script": "telugu", "gold_family": "7531", "lang": "te", "job": 1}
+{"id": "s2-te-2", "set": "s2", "split": "test", "text": "నేను దూర ప్రయాణాలకు లారీ నడుపుతాను", "script": "telugu", "gold_family": "8332", "lang": "te", "job": 2}
+{"id": "s2-te-3", "set": "s2", "split": "test", "text": "నేను ఇళ్లలో కరెంటు వైరింగ్ పని చేస్తాను", "script": "telugu", "gold_family": "7411", "lang": "te", "job": 3}
+{"id": "s2-te-4", "set": "s2", "split": "test", "text": "నేను నదిలో చేపలు పడతాను", "script": "telugu", "gold_family": "6222", "lang": "te", "job": 4}
+{"id": "s2-te-5", "set": "s2", "split": "test", "text": "నేను మేస్త్రీని, ఇటుకలు పేరుస్తాను", "script": "telugu", "gold_family": "7112", "lang": "te", "job": 5}
+{"id": "s2-te-6", "set": "s2", "split": "test", "text": "నేను ఇళ్లలో ఊడ్చి తుడుస్తాను", "script": "telugu", "gold_family": "9111", "lang": "te", "job": 6}
+{"id": "s2-te-7", "set": "s2", "split": "test", "text": "నేను రోడ్డు పక్కన హోటల్‌లో వంట చేస్తాను", "script": "telugu", "gold_family": "5120", "lang": "te", "job": 7}
+{"id": "s2-te-8", "set": "s2", "split": "test", "text": "నేను ఒక భవనంలో సెక్యూరిటీ గార్డుగా పని చేస్తాను", "script": "telugu", "gold_family": "5414", "lang": "te", "job": 8}
+{"id": "s2-ur-1", "set": "s2", "split": "test", "text": "میں درزی ہوں، کپڑے سیتا ہوں", "script": "arabic", "gold_family": "7531", "lang": "ur", "job": 1}
+{"id": "s2-ur-2", "set": "s2", "split": "test", "text": "میں لمبے روٹ پر ٹرک چلاتا ہوں", "script": "arabic", "gold_family": "8332", "lang": "ur", "job": 2}
+{"id": "s2-ur-3", "set": "s2", "split": "test", "text": "میں گھروں میں بجلی کی وائرنگ کرتا ہوں", "script": "arabic", "gold_family": "7411", "lang": "ur", "job": 3}
+{"id": "s2-ur-4", "set": "s2", "split": "test", "text": "میں دریا میں مچھلی پکڑتا ہوں", "script": "arabic", "gold_family": "6222", "lang": "ur", "job": 4}
+{"id": "s2-ur-5", "set": "s2", "split": "test", "text": "میں راج مستری ہوں، اینٹیں جوڑتا ہوں", "script": "arabic", "gold_family": "7112", "lang": "ur", "job": 5}
+{"id": "s2-ur-6", "set": "s2", "split": "test", "text": "میں لوگوں کے گھروں میں جھاڑو پونچھا کرتی ہوں", "script": "arabic", "gold_family": "9111", "lang": "ur", "job": 6}
+{"id": "s2-ur-7", "set": "s2", "split": "test", "text": "میں ڈھابے پر کھانا پکاتا ہوں", "script": "arabic", "gold_family": "5120", "lang": "ur", "job": 7}
+{"id": "s2-ur-8", "set": "s2", "split": "test", "text": "میں ایک عمارت میں سیکیورٹی گارڈ ہوں", "script": "arabic", "gold_family": "5414", "lang": "ur", "job": 8}
