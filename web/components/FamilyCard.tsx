@@ -1,4 +1,7 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import { useI18n } from "@/lib/i18n";
 import type { FamilyResult } from "@/lib/types";
 import { FamilyCode } from "./Code";
 import { OccupationRow } from "./OccupationRow";
@@ -12,6 +15,7 @@ interface Props {
 
 /** A 4-digit family with its division and up to three occupations. The first card carries the accent rule. */
 export function FamilyCard({ result, order, compact = false }: Props) {
+  const { t } = useI18n();
   const style = { "--i": order } as CSSProperties;
   return (
     <li className={`${styles.card} ${order === 0 ? styles.first : ""} ${compact ? styles.compact : ""}`} style={style}>
@@ -24,6 +28,7 @@ export function FamilyCard({ result, order, compact = false }: Props) {
           <p className={styles.division} lang="en">
             {result.division_title}
           </p>
+          {result.is_catchall && <p className={styles.tag}>{t("TAG_CATCHALL")}</p>}
         </div>
       </div>
       {!compact && result.occupations.length > 0 && (

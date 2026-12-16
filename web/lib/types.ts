@@ -26,6 +26,8 @@ export interface OccupationHit {
   title: string;
   dense: number | null;
   has_description: boolean;
+  /** Always sent by /api/search; optional here because the Browse page builds hits without it. */
+  is_catchall?: boolean;
 }
 
 export interface FamilyResult {
@@ -39,6 +41,7 @@ export interface FamilyResult {
   bm25_rank: number | null;
   occupations: OccupationHit[];
   n_occupations: number;
+  is_catchall: boolean;
 }
 
 export interface Timing {

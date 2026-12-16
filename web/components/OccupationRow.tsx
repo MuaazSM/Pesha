@@ -74,21 +74,24 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
     <li className={`${styles.row} ${expanded ? styles.isOpen : ""}`}>
       <div className={styles.line}>
         <OccupationCode code={hit.code} />
-        {hit.has_description ? (
-          <button
-            type="button"
-            className={styles.expand}
-            aria-expanded={expanded}
-            aria-controls={panelId}
-            aria-busy={open && !record}
-            onClick={toggle}
-          >
-            {title}
-            <ChevronIcon className={styles.chevron} />
-          </button>
-        ) : (
-          <span className={styles.static}>{title}</span>
-        )}
+        <div className={styles.main}>
+          {hit.has_description ? (
+            <button
+              type="button"
+              className={styles.expand}
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              aria-busy={open && !record}
+              onClick={toggle}
+            >
+              {title}
+              <ChevronIcon className={styles.chevron} />
+            </button>
+          ) : (
+            <span className={styles.static}>{title}</span>
+          )}
+          {hit.is_catchall && <span className={styles.tag}>{t("TAG_CATCHALL")}</span>}
+        </div>
         <button type="button" className={styles.copy} onClick={copy}>
           {copied ? <CheckIcon /> : <CopyIcon />}
           <span>{copied ? t("COPIED") : t("BTN_COPY")}</span>

@@ -170,3 +170,26 @@
   font-size: var(--deva-small-size);
   line-height: var(--deva-small-lh);
 }
+
+.main {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.tag {
+  justify-self: start;
+  width: fit-content;
+  padding: 0 var(--s-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  color: var(--ink-muted);
+  font-size: var(--eyebrow-size);
+  line-height: var(--eyebrow-lh);
+  font-weight: 600;
+}
+
+.tag:lang(hi) {
+  font-size: var(--deva-eyebrow-size);
+  line-height: var(--deva-eyebrow-lh);
+}

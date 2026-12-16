@@ -46,7 +46,9 @@ def test_ok_puts_the_matching_family_first(client):
     assert body["keyword_results"] is None
     assert set(body) == {"query", "state", "notice", "banners", "embed_source", "results", "keyword_results", "timing_ms"}
     assert set(body["results"][0]) == {"rank", "family_code", "family_title", "division_code", "division_title",
-                                       "score", "dense_rank", "bm25_rank", "occupations", "n_occupations"}
+                                       "score", "dense_rank", "bm25_rank", "occupations", "n_occupations",
+                                       "is_catchall"}
+    assert set(body["results"][0]["occupations"][0]) == {"code", "title", "dense", "has_description", "is_catchall"}
     assert set(body["timing_ms"]) == {"embed", "search", "total"}
 
 
@@ -145,3 +147,56 @@ def test_csp_header_is_exact_on_every_response(client):
     for response in (client.get("/api/health"), post(client, "brick"), client.get("/api/occupation/nope"),
                      client.get("/not-a-page")):
         assert response.headers["content-security-policy"] == CSP
+
+
+def catchall_client(tmp_path, monkeypatch, stub_embedder, mark_titles):
+    """A client over a copy of the fixture where the given titles are replaced (occupation or family)."""
+    root = tmp_path / "root"
+    shutil.copytree(FIXTURES, root)
+    processed = root / "data" / "processed"
+    occupations = [json.loads(x) for x in (processed / "occupations.jsonl").read_text(encoding="utf-8").splitlines()]
+    families = [json.loads(x) for x in (processed / "families.jsonl").read_text(encoding="utf-8").splitlines()]
+    mark_titles(occupations, families)
+    for name, rows in (("occupations", occupations), ("families", families)):
+        (processed / f"{name}.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    monkeypatch.setenv("NCO_DATA_ROOT", str(root))
+    reset_settings()
+    return make_client(build_runtime(get_settings(), api=stub_embedder))
+
+
+def family_card(client, code, occ="0100"):
+    cards = {c["family_code"]: c for c in post(client, f"occ:{code}.{occ}").json()["results"]}
+    return cards[code]
+
+
+def test_catchall_flags_follow_the_title_rules(tmp_path, monkeypatch, stub_embedder):
+    def mark(occupations, families):
+        for occ in occupations:
+            if occ["code"] == "9001.0200":
+                occ["title"] = "Masons; Not Elsewhere Classified"
+                occ["is_catchall"] = True
+            if occ["family_code"] == "9002":  # every occupation catch-all
+                occ["title"] = occ["title"] + ", Other"
+                occ["is_catchall"] = True
+        for fam in families:
+            if fam["code"] == "9003":  # catch-all family title only
+                fam["title"] = "Farm Workers, Other"
+
+    client = catchall_client(tmp_path, monkeypatch, stub_embedder, mark)
+    try:
+        mixed = family_card(client, "9001", "0200")
+        flags = {o["code"]: o["is_catchall"] for o in mixed["occupations"]}
+        assert flags["9001.0200"] is True
+        assert not any(v for code, v in flags.items() if code != "9001.0200")
+        assert mixed["is_catchall"] is False
+        assert family_card(client, "9002")["is_catchall"] is True
+        assert family_card(client, "9003")["is_catchall"] is True
+        assert family_card(client, "9004")["is_catchall"] is False
+        body = post(client, "occ:9001.0200", compare=True).json()
+        for card in body["results"] + body["keyword_results"]:
+            assert isinstance(card["is_catchall"], bool)
+            assert all(isinstance(o["is_catchall"], bool) for o in card["occupations"])
+    finally:
+        app.dependency_overrides.clear()
+        reset_settings()

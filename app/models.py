@@ -42,6 +42,7 @@ class OccupationHit(BaseModel):
     title: str
     dense: float | None
     has_description: bool
+    is_catchall: bool
 
 
 class FamilyResult(BaseModel):
@@ -55,6 +56,7 @@ class FamilyResult(BaseModel):
     bm25_rank: int | None
     occupations: list[OccupationHit]
     n_occupations: int
+    is_catchall: bool
 
 
 class Timing(BaseModel):

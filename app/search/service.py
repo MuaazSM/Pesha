@@ -10,6 +10,7 @@ from app.search import fuse as fuse_mod
 from app.search.dense import family_dense, occupation_dense
 from app.search.normalize import detect_script, normalize, query_ok, tokens
 from app.settings import Settings
+from pipeline.build_records import is_catchall  # the one title rule (PRD §3 A4); stdlib-only module
 
 NOTICES = {"low": "MSG_LOW", "degraded": "MSG_DEGRADED", "loading": "MSG_LOADING", "empty": "MSG_EMPTY"}
 MEASURED_SCRIPTS = ("latin", "devanagari")
@@ -24,6 +25,13 @@ class SearchService:
         self.settings = settings
         self.index = index
         self.chain = chain
+        self.family_catchall = [self._family_is_catchall(f) for f in range(len(index.families))]
+
+    def _family_is_catchall(self, f: int) -> bool:
+        """A family is catch-all when its title is, or when every one of its occupations is (PRD §3 A4)."""
+        members = [self.index.occupations[i] for i in self.index.family_occs[f]]
+        return is_catchall(self.index.families[f]["title"]) or (
+            bool(members) and all(bool(o.get("is_catchall")) for o in members))
 
     def search(self, q: str, compare: bool = False) -> dict:
         start = time.perf_counter()
@@ -95,6 +103,7 @@ class SearchService:
                 "occupations": [self._occupation(i, occ_scores, dense_scores is not None)
                                 for i in members[: s.k_occupations]],
                 "n_occupations": len(members),
+                "is_catchall": self.family_catchall[f],
             })
         return cards
 
@@ -102,7 +111,8 @@ class SearchService:
         occ = self.index.occupations[i]
         return {"code": occ["code"], "title": occ["title"],
                 "dense": round(float(occ_scores[i]), 4) if with_dense else None,
-                "has_description": bool(occ.get("description"))}
+                "has_description": bool(occ.get("description")),
+                "is_catchall": bool(occ.get("is_catchall"))}
 
     def _response(self, query: dict, state: str, source: str, results: list[dict], keyword: list[dict] | None,
                   embed_ms: int, search_ms: int, start: float) -> dict:
