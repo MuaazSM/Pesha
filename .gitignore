@@ -16,3 +16,4 @@ web/out/
 .pytest_cache/
 *.egg-info/
 build/
+.claude/agents/
