@@ -8,6 +8,8 @@ max_length = 2048
 batch = 32
 concurrency = 2
 timeout_s = 20
+query_timeout_s = 8      # live query (C2) timeout
+query_retries = 1
 
 [search]
 rrf_k = 60
@@ -19,6 +21,8 @@ k_occupations = 3
 bm25_k1 = 1.5
 bm25_b = 0.75
 max_query_chars = 500
+rate_per_minute = 30     # /api/search per client address
+rate_per_day = 600
 
 [web]
 example_query = "press wala"   # set at H6.3 to the chosen first-screen example

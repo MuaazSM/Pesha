@@ -28,6 +28,8 @@ class Settings:
     batch: int
     concurrency: int
     timeout_s: int
+    query_timeout_s: int
+    query_retries: int
     # [search]
     rrf_k: int
     top_n: int
@@ -38,6 +40,8 @@ class Settings:
     bm25_k1: float
     bm25_b: float
     max_query_chars: int
+    rate_per_minute: int
+    rate_per_day: int
     # [web]
     example_query: str
     # thresholds.json
