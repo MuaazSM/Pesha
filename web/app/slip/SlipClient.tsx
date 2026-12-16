@@ -66,7 +66,7 @@ export function SlipClient() {
               {record.division_title} › {record.family_code} {record.family_title}
             </p>
             {record.description && (
-              <p className="slip-description" lang="en">
+              <p className="slip-description" lang="en" data-length={descriptionLength(record.description)}>
                 {record.description}
               </p>
             )}
@@ -83,4 +83,11 @@ export function SlipClient() {
       </article>
     </main>
   );
+}
+
+/** Long official descriptions print smaller so the slip stays on one A5 page; the text itself is never shortened. */
+function descriptionLength(text: string): "normal" | "long" | "very-long" {
+  if (text.length > 1500) return "very-long";
+  if (text.length > 900) return "long";
+  return "normal";
 }

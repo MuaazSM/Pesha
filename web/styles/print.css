@@ -119,7 +119,18 @@
     border: 0;
     box-shadow: none;
     font-size: 10.5pt;
+    gap: 2.5mm;
     break-inside: avoid;
+  }
+
+  .slip-page .slip-description[data-length="long"] {
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  .slip-page .slip-description[data-length="very-long"] {
+    font-size: 6.5pt;
+    line-height: 1.25;
   }
 
   .slip-heading,
