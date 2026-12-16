@@ -51,14 +51,26 @@ def parse_lines(lines: list[str]) -> list[Row]:
     return rows
 
 
+# Each page has two columns of entries. Read the left column, then the right, so that a line never mixes the
+# two. The gutter lies between x = 295 (end of the left column's NCO-1968 codes) and x = 307 on every page.
+COLUMN_SPLIT_X = 300.0
+
+
 def extract_lines(path: Path) -> list[str]:
     import pdfplumber
 
     lines: list[str] = []
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
-            lines.extend((page.extract_text() or "").splitlines())
+            split = min(COLUMN_SPLIT_X, float(page.width))
+            for bbox in ((0, 0, split, page.height), (split, 0, page.width, page.height)):
+                lines.extend((page.crop(bbox).extract_text() or "").splitlines())
     return lines
+
+
+def has_digit(title: str) -> bool:
+    """No occupational title in the index contains a digit; one that does has absorbed a code and the next entry."""
+    return any(ch.isdigit() for ch in title)
 
 
 def write_csv(path: Path, rows: list[Row]) -> None:
@@ -75,12 +87,14 @@ def main() -> int:
     if not pdf_path.exists():
         print(f"missing {pdf_path}: save the NCO-2004 alphabetical index PDF there first", file=sys.stderr)
         return 1
-    rows = parse_lines(extract_lines(pdf_path))
+    parsed = parse_lines(extract_lines(pdf_path))
+    rows = [r for r in parsed if not has_digit(r["title"])]
     if not rows:
         print(f"no index entries parsed from {pdf_path}", file=sys.stderr)
         return 1
     write_csv(root / "data" / "raw" / "index2004.csv", rows)
-    print(f"index2004 rows: {len(rows)}")
+    print(f"index2004 rows: {len(rows)} (dropped {len(parsed) - len(rows)} whose title contains a digit: "
+          "codes printed with stray spaces were not recognised there, so two entries ran together)")
     return 0
 
 
