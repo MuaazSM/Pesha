@@ -25,4 +25,4 @@ rate_per_minute = 30     # /api/search per client address
 rate_per_day = 600
 
 [web]
-example_query = "ragpicker"   # first-screen example (H6.3): keyword search returns nothing; 9611 ranks first
+example_query = "courier ke parcel ghar ghar deliver karta hoon"   # first-screen example (H6.3, PRD §8.4): see reports/first_screen.md
