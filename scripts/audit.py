@@ -173,7 +173,9 @@ def check_dockerignore() -> Result:
 META_NOTRANSLATE = re.compile(r"<meta\s+[^>]*name=[\"']google[\"'][^>]*content=[\"']notranslate[\"']"
                               r"|<meta\s+[^>]*content=[\"']notranslate[\"'][^>]*name=[\"']google[\"']", re.I)
 HTML_TRANSLATE = re.compile(r"<html\b[^>]*\btranslate=[\"']no[\"']", re.I)
-EXTERNAL = re.compile(r"(?P<attr>\b(?:src|href)\s*=\s*|url\(\s*)[\"']?(?P<url>(?:https?:)?//[^\s\"')>]+)", re.I)
+# src/href in any case; CSS url( in lower case only, so JavaScript's `new URL("...")` (a feature check in the
+# Next.js runtime, not a resource load) is not mistaken for a stylesheet reference.
+EXTERNAL = re.compile(r"(?P<attr>\b(?i:src|href)\s*=\s*|(?<![A-Za-z])url\(\s*)[\"']?(?P<url>(?:https?:)?//[^\s\"')>]+)")
 TEXT_SUFFIXES = {".html", ".htm", ".css", ".js", ".mjs", ".txt", ".json", ".svg", ".xml", ".webmanifest"}
 
 
