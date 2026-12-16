@@ -31,6 +31,12 @@
   border-left-color: var(--danger-700);
 }
 
+.browse {
+  color: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 @keyframes noticeIn {
   from {
     opacity: 0;
