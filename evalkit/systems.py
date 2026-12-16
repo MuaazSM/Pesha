@@ -15,7 +15,7 @@ import numpy as np
 from app.embed.base import cache_key, normalize_rows
 from app.search.dense import family_dense
 from app.search.fuse import fuse
-from app.search.lexical import BM25Family, occupation_doc
+from app.search.lexical import BM25Family, occupation_docs
 from app.search.normalize import normalize, tokens
 from app.settings import Settings
 
@@ -66,8 +66,9 @@ def load_index(settings: Settings) -> EvalIndex:
     fam_idx = {code: i for i, code in enumerate(families)}
     row_family = np.asarray([fam_idx[m["family"]] for m in meta], dtype=np.int64)
     in_eval = np.asarray([bool(m["in_eval"]) for m in meta], dtype=bool)
-    bm25 = BM25Family([occupation_doc(o) for o in occupations], [fam_idx[o["family_code"]] for o in occupations],
-                      len(families), k1=settings.bm25_k1, b=settings.bm25_b)
+    bm25 = BM25Family(occupation_docs(occupations, root, settings.lexical_eshram),
+                      [fam_idx[o["family_code"]] for o in occupations], len(families),
+                      k1=settings.bm25_k1, b=settings.bm25_b)
     return EvalIndex(families, family_title, V, row_family, in_eval, bm25)
 
 

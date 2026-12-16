@@ -20,6 +20,7 @@ k_families = 5
 k_occupations = 3
 bm25_k1 = 1.5
 bm25_b = 0.75
+lexical_eshram = false   # append e-Shram job roles (data/processed/eshram.jsonl) to BM25 documents only; see reports/q1_dev.md
 max_query_chars = 500
 rate_per_minute = 30     # /api/search per client address
 rate_per_day = 600

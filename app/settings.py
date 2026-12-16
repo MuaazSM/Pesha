@@ -56,6 +56,8 @@ class Settings:
     service_url: str
     trust_proxy: bool
     data_root: Path
+    # [search] lexical_eshram: append e-Shram job roles to the BM25 documents (absent from a config means false)
+    lexical_eshram: bool = False
 
     def __repr__(self) -> str:  # never print the key
         return f"Settings(data_root={self.data_root!s}, embed_backend={self.embed_backend!r}, api_key_present={bool(self.api_key)})"

@@ -12,7 +12,7 @@ import numpy as np
 from app.embed.cache import QueryCache
 from app.embed.chain import EmbedChain
 from app.ratelimit import RateLimiter
-from app.search.lexical import BM25Family, occupation_doc
+from app.search.lexical import BM25Family, occupation_docs
 from app.settings import Settings, get_settings
 
 NORM_TOLERANCE = 0.01
@@ -73,7 +73,7 @@ class Index:
         self.family_rows = [np.asarray(r, dtype=np.int64) for r in family_rows]
 
         self.bm25 = BM25Family(
-            [occupation_doc(o) for o in self.occupations],
+            occupation_docs(self.occupations, root, settings.lexical_eshram),
             [self.family_index[o["family_code"]] for o in self.occupations],
             len(self.families), settings.bm25_k1, settings.bm25_b)
 
