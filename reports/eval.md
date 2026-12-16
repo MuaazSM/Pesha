@@ -8,7 +8,11 @@ not run: eval/e3.jsonl not present
 
 ## E2 test: NCO-2004 index titles
 
-not run: eval/e2.jsonl not present
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 53.1% (2023/3811; 95% CI 51.5–54.7) | 89.6% (3414/3811; 95% CI 88.6–90.5) |
+| Dense | 38.3% (1460/3811; 95% CI 36.8–39.9) | 67.4% (2570/3811; 95% CI 65.9–68.9) |
+| Full | 44.3% (1689/3811; 95% CI 42.8–45.9) | 77.9% (2968/3811; 95% CI 76.5–79.2) |
 
 ## E1: Hindi family names (e-Shram list)
 
