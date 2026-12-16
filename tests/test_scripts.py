@@ -60,8 +60,8 @@ def test_readme_tables_fails_on_missing_marker(tmp_path, missing):
     assert readme.read_text(encoding="utf-8") == before
 
 
-CHIPS = {"gate-01": "q one", "gate-13": "q two", "gate-17": "q three", "gate-22": "press wala",
-         "gate-24": "maid", "gate-25": "delivery boy"}
+CHIPS = {"gate-07": "q one", "gate-08": "q two", "gate-11": "q three", "gate-17": "press wala",
+         "gate-18": "maid", "gate-29": "delivery boy"}
 
 
 def make_root(tmp_path: Path) -> Path:

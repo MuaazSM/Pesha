@@ -20,7 +20,7 @@ import httpx  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_URL = "http://localhost:7860"
 NEVER_SEEN_PREFIX = "kapde silne ka kaam"
-CHIP_IDS = ("gate-01", "gate-13", "gate-17", "gate-22", "gate-24", "gate-25")  # PRD App. D: the six example chips
+CHIP_IDS = ("gate-07", "gate-08", "gate-11", "gate-17", "gate-18", "gate-29")  # the six gate example chips (web/lib/examples.ts)
 TIMEOUT_S = 30.0
 
 

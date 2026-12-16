@@ -1,16 +1,17 @@
 // Example chips: gate queries from the specification's App. E, quoted exactly (they are user input, not interface text).
 export const GATE_QUERIES: Record<number, string> = {
-  1: "raj mistri ka kaam",
-  13: "बढ़ई का काम",
+  7: "truck chalata hoon",
+  8: "chowkidar",
+  11: "welding ka kaam",
   17: "गाय भैंस पालते हैं, दूध बेचते हैं",
-  22: "press wala",
-  24: "maid",
-  25: "delivery boy",
+  18: "कचरा उठाने का काम",
+  29: "beauty parlour",
 };
 
-// More example chips: S2 queries in other Indian languages, quoted exactly from eval/s2.jsonl (AI-written test
-// set; user input, not interface text). Tamil fisher, Bengali tailor, Telugu electrician, Urdu truck driver,
-// Marathi cook, Gujarati guard.
+// More example chips: S2 queries in other Indian languages, quoted exactly from eval/s2.jsonl (AI-written sentences;
+// user input, not interface text; they are prepared examples, never evidence). Tamil fisher, Bengali tailor, Telugu
+// electrician, Urdu truck driver, Marathi cook, Gujarati guard, Kannada mason, Odia mason, Malayalam electrician,
+// Punjabi cook. Every chip here ranks its labelled family first from the stored vectors (checked 17 Dec).
 export const S2_QUERIES: Record<string, string> = {
   "s2-ta-4": "நான் ஆற்றில் மீன் பிடிக்கிறேன்",
   "s2-bn-1": "আমি দর্জি, জামাকাপড় সেলাই করি",
@@ -18,11 +19,15 @@ export const S2_QUERIES: Record<string, string> = {
   "s2-ur-2": "میں لمبے روٹ پر ٹرک چلاتا ہوں",
   "s2-mr-7": "मी ढाब्यावर स्वयंपाक करतो",
   "s2-gu-8": "હું એક બિલ્ડિંગમાં ચોકીદાર છું",
+  "s2-kn-5": "ನಾನು ಮೇಸ್ತ್ರಿ, ಇಟ್ಟಿಗೆ ಕಟ್ಟುತ್ತೇನೆ",
+  "s2-or-5": "ମୁଁ ରାଜମିସ୍ତ୍ରୀ, ଇଟା ଗାନ୍ଥେ",
+  "s2-ml-3": "ഞാൻ വീടുകളിൽ ഇലക്ട്രിക്കൽ വയറിംഗ് ചെയ്യുന്നു",
+  "s2-pa-7": "ਮੈਂ ਢਾਬੇ 'ਤੇ ਖਾਣਾ ਬਣਾਉਂਦਾ ਹਾਂ",
 };
 
-/** Landing hero: gate queries 1 and 13, then Tamil, Bengali and Urdu examples. */
-export const LANDING_CHIPS = [GATE_QUERIES[1], GATE_QUERIES[13], S2_QUERIES["s2-ta-4"], S2_QUERIES["s2-bn-1"],
+/** Landing hero: gate queries 7 and 18, then Tamil, Bengali and Urdu examples. */
+export const LANDING_CHIPS = [GATE_QUERIES[7], GATE_QUERIES[18], S2_QUERIES["s2-ta-4"], S2_QUERIES["s2-bn-1"],
   S2_QUERIES["s2-ur-2"]];
 
-/** Search app: gate queries 1, 13, 17, 22, 24 and 25, then the six S2 examples. */
-export const APP_CHIPS = [...[1, 13, 17, 22, 24, 25].map((n) => GATE_QUERIES[n]), ...Object.values(S2_QUERIES)];
+/** Search app: six gate queries, then the ten examples in other Indian languages. */
+export const APP_CHIPS = [...[7, 8, 11, 17, 18, 29].map((n) => GATE_QUERIES[n]), ...Object.values(S2_QUERIES)];
