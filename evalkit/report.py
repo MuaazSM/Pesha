@@ -26,6 +26,8 @@ LABELS = {"systems": SYSTEM_LABEL, **METRIC_LABEL}
 E1_SENTENCE = ("Hindi names are hidden from the index for this set, so Full here is not the shipped product, "
                "and BM25 scores zero by construction.")
 GATE_NOTE = "smoke set, written by us, not evidence"
+S1_NOTE = ("written and labelled by an AI assistant (Claude), not by workers or by us; the same assistant chose the "
+           "gold families, so this is a stress test across scripts, not evidence")
 N_FAILURES = 10
 
 # (report key, file, split filter or None, title, hide Hindi rows)
@@ -34,6 +36,7 @@ SETS = (
     ("e2_test", "e2.jsonl", "test", "E2 test: NCO-2004 index titles", False),
     ("e1", "e1.jsonl", None, "E1: Hindi family names (e-Shram list)", True),
     ("gate", "gate.jsonl", None, f"Gate ({GATE_NOTE})", False),
+    ("s1", "s1.jsonl", None, "S1: AI-written job descriptions", False),
 )
 
 
@@ -116,6 +119,8 @@ def evaluate(settings: Settings) -> tuple[dict, dict[str, list[QueryResult]]]:
             entry["note"] = E1_SENTENCE
         if key == "gate":
             entry["note"] = GATE_NOTE
+        if key == "s1":
+            entry["note"] = S1_NOTE
         report["sets"][key] = entry
     return report, results_by_set
 
@@ -156,6 +161,8 @@ def render_md(report: dict) -> str:
         lines += [f"## {title}", ""]
         if key == "e1":
             lines += [E1_SENTENCE, ""]
+        if key == "s1":
+            lines += [S1_NOTE[0].upper() + S1_NOTE[1:] + ".", ""]
         if entry["status"] != "run":
             lines += [f"not run: {entry['reason']}", ""]
             continue

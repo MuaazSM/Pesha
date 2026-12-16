@@ -19,7 +19,7 @@ from app.search.normalize import normalize
 from app.settings import Settings, get_settings
 from pipeline.build_records import read_jsonl, write_jsonl
 
-SET_NAMES = ("gate", "e1", "e2", "e3", "demo")
+SET_NAMES = ("gate", "e1", "e2", "e3", "s1", "demo")
 NORM_TOLERANCE = 0.01
 SAVE_EVERY_BATCHES = 4
 
