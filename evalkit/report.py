@@ -20,6 +20,9 @@ from evalkit.metrics import hit_metrics, proportion
 from evalkit.systems import SYSTEMS, EvalIndex, QueryResult, QueryVectors, load_index, read_jsonl, run_set
 
 SYSTEM_LABEL = {"bm25": "BM25", "dense": "Dense", "full": "Full"}
+METRIC_LABEL = {"hit1": "Hit@1", "hit5": "Hit@5", "ci": "95% CI"}
+# The labels this report prints, also written to eval.json so the web page shows the report's own words.
+LABELS = {"systems": SYSTEM_LABEL, **METRIC_LABEL}
 E1_SENTENCE = ("Hindi names are hidden from the index for this set, so Full here is not the shipped product, "
                "and BM25 scores zero by construction.")
 GATE_NOTE = "smoke set, written by us, not evidence"
@@ -82,7 +85,7 @@ def e3_agreement(root: Path) -> dict | None:
 
 def evaluate(settings: Settings) -> tuple[dict, dict[str, list[QueryResult]]]:
     root = settings.data_root
-    report: dict = {"t_low": settings.t_low, "calibrated": settings.calibrated, "sets": {}}
+    report: dict = {"t_low": settings.t_low, "calibrated": settings.calibrated, "sets": {}, "labels": LABELS}
     results_by_set: dict[str, list[QueryResult]] = {}
     try:
         index: EvalIndex | None = load_index(settings)
@@ -118,11 +121,12 @@ def evaluate(settings: Settings) -> tuple[dict, dict[str, list[QueryResult]]]:
 
 
 def pct(p: dict) -> str:
-    return f"{100 * p['rate']:.1f}% ({p['hits']}/{p['n']}; 95% CI {100 * p['wilson'][0]:.1f}–{100 * p['wilson'][1]:.1f})"
+    return (f"{100 * p['rate']:.1f}% ({p['hits']}/{p['n']}; {METRIC_LABEL['ci']} "
+            f"{100 * p['wilson'][0]:.1f}–{100 * p['wilson'][1]:.1f})")
 
 
 def md_systems(entry: dict) -> list[str]:
-    lines = ["| System | Hit@1 | Hit@5 |", "|---|---|---|"]
+    lines = [f"| System | {METRIC_LABEL['hit1']} | {METRIC_LABEL['hit5']} |", "|---|---|---|"]
     for s in SYSTEMS:
         m = entry["systems"][s]
         lines.append(f"| {SYSTEM_LABEL[s]} | {pct(m['hit1'])} | {pct(m['hit5'])} |")

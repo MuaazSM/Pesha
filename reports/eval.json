@@ -1,5 +1,15 @@
 {
   "calibrated": true,
+  "labels": {
+    "ci": "95% CI",
+    "hit1": "Hit@1",
+    "hit5": "Hit@5",
+    "systems": {
+      "bm25": "BM25",
+      "dense": "Dense",
+      "full": "Full"
+    }
+  },
   "sets": {
     "e1": {
       "reason": "eval/e1.jsonl not present",

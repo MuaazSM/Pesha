@@ -65,14 +65,6 @@ export const STRINGS = {
   LNK_README: { en: "How it was built", hi: "यह कैसे बना" },
   LNK_SOURCE: { en: "Source code", hi: "सोर्स कोड" },
 
-  // Labels the landing page's results table needs, which the tables above do not
-  // list. Metric and system names are the evaluation report's own (reports/eval.md) and stay untranslated.
-  EV_SYS_BM25: { en: "BM25", hi: "BM25" },
-  EV_SYS_DENSE: { en: "Dense", hi: "Dense" },
-  EV_SYS_FULL: { en: "Full", hi: "Full" },
-  EV_HIT1: { en: "Hit@1", hi: "Hit@1" },
-  EV_HIT5: { en: "Hit@5", hi: "Hit@5" },
-  EV_CI: { en: "95% CI", hi: "95% CI" },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

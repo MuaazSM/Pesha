@@ -142,8 +142,17 @@ export interface EvalSetNotRun {
   reason: string;
 }
 
+/** The report's own labels (evalkit/report.py), shown as written in reports/eval.md. */
+export interface EvalLabels {
+  systems: Record<SystemKey, string>;
+  hit1: string;
+  hit5: string;
+  ci: string;
+}
+
 export interface EvalReport {
   t_low: number;
   calibrated: boolean;
   sets: Record<string, EvalSetRun | EvalSetNotRun>;
+  labels?: EvalLabels;
 }
