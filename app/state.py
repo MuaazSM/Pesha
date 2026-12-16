@@ -1,0 +1,94 @@
+"""The loaded index and the run-time objects built from it (loaded once, at start-up)."""
+from __future__ import annotations
+
+import json
+import threading
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from app.embed.cache import QueryCache
+from app.embed.chain import EmbedChain
+from app.ratelimit import RateLimiter
+from app.search.lexical import BM25Family, occupation_doc
+from app.settings import Settings, get_settings
+
+NORM_TOLERANCE = 0.01
+
+
+def _read_jsonl(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+class Index:
+    """Records, vectors and the BM25 index. Read-only after construction."""
+
+    def __init__(self, settings: Settings):
+        root = settings.data_root
+        self.occupations = _read_jsonl(root / "data" / "processed" / "occupations.jsonl")
+        self.families = _read_jsonl(root / "data" / "processed" / "families.jsonl")
+        meta = _read_jsonl(root / "index" / "vector_meta.jsonl")
+        self.V = np.load(root / "index" / "vectors.f16.npy").astype(np.float32)
+        if self.V.shape[0] != len(meta):
+            raise ValueError(f"index: {self.V.shape[0]} vectors but {len(meta)} meta rows")
+        norms = np.linalg.norm(self.V, axis=1)
+        if norms.size and np.any(np.abs(norms - 1.0) > NORM_TOLERANCE):
+            raise ValueError("index: vectors are not unit length (1 +/- 0.01)")
+
+        self.family_codes = [f["code"] for f in self.families]
+        self.family_index = {code: i for i, code in enumerate(self.family_codes)}
+        self.occ_index = {o["code"]: i for i, o in enumerate(self.occupations)}
+        self.family_occs: list[list[int]] = [[] for _ in self.families]
+        for i, occ in enumerate(self.occupations):
+            self.family_occs[self.family_index[occ["family_code"]]].append(i)
+
+        self.row_family = np.asarray([self.family_index[m["family"]] for m in meta], dtype=np.int64)
+        self.row_occ = np.asarray(
+            [self.occ_index[m["target"]] if m["level"] == "occupation" else -1 for m in meta], dtype=np.int64)
+        self.in_eval = np.asarray([bool(m["in_eval"]) for m in meta], dtype=bool)
+
+        self.bm25 = BM25Family(
+            [occupation_doc(o) for o in self.occupations],
+            [self.family_index[o["family_code"]] for o in self.occupations],
+            len(self.families), settings.bm25_k1, settings.bm25_b)
+
+    @property
+    def rows(self) -> int:
+        return int(self.V.shape[0])
+
+
+@dataclass
+class Runtime:
+    settings: Settings
+    index: Index
+    cache: QueryCache
+    chain: Any
+    service: Any
+    limiter: RateLimiter
+
+
+def build_runtime(settings: Settings, api: Any = None) -> Runtime:
+    from app.search.service import SearchService  # service imports Index from this module's neighbours
+
+    index = Index(settings)
+    cache = QueryCache(settings)
+    chain = EmbedChain(settings, api=api, cache=cache)
+    return Runtime(settings, index, cache, chain, SearchService(settings, index, chain),
+                   RateLimiter(settings.rate_per_minute, settings.rate_per_day))
+
+
+_runtime: Runtime | None = None
+_lock = threading.Lock()
+
+
+def get_runtime() -> Runtime:
+    """The shared runtime; rebuilt only if the settings object changed (tests reset settings)."""
+    global _runtime
+    settings = get_settings()
+    with _lock:
+        if _runtime is None or _runtime.settings is not settings:
+            _runtime = build_runtime(settings)
+        return _runtime
