@@ -2,6 +2,22 @@
 
 पेशा (pesha) means "occupation".
 
+**A worker describes their job in their own words, in any Indian language. Pesha returns the official NCO-2015
+occupation, with its code and the government's own description.** One worker at a time, or two hundred from a
+spreadsheet. It says when it is not sure.
+
+| Who uses it | What they do with it |
+|---|---|
+| Registration desks (e-Shram, CSC operators, labour offices) | type what the worker says, copy the official code into the form, print a slip for the worker |
+| NGOs, unions, researchers, survey teams | paste a list or open a CSV of descriptions and download codes for every line; lines marked "check" go to a person |
+| Workers and job seekers | see the official name of their work, its description, the NSQF training packs for it and related occupations |
+
+**Any Indian language in.** The official texts are in English. Param 2 Embedding matches meaning across languages,
+so a description in Tamil, Bengali or Urdu still finds them; keyword search cannot. On S2, the same 8 jobs written in
+12 languages by an AI assistant (a test of languages, not evidence from workers), the right family is in the top 5
+for 94 of 96 descriptions with this tool and 8 of 96 with keyword search, all 8 of them English
+([`reports/eval.md`](reports/eval.md), per-language table below).
+
 **Example: `courier ke parcel ghar ghar deliver karta hoon`** ("I deliver courier parcels door to door"; try it in
 the Compare view). From [`reports/first_screen.md`](reports/first_screen.md), written by `make readme` from the stored
 query vectors:
@@ -18,20 +34,33 @@ its label there. One example shows how the tool behaves; the evaluation below is
 
 The National Classification of Occupations 2015 (NCO-2015) gives every occupation in India an 8-digit code and a
 formal English title. Workers describe their work in their own words and their own language. The person recording it
-has to turn that description into one official entry, and keyword lookups only work when the words happen to match.
-
-**Pesha:** a worker's own description of their job, in their own language, returns the right official NCO-2015
-occupation with its code and the government's own description.
+has to turn that description into one official entry, and keyword lookups only work when the words happen to match,
+and never when the worker speaks another language than the official text.
 
 Pesha uses one AI model, BharatGen's
 [Param 2 Embedding](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), and nothing else. Every title and
 description it shows is the official text as published: nothing is generated, summarised, reworded or translated.
 It is an unofficial tool, not a government document.
 
+**What it does**
+
+- **Search** (`/search`): one description in, the five closest official families with their occupations, codes,
+  official descriptions, a line saying which stored text matched, and a "may not fit" notice when the best match is
+  weak. "Compare with keyword search" shows plain keyword search beside it.
+- **Many at once** (`/batch`): up to 200 descriptions pasted or read from a CSV file in the browser; the closest family
+  and occupation for each line, the next two families for lines to check, and a UTF-8 CSV to download. Each line is
+  ranked exactly as `/search` would rank it.
+- **Training and related work**: an occupation's NSQF qualification packs (825 occupations have them,
+  [`data/processed/coverage.json`](data/processed/coverage.json)) and the five occupation families closest to it.
+- **Browse** (`/browse`): the whole classification, division to occupation, for when the worker's words do not help.
+- **Worker slip** (`/slip`): one A5 page with the code, title, official description and the worker's own words.
+- **Interface in English and Hindi**; input in any language.
+
 ## 2. Try it
 
 - Live demo: not deployed yet; run it locally with `make run` (see [Run it](#6-run-it)).
-- Example queries: `press wala`, `खेत में मजदूरी`, `tailor`.
+- Example queries: `raj mistri ka kaam`, `बढ़ई का काम`, `நான் ஆற்றில் மீன் பிடிக்கிறேன்` (Tamil), `আমি দর্জি, জামাকাপড়
+  সেলাই করি` (Bengali), `میں لمبے روٹ پر ٹرک چلاتا ہوں` (Urdu).
 - Recording: not made yet.
 
 Under every result list, one line says where the answer came from: the Param 2 API, a Param 2 vector computed
@@ -49,6 +78,10 @@ earlier for that exact text (the cache), or keyword search only with no model us
 - **Gate:** 30 queries we wrote ourselves. They are a smoke test, not evidence.
 - **S1:** 61 job descriptions written and labelled by an AI assistant (Claude), not by workers or by us. They are a
   stress test across scripts, **not evidence and not user data**.
+- **S2:** the same 8 jobs written in 12 languages (English, Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada,
+  Malayalam, Punjabi, Odia, Urdu) by an AI assistant, which also chose the gold families. It tests how results hold
+  across languages and scripts; 8 queries per language is far too few for per-language accuracy claims, and it is
+  **not evidence from workers**.
 
 The block between the markers is copied verbatim from [`reports/eval.md`](reports/eval.md) by `make readme`; no number
 in it is typed by hand.
@@ -144,12 +177,15 @@ all the places that use it:
 | Call | Where | When | Input | Instruction |
 |---|---|---|---|---|
 | C1 | `pipeline/embed_docs.py` | build | each view text | none |
-| C2 | `app/embed/api.py` from `/api/search` | run, only on a cache miss | the user's query | `Q_INSTR` |
-| C3 | `pipeline/embed_queries.py` | build | gate, E1, E2, E3, S1 (AI-written), the 12 demo and example queries in `eval/demo.jsonl` | `Q_INSTR` |
+| C2 | `app/embed/api.py` from `/api/search` and `/api/batch` | run, only on a cache miss | the user's query, or each line of a batch (misses sent in batches of 32) | `Q_INSTR` |
+| C3 | `pipeline/embed_queries.py` | build | gate, E1, E2, E3, S1 and S2 (AI-written), the 12 demo and example queries in `eval/demo.jsonl` | `Q_INSTR` |
 | C3 (gate) | `pipeline/gate.py`, through `embed_queries` | build, once, to choose `Q_INSTR` | the 30 gate queries | both candidate instructions in `config/config.toml` (`q_instr`, `q_instr_alt`) |
 | T1 | `scripts/smoke.py` (`make smoke`) | before any build, to check API access | synthetic texts such as `smoke test text batch 3` (no user or official text) | `Q_INSTR` |
 
 No model weights are downloaded or run anywhere, on the server or on a laptop.
+
+**Related families make no call.** `/api/related/{family}` compares the stored family-view vectors from C1 with each
+other (cosine similarity, top 5). It is arithmetic on vectors already in `index/`, not a model call.
 
 **Not used:** any LLM, any other embedding model, any reranker (including the model server's rerank and score
 endpoints), language identification, speech, OCR, translation, spell-checking. Script detection is a Unicode-range
@@ -262,8 +298,16 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
 - **Confidence threshold.** The low-confidence line is calibrated on the gate queries and the E2 dev split
   ([`config/thresholds.json`](config/thresholds.json)), so it is calibrated on official titles and our own queries,
   not on real people's descriptions. The share of E3 in `ok` and accuracy inside `ok` and `low` are not measured.
-- **Scripts.** A query in any script other than Latin or Devanagari shows "We have not yet measured accuracy for this
-  script." Accuracy on Latin and Devanagari queries from real people is not measured either (that is E3).
+- **Scripts and languages.** Latin and Devanagari are tested by the gate and S1; Bengali, Gurmukhi, Gujarati, Odia,
+  Tamil, Telugu, Kannada, Malayalam and Urdu script by S2 only (8 AI-written queries each). A query in any other
+  script shows "We have not yet measured accuracy for this script." Accuracy on real people's words is not measured
+  in any language (that is E3). The interface itself is in English and Hindi only.
+- **Known misses we have seen** (single examples from trying the tool, not measured): "mobile repair shop" finds
+  "Mobile Equipment Maintenance" (mobile machinery) instead of phone repair; "naai ka kaam, baal kaatna" (barber)
+  does not find Hairdressers, though it is marked "check". Informal words with two meanings, or rare romanised words,
+  are where it fails.
+- **Batch.** Up to 200 lines per request; each request costs one search per ten lines against the same per-address
+  limit as search. If the API fails partway, the remaining lines fall back to keyword search and are marked "check".
 - **Not deployed.** There is no public deployment yet. The live timing above is from a local server.
 
 **Ten failures.** These are the first ten E2 test queries, in id order, where Full's top family is not the gold

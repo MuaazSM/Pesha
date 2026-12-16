@@ -4,6 +4,20 @@
     "ci": "95% CI",
     "hit1": "Hit@1",
     "hit5": "Hit@5",
+    "languages": {
+      "bn": "Bengali",
+      "en": "English",
+      "gu": "Gujarati",
+      "hi": "Hindi",
+      "kn": "Kannada",
+      "ml": "Malayalam",
+      "mr": "Marathi",
+      "or": "Odia",
+      "pa": "Punjabi",
+      "ta": "Tamil",
+      "te": "Telugu",
+      "ur": "Urdu"
+    },
     "systems": {
       "bm25": "BM25",
       "dense": "Dense",

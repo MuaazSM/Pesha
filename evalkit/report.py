@@ -22,7 +22,7 @@ from evalkit.systems import SYSTEMS, EvalIndex, QueryResult, QueryVectors, load_
 SYSTEM_LABEL = {"bm25": "BM25", "dense": "Dense", "full": "Full"}
 METRIC_LABEL = {"hit1": "Hit@1", "hit5": "Hit@5", "ci": "95% CI"}
 # The labels this report prints, also written to eval.json so the web page shows the report's own words.
-LABELS = {"systems": SYSTEM_LABEL, **METRIC_LABEL}
+LABELS = {"systems": SYSTEM_LABEL, **METRIC_LABEL}  # S2 language names are added below S2_LANGS
 E1_SENTENCE = ("Hindi names are hidden from the index for this set, so Full here is not the shipped product, "
                "and BM25 scores zero by construction.")
 GATE_NOTE = "smoke set, written by us, not evidence"
@@ -30,6 +30,7 @@ S2_NOTE = ("the same 8 jobs described in 12 languages, written and labelled by a
            "workers; it shows how results hold across languages and scripts, not evidence; 8 queries per language")
 S2_LANGS = {"en": "English", "hi": "Hindi", "bn": "Bengali", "mr": "Marathi", "ta": "Tamil", "te": "Telugu",
             "gu": "Gujarati", "kn": "Kannada", "ml": "Malayalam", "pa": "Punjabi", "or": "Odia", "ur": "Urdu"}
+LABELS["languages"] = S2_LANGS
 S1_NOTE = ("written and labelled by an AI assistant (Claude), not by workers or by us; the same assistant chose the "
            "gold families, so this is a stress test across scripts, not evidence")
 N_FAILURES = 10
