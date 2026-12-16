@@ -76,18 +76,22 @@ not run: eval/e1.jsonl not present
 **What "Full" means.** E3 and E2 are run against exactly what is shipped, so "Full" is the product. E1 hides the Hindi
 names it is testing, so its "Full" is **not** the shipped product, and BM25 scores zero on it by construction.
 
-The query instruction was chosen on the gate before the index was built; the comparison is in
+The query instruction was chosen on the gate (30 queries we wrote ourselves) after the documents were embedded;
+documents are embedded with no instruction, so the choice changes only how queries are embedded. The comparison is in
 [`reports/gate.json`](reports/gate.json). Whether fusion beats dense search alone has not yet been checked on E3.
 
 ## 4. Every model call
 
-Param 2 Embedding is the only model. It is called in exactly three places, all through the Param 2 event API:
+Param 2 Embedding is the only model. Every call goes through the Param 2 event API from `app/embed/api.py`; these are
+all the places that use it:
 
 | Call | Where | When | Input | Instruction |
 |---|---|---|---|---|
 | C1 | `pipeline/embed_docs.py` | build | each view text | none |
 | C2 | `app/embed/api.py` from `/api/search` | run, only on a cache miss | the user's query | `Q_INSTR` |
 | C3 | `pipeline/embed_queries.py` | build | gate, E1, E2, E3, chips | `Q_INSTR` |
+| C3 (gate) | `pipeline/gate.py`, through `embed_queries` | build, once, to choose `Q_INSTR` | the 30 gate queries | both candidate instructions in `config/config.toml` (`q_instr`, `q_instr_alt`) |
+| T1 | `scripts/smoke.py` (`make smoke`) | before any build, to check API access | synthetic texts such as `smoke test text batch 3` (no user or official text) | `Q_INSTR` |
 
 No model weights are downloaded or run anywhere, on the server or on a laptop.
 
@@ -134,7 +138,7 @@ the final image. There is no UI kit, icon font, analytics or font CDN: fonts are
 | NCO-2015 title table | https://dge.gov.in/nat?page=0 to `page=6` | codes, titles, hierarchy (source of truth) | ingested |
 | Volume II-A | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-A-2015.pdf | descriptions, Divisions 1 to 5 | ingested |
 | Volume II-B | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-B-2015.pdf | descriptions, Divisions 6 to 9 | ingested |
-| NCO-2004 alphabetical index | https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf | E2 | not ingested: returned 404 on 17 December 2026 |
+| NCO-2004 alphabetical index | https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf | E2 | not ingested, so E2 is not run (see `reports/eval.md`) |
 | e-Shram family list | https://register.eshram.gov.in/assets/file/NCO-codes5.pdf | E1 and a Hindi family-name view | not ingested |
 
 **Date ingested:** 17 December 2026 (from `git log` of `data/processed/occupations.jsonl`).
@@ -145,8 +149,8 @@ and 370 families have a family description. 825 occupations carry Qualification 
 descriptions and 64 family descriptions were dropped because their code is not in the title table. 0 occupations have
 a Hindi name, so the Hindi view is not in the index.
 
-**Addendum.** The Directorate General of Employment posted an Addendum to NCO-2015 on 4 December 2026. We ingested
-what the title table listed on 17 December 2026; we did not check separately which addendum entries it includes.
+**Snapshot.** We ingested what the title table listed on the date above; any later change to the published table is
+not included.
 
 **Credit.** All titles, codes and descriptions are NCO-2015, published by the Directorate General of Employment,
 Ministry of Labour and Employment, Government of India. They are shown as published.
@@ -165,7 +169,7 @@ keyword search only. No model was used."
 not hosted latency; the median query time on a deployed server is not measured.
 
 <!-- LIVE:START -->
-Live check against `localhost:7860`: median 8 ms, p90 8 ms over 6 example queries (total time per request).
+Live check against `localhost:7860`: median 13 ms, p90 14 ms over 6 example queries (total time per request).
 <!-- LIVE:END -->
 
 ## 6. Run it
