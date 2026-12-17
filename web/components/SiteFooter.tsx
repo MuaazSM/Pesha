@@ -10,7 +10,7 @@ import styles from "./SiteFooter.module.css";
 export function SiteFooter({ full = false }: { full?: boolean }) {
   const { t } = useI18n();
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} ${full ? styles.flush : ""}`}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.about}>
           <Wordmark descriptor={false} size="sm" />

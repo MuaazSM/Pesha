@@ -142,3 +142,89 @@
     box-shadow: inset 3px 0 0 var(--ink);
   }
 }
+
+/* Night theme, matching the landing page: a dark bar with pill links. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 11, 38, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(150, 150, 200, 0.25);
+  color: #fff;
+}
+.brand :global(*) {
+  color: #fff;
+}
+.pages {
+  gap: 8px;
+}
+.pages a {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  transition: background var(--t-fast) var(--ez), color var(--t-fast) var(--ez);
+}
+.pages a:hover {
+  color: #0a0b26;
+  background: #fff;
+  text-decoration: none;
+}
+.pages a[aria-current="page"] {
+  color: #0a0b26;
+  background: linear-gradient(90deg, #fff, #ffd9e6);
+  border-color: transparent;
+  box-shadow: none;
+}
+.lang :global(button) {
+  color: rgba(255, 255, 255, 0.7);
+}
+.lang :global(button[aria-pressed="true"]) {
+  color: #fff;
+}
+.lang :global(svg) {
+  color: #fff;
+  stroke: #fff;
+}
+@media (min-width: 768px) {
+  .pages {
+    padding-bottom: var(--s-3);
+  }
+}
+@media (min-width: 1200px) {
+  .pages {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 767px) {
+  .nav {
+    margin: 0;
+    border-top: 0;
+    padding-bottom: var(--s-3);
+  }
+  .pages {
+    gap: 8px;
+  }
+  .pages a,
+  .pages li:nth-child(odd) a {
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    justify-content: center;
+  }
+  .pages li:nth-last-child(-n + 2) a {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  }
+  .pages a[aria-current="page"] {
+    box-shadow: none;
+  }
+}
+@media (max-width: 767px) {
+  .header {
+    position: static;
+  }
+}

@@ -1,18 +1,6 @@
-# Never upload secrets or private planning files.
-.env
-.env.*
-!.env.example
-.gowa.env
-docs-local/
-docs-local.zip
-# Not needed to serve the site and API.
-.venv/
-.git/
-models/
-data/raw/
-tests/
-web/node_modules/
-web/.next/
-**/__pycache__/
-.pytest_cache/
-graphify-out/
+# Vercel serves only the built site (web/out); /api is passed to the Render backend (see vercel.json).
+/*
+!/vercel.json
+!/web
+/web/*
+!/web/out

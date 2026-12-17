@@ -3,25 +3,25 @@
    are the source; the older long names stay as aliases so every component keeps working. */
 :root {
   /* Colour: grounds */
-  --paper: #faf7f0; /* page ground */
-  --paper2: #f3eee3; /* bands, table heads, card footers */
-  --card: #fffdf8; /* cards, inputs */
+  --paper: #f2f1f6; /* page ground */
+  --paper2: #e9e7f2; /* bands, table heads, card footers */
+  --card: #ffffff; /* cards, inputs */
 
   /* Colour: ink and text (contrast on --paper) */
-  --ink: #1b2559; /* primary, headings, family codes: 13.5:1 */
-  --ink2: #2b3670; /* link hover */
-  --text: #1c2133; /* body: 14.9:1 */
-  --muted: #555b6e; /* meta, code suffixes: 6.3:1 */
+  --ink: #1d1a4f; /* primary, headings, family codes: 13.5:1 */
+  --ink2: #3a2f86; /* link hover */
+  --text: #1a1c33; /* body: 14.9:1 */
+  --muted: #555873; /* meta, code suffixes: 6.3:1 */
   --placeholder: #686d7e; /* 5.1:1 on card */
 
   /* Colour: lines */
-  --rule: #e2dbcc; /* hairlines, decorative only */
-  --line: #8f8672; /* control borders: 3.4:1, non-text */
-  --bar-placeholder: #eae4d6;
+  --rule: #dcd9e8; /* hairlines, decorative only */
+  --line: #8a86a3; /* control borders: 3.4:1, non-text */
+  --bar-placeholder: #e4e1ee;
 
   /* Colour: accent. Focus ring and the confident first result only. Never text. */
-  --mari: #e3a21a;
-  --mari-t: #fbf0d5;
+  --mari: #e64980;
+  --mari-t: #fde4ee;
 
   /* Colour: caution (low, busy, unmeasured script, "check") */
   --amb: #7a4d00;
@@ -40,7 +40,7 @@
   --err-b: #c98a7e;
 
   /* Colour: on ink (text on solid ink blocks) */
-  --on-ink: #faf7f0;
+  --on-ink: #ffffff;
   --ink-wait: #4b5488;
 
   /* Colour aliases kept for existing components */
@@ -50,7 +50,7 @@
   --ink-muted: var(--muted);
   --indigo-900: var(--ink);
   --indigo-700: var(--ink2);
-  --indigo-100: #e6e8f5;
+  --indigo-100: #e8e5f7;
   --marigold-500: var(--mari);
   --marigold-800: var(--amb);
   --marigold-100: var(--mari-t);

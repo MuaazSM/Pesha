@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { evalReport } from "@/lib/api";
 import { APP_CHIPS, LANDING_CHIPS } from "@/lib/examples";
 import { README_URL, searchHref } from "@/lib/links";
@@ -180,8 +180,8 @@ export function Home() {
               <p>{t("HM_DOORS_SUB")}</p>
             </header>
             <ol className={styles.stack}>
-              {DOORS.map((d, i) => (
-                <li key={d.title} className={styles.stackCard} style={{ ["--i" as string]: i } as CSSProperties}>
+              {DOORS.map((d) => (
+                <li key={d.title} className={styles.stackCard} data-reveal="">
                   <span className={styles.iconBox}>{d.icon}</span>
                   <h3>{t(d.title)}</h3>
                   <p>{t(d.body)}</p>
