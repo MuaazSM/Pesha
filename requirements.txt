@@ -1,0 +1,2 @@
+# Same pins as requirements.lock (the Docker image installs that file). Install with: pip install -r requirements.txt
+-r requirements.lock

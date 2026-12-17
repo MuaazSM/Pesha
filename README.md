@@ -18,6 +18,13 @@ description text per occupation that has a description, and one text per family,
 
 **Slides:** [`Pesha_deck.pdf`](Pesha_deck.pdf) (also as [`Pesha_deck.pptx`](Pesha_deck.pptx)), eight slides with a user story, by Muaaz & Vaishnavi.
 
+**Where things are (BharatGen's checklist layout → this repo):** `src` → [`app/`](app) (API and search) and
+[`web/`](web) (front end) · `evaluation` → [`reports/eval.md`](reports/eval.md),
+[`reports/e3_outputs.md`](reports/e3_outputs.md) (every test query and what Pesha and keyword search returned),
+[`eval/`](eval) (query sets and labels) and [`evalkit/`](evalkit) (scoring code) · `requirements.txt` → [`requirements.txt`](requirements.txt)
+(pins in `requirements.lock`) and [`web/package.json`](web/package.json) · `extra` → [`Pesha_deck.pdf`](Pesha_deck.pdf),
+[`reports/screens/`](reports/screens) · [`.env.example`](.env.example) has variable names only; `.env` is in `.gitignore`.
+
 **A worker describes their job in their own words, in any Indian language. Pesha returns the official NCO-2015
 occupation, with its code and the government's own description.** One worker at a time, or two hundred from a
 spreadsheet. It says when it is not sure.
