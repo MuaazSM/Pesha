@@ -797,3 +797,59 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* E3 headline figures: two numbers in plain words; the full table folds away under "See all numbers". */
+.stats {
+  display: grid;
+  gap: 20px;
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 720px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+}
+
+.statNum {
+  font-family: var(--font-serif, var(--font-sans));
+  font-size: clamp(44px, 7vw, 64px);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.statLabel {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--text);
+}
+
+.statFoot {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.more {
+  max-width: 900px;
+}
+
+.more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 8px 0;
+  margin-bottom: 12px;
+}
