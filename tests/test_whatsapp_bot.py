@@ -111,3 +111,12 @@ def test_schemes_that_name_the_work_are_listed():
                "families": {"7531": [{"scheme": "pmv", "trade": "Tailor (Darzi)"}]}}
     text = bot.format_reply(STRINGS, response, "http://h", {}, schemes)
     assert "PM Vishwakarma (Tailor (Darzi)) https://pmvishwakarma.gov.in/" in text
+
+
+def test_one_paid_apprenticeship_is_listed():
+    response = {"state": "ok", "notice": None, "banners": [],
+                "results": [family("7212", "Welders", [hit("7212.0100", "Welder")])]}
+    openings = {"7212": [{"title": "Welder (Gas and Electric)", "employer": "AT India", "location": "Bidadi, Karnataka",
+                          "stipend": "6800-20000", "url": "https://www.apprenticeshipindia.gov.in/apprenticeship/opportunity-view/x"}]}
+    text = bot.format_reply(STRINGS, response, "http://h", {}, {}, openings)
+    assert "Welder (Gas and Electric) (AT India, Bidadi, Karnataka) Stipend a month, ₹6800-20000" in text

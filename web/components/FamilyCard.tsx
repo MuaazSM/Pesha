@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import type { FamilyResult, RelatedFamily } from "@/lib/types";
 import { FamilyCode } from "./Code";
 import { EshramBand } from "./EshramBand";
+import { Apprenticeships } from "./Apprenticeships";
 import { Jobs } from "./Jobs";
 import { Schemes } from "./Schemes";
 import { CheckIcon, ChevronIcon } from "./Icons";
@@ -158,6 +159,7 @@ export function FamilyCard({ result, order, compact = false, confident = false }
           <div className={styles.block}>
             <Schemes familyCode={result.family_code} />
             <Jobs familyCode={result.family_code} />
+            <Apprenticeships familyCode={result.family_code} />
           </div>
         )}
         {extras && extras.related.length > 0 && (

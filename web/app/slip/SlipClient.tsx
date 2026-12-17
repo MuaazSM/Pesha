@@ -8,6 +8,7 @@ import { langOf } from "@/lib/script";
 import { str } from "@/lib/strings";
 import type { OccupationRecord } from "@/lib/types";
 import { OccupationCode } from "@/components/Code";
+import { Apprenticeships } from "@/components/Apprenticeships";
 import { Jobs } from "@/components/Jobs";
 import { Schemes } from "@/components/Schemes";
 import styles from "./slip.module.css";
@@ -115,6 +116,7 @@ export function SlipClient() {
         <div className={styles.jobs}>
           <Schemes familyCode={record.family_code} />
           <Jobs familyCode={record.family_code} limit={5} />
+          <Apprenticeships familyCode={record.family_code} limit={5} />
         </div>
       )}
     </main>

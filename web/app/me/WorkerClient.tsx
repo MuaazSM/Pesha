@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Chips } from "@/components/Chips";
 import { OccupationCode } from "@/components/Code";
 import { InfoIcon, SearchIcon } from "@/components/Icons";
+import { Apprenticeships } from "@/components/Apprenticeships";
 import { Jobs } from "@/components/Jobs";
 import { Schemes } from "@/components/Schemes";
 import { Notice } from "@/components/Notice";
@@ -153,6 +154,7 @@ function Answer({ response, asked }: { response: SearchResponse; asked: string }
       </ul>
       <Schemes familyCode={first.family_code} />
       <Jobs familyCode={first.family_code} />
+      <Apprenticeships familyCode={first.family_code} />
       {others.length > 0 && (
         <details className={styles.other}>
           <summary>{t("WORKER_OTHER")}</summary>

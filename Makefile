@@ -3,7 +3,7 @@ export
 
 PY ?= .venv/bin/python
 
-.PHONY: setup smoke titles parse eshram ingest evalsets e3 index cache gate calibrate eval readme web run image test audit lock check-live jobs schemes whatsapp
+.PHONY: setup smoke titles parse eshram ingest evalsets e3 index cache gate calibrate eval readme web run image test audit lock check-live jobs schemes apprenticeships whatsapp
 
 setup:
 	python3.12 -m venv .venv && .venv/bin/pip install -e ".[build,test]"
@@ -51,5 +51,7 @@ jobs:
 	$(PY) -m pipeline.build_jobs
 schemes:
 	$(PY) -m pipeline.build_schemes
+apprenticeships:
+	$(PY) -m pipeline.build_apprenticeships
 whatsapp:
 	bash scripts/run_whatsapp.sh

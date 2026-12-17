@@ -151,6 +151,10 @@ export const STRINGS = {
   SCHEMES_NOTE: { en: "Each scheme's own page names this work. Check who can apply on the official site; this tool does not decide eligibility.", hi: "हर योजना के अपने पेज पर इस काम का नाम है। कौन आवेदन कर सकता है, यह आधिकारिक साइट पर देखें; यह टूल पात्रता तय नहीं करता।" },
   SCHEMES_NAMES: { en: "Named on the scheme's page as", hi: "योजना के पेज पर इस नाम से" },
   SCHEMES_OPEN: { en: "Official site", hi: "आधिकारिक साइट" },
+  APPR_HEAD: { en: "Paid apprenticeships for this work", hi: "इस काम में स्टाइपेंड वाली अप्रेंटिसशिप" },
+  APPR_NOTE: { en: "Openings on the government's Apprenticeship portal, as listed on the date below. You learn the trade at the employer and get a monthly stipend. Apply on the portal; it is free.", hi: "नीचे दी गई तारीख़ को सरकार के अप्रेंटिसशिप पोर्टल पर दिखी जगहें। आप नियोक्ता के यहाँ काम सीखते हैं और हर महीने स्टाइपेंड मिलता है। पोर्टल पर आवेदन करें; यह मुफ़्त है।" },
+  APPR_STIPEND: { en: "Stipend a month, ₹", hi: "हर महीने स्टाइपेंड, ₹" },
+  APPR_ALL: { en: "See all apprenticeships on the portal", hi: "पोर्टल पर सभी अप्रेंटिसशिप देखें" },
   LP_WORKER_LINK: { en: "Are you a worker? Find your own code", hi: "क्या आप कामगार हैं? अपना कोड खुद खोजिए" },
 
 } as const;
