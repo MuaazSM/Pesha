@@ -175,7 +175,8 @@ def format_reply(strings: dict[str, dict[str, str]], response: dict[str, Any], p
         for post in posts:
             place = ", ".join(x for x in (post["employer"], post["location"]) if x)
             lines.append(f"• {post['title']} ({place}) {post['url']}")
-        lines.append(f"{strings['JOBS_SEEN']['en']} {posts[0]['seen_on']}. {strings['JOBS_NOTE']['hi']}")
+        lines.append(strings["JOBS_NOTE"]["hi"])
+        lines.append(f"{strings['JOBS_SEEN']['hi']} / {strings['JOBS_SEEN']['en']}: {posts[0]['seen_on']}")
         lines.append("")
 
     openings = (apprenticeships or {}).get(first["family_code"], [])[:1]
