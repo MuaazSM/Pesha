@@ -12,6 +12,7 @@ import { Apprenticeships } from "@/components/Apprenticeships";
 import { Jobs } from "@/components/Jobs";
 import { Notice } from "@/components/Notice";
 import { Schemes } from "@/components/Schemes";
+import { isNotFound, isOccupationCode } from "./slipCode";
 import styles from "./slip.module.css";
 
 /** Today's date as numbers only (day/month/year), in the en-IN order. */
@@ -36,8 +37,10 @@ export function SlipClient() {
 
   useEffect(() => {
     setMissing(false);
-    if (!code) {
-      setRecord(null);
+    setRecord(null);
+    // No code, or not shaped like an occupation code: nothing to look up, so say so instead of an empty slip.
+    if (!isOccupationCode(code)) {
+      setMissing(true);
       return;
     }
     let current = true;
@@ -47,9 +50,8 @@ export function SlipClient() {
       })
       .catch((error: unknown) => {
         if (!current) return;
-        setRecord(null);
-        // A code the API does not know: say so, instead of showing an empty slip.
-        setMissing(error instanceof ApiError && error.status === 404);
+        // A code the API does not know: say so. Other failures (network, server) leave the slip empty.
+        setMissing(isNotFound(error instanceof ApiError ? error.status : undefined));
       });
     return () => {
       current = false;
