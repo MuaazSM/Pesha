@@ -1,0 +1,154 @@
+/* e-Shram closest code band (design §12b .esl): directly under a family card's header, collapsed or expanded.
+   Reads: label · 8-digit code · NCO title · e-Shram tag · Copy code. Under 560 px of card width it runs
+   edge to edge and Copy code goes full width. The card is the size container. */
+
+.band {
+  min-width: 0;
+  padding: 14px 28px 16px 80px; /* left edge aligns with the card title */
+  background: var(--paper2);
+  border-top: 1px solid var(--rule);
+}
+
+.none {
+  background: transparent;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.code {
+  display: inline-flex;
+  flex: none;
+}
+
+.code > * {
+  font-size: 17px;
+  border-width: 1.5px;
+}
+
+.title {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* e-Shram tag (design §12 .es): "e-Shram", then the job role as published */
+.es {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-code);
+  background: var(--card);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.esLabel {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 4px 8px;
+  background: var(--paper2);
+  border-right: 1px solid var(--line);
+  font: 600 13px/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.esLabel:lang(hi) {
+  font-family: var(--f-deva);
+}
+
+.esName {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 10px;
+  overflow-wrap: anywhere;
+}
+
+/* Copy code: secondary, small; sits at the band's right edge */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--touch);
+  margin-left: auto;
+  padding: 0 16px;
+  border-radius: var(--r-ctl);
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 15px/1.2 var(--sans);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ez);
+}
+
+.copy:hover {
+  background: var(--paper2);
+}
+
+.noneText {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Devanagari interface strings; official text stays lang="en" */
+.label:lang(hi),
+.noneText:lang(hi) {
+  font-family: var(--f-deva);
+}
+
+@container (max-width: 559px) {
+  .band {
+    padding: 14px 18px 16px;
+  }
+
+  .row {
+    align-items: flex-start;
+  }
+
+  .title {
+    flex-basis: calc(100% - 140px);
+  }
+
+  .copy {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    transition: none;
+  }
+}

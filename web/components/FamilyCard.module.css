@@ -189,6 +189,11 @@
   overflow-wrap: anywhere;
 }
 
+/* The e-Shram band closes a collapsed card: round its bottom corners with the card's */
+.bandLast {
+  border-radius: 0 0 11px 11px;
+}
+
 /* Expanded body */
 .body {
   min-width: 0;

@@ -5,6 +5,7 @@ import { occupation as fetchOccupation, related as fetchRelated } from "@/lib/ap
 import { useI18n } from "@/lib/i18n";
 import type { FamilyResult, RelatedFamily } from "@/lib/types";
 import { FamilyCode } from "./Code";
+import { EshramBand } from "./EshramBand";
 import { CheckIcon, ChevronIcon } from "./Icons";
 import { OccupationRow, RelatedList } from "./OccupationRow";
 import styles from "./FamilyCard.module.css";
@@ -131,6 +132,8 @@ export function FamilyCard({ result, order, compact = false, confident = false }
           <ChevronIcon />
         </button>
       </div>
+
+      <EshramBand best={result.eshram_best} className={open ? "" : styles.bandLast} />
 
       <div id={bodyId} className={styles.body} hidden={!open}>
         {extras?.description && (
