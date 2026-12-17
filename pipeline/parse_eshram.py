@@ -178,6 +178,8 @@ def main() -> int:
         "rows_not_found": sum(1 for c in codes if c not in known),
         "codes_not_found": not_found,
         "distinct_codes": len(set(codes)),
+        "families_total": len({k.split(".")[0] for k in known}),
+        "families_with_eshram_occupation": len({c.split(".")[0] for c in codes if c in known}),
         "duplicate_codes": duplicates(codes),
         "sno_gaps": gaps,
         "duplicate_snos": [int(s) for s in dup_snos],

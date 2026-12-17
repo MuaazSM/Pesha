@@ -7,6 +7,8 @@
   "distinct_codes": 382,
   "duplicate_codes": [],
   "duplicate_snos": [],
+  "families_total": 373,
+  "families_with_eshram_occupation": 180,
   "pdf_sha256": "c2426a4252e4fc70a564759504247c948afc255df82b819007049c9bb0687619",
   "rows_code_in_occupations": 379,
   "rows_not_found": 3,

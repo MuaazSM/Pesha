@@ -49,6 +49,10 @@ It is an unofficial tool, not a government document.
 - **Many at once** (`/batch`): up to 200 descriptions pasted or read from a CSV file in the browser; the closest family
   and occupation for each line, the next two families for lines to check, and a UTF-8 CSV to download. Each line is
   ranked exactly as `/search` would rank it.
+- **The code e-Shram accepts**: e-Shram registration offers 382 occupations
+  ([`NCO-codes5.pdf`](https://register.eshram.gov.in/assets/file/NCO-codes5.pdf)). Every family card and batch row shows
+  the closest occupation in that family that is on this list, with its 8-digit code and e-Shram's own job-role name,
+  copied as published (180 of 373 families have one: [`reports/eshram_parse.json`](reports/eshram_parse.json)).
 - **Training and related work**: an occupation's NSQF qualification packs (825 occupations have them,
   [`data/processed/coverage.json`](data/processed/coverage.json)) and the five occupation families closest to it.
 - **Browse** (`/browse`): the whole classification, division to occupation, for when the worker's words do not help.
@@ -182,6 +186,10 @@ all the places that use it:
 | T1 | `scripts/smoke.py` (`make smoke`) | before any build, to check API access | synthetic texts such as `smoke test text batch 3` (no user or official text) | `Q_INSTR` |
 
 No model weights are downloaded or run anywhere, on the server or on a laptop.
+
+**The e-Shram code makes no call.** It picks, inside each family, the e-Shram-listed occupation whose stored
+occupation vector (C1) is closest to the query vector already computed; without a query vector (keyword-only
+answers) it takes the lowest listed code.
 
 **Related families make no call.** `/api/related/{family}` compares the stored family-view vectors from C1 with each
 other (cosine similarity, top 5). It is arithmetic on vectors already in `index/`, not a model call.
