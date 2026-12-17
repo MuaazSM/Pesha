@@ -69,6 +69,12 @@ It is an unofficial tool, not a government document.
   সেলাই করি` (Bengali), `میں لمبے روٹ پر ٹرک چلاتا ہوں` (Urdu).
 - Recording: not made yet.
 
+Screenshots of the local build (`make run`), 17 Dec: one search, and the batch page after "Try with example lines".
+
+![Search: a Hinglish description, the closest family, and every e-Shram code in that family](reports/screens/search.png)
+
+![Batch: each line with its closest family, the occupations to check and the family's e-Shram codes](reports/screens/batch.png)
+
 Under every result list, one line says where the answer came from: the Param 2 API, a Param 2 vector computed
 earlier for that exact text (the cache), or keyword search only with no model used.
 
