@@ -56,6 +56,15 @@ class Evidence(BaseModel):
     text: str
 
 
+class EshramBest(BaseModel):
+    """The family's e-Shram-listed occupation closest to the query (display only; never used in ranking)."""
+    code: str
+    title: str
+    job_role: str
+    sector: str
+    dense: float | None
+
+
 class FamilyResult(BaseModel):
     rank: int
     family_code: str
@@ -69,6 +78,7 @@ class FamilyResult(BaseModel):
     n_occupations: int
     is_catchall: bool
     evidence: Evidence
+    eshram_best: EshramBest | None = None
 
 
 class Timing(BaseModel):

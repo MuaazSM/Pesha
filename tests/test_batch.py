@@ -40,14 +40,14 @@ def test_shape_and_statuses(client):
     rows = body["rows"]
     assert [row["line"] for row in rows] == [1, 2, 3]
     assert [row["text"] for row in rows] == ["occ:9003.0200", "   ", CACHED]
-    assert set(rows[0]) == {"line", "text", "status", "embed_source", "families"}
+    assert set(rows[0]) == {"line", "text", "status", "embed_source", "families", "eshram_best"}
     assert rows[0]["status"] == "ok" and rows[0]["embed_source"] == "api"
     assert rows[0]["families"][0]["family_code"] == "9003"
     assert rows[0]["families"][0]["occupations"][0]["code"] == "9003.0200"
     assert len(rows[0]["families"]) == 3
     assert set(rows[0]["families"][0]) == {"rank", "family_code", "family_title", "division_code", "division_title",
                                            "score", "dense_rank", "bm25_rank", "occupations", "n_occupations",
-                                           "is_catchall", "evidence"}
+                                           "is_catchall", "evidence", "eshram_best"}
     assert rows[2]["embed_source"] == "cache"
     counted = [row["status"] for row in rows]
     assert body["n_ok"] == counted.count("ok")

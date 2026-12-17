@@ -131,6 +131,7 @@ class SearchService:
                 "n_occupations": len(members),
                 "is_catchall": self.family_catchall[f],
                 "evidence": self._evidence(f, row_sims, members[0] if members else None),
+                "eshram_best": self._eshram_best(f, occ_scores, dense_scores is not None),
             })
         return cards
 
@@ -151,6 +152,27 @@ class SearchService:
                 "has_description": bool(occ.get("description")),
                 "is_catchall": bool(occ.get("is_catchall")),
                 "eshram": self._eshram(occ["code"])}
+
+    def _eshram_best(self, f: int, occ_scores: np.ndarray, with_dense: bool) -> dict | None:
+        """Display only: the family's e-Shram-listed occupation closest to the query, among ALL its occupations.
+
+        With dense scores (occupation_dense scores every occupation from the stored vectors already in memory, so
+        no further model call): highest occupation dense score, ties to the lowest code. Without dense scores
+        (degraded or loading; also the keyword comparison list): the family's occupation order as published, i.e.
+        the lowest e-Shram-listed code, and `dense` is null. None when no occupation of the family is listed.
+        """
+        ix = self.index
+        listed = [i for i in ix.family_occs[f] if ix.occupations[i]["code"] in ix.eshram]
+        if not listed:
+            return None
+        if with_dense:
+            best = min(listed, key=lambda i: (-float(occ_scores[i]), ix.occupations[i]["code"]))
+        else:
+            best = min(listed, key=lambda i: ix.occupations[i]["code"])
+        occ = ix.occupations[best]
+        role = ix.eshram[occ["code"]]
+        return {"code": occ["code"], "title": occ["title"], "job_role": role["job_role"], "sector": role["sector"],
+                "dense": round(float(occ_scores[best]), 4) if with_dense else None}
 
     def _eshram(self, code: str) -> dict | None:
         """Display only: the e-Shram job role and sector listed for this code; never used in ranking."""

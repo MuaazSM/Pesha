@@ -48,7 +48,7 @@ def test_ok_puts_the_matching_family_first(client):
     assert set(body) == {"query", "state", "notice", "banners", "embed_source", "results", "keyword_results", "timing_ms"}
     assert set(body["results"][0]) == {"rank", "family_code", "family_title", "division_code", "division_title",
                                        "score", "dense_rank", "bm25_rank", "occupations", "n_occupations",
-                                       "is_catchall", "evidence"}
+                                       "is_catchall", "evidence", "eshram_best"}
     assert set(body["results"][0]["evidence"]) == {"view", "text"}
     assert set(body["results"][0]["occupations"][0]) == {"code", "title", "dense", "has_description", "is_catchall",
                                                               "eshram"}
