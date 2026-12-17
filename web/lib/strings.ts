@@ -102,6 +102,21 @@ export const STRINGS = {
   BATCH_FAILED: { en: "The codes could not be found this time. Nothing was saved. Try again in a minute.", hi: "इस बार कोड नहीं मिल सके। कुछ भी सहेजा नहीं गया। एक मिनट बाद फिर कोशिश करें।" },
   BATCH_TOO_LONG: { en: "Some lines are longer than 500 characters. Shorten them and try again.", hi: "कुछ लाइनें 500 अक्षरों से लंबी हैं। उन्हें छोटा करके फिर कोशिश करें।" },
   LP_RESULTS_PENDING: { en: "Descriptions from real people are being collected. Until two people have labelled them, every number here says not measured.", hi: "असली लोगों के विवरण इकट्ठा किए जा रहे हैं। जब तक दो लोग उन्हें लेबल नहीं कर देते, यहाँ हर आँकड़ा 'मापा नहीं गया' दिखाएगा।" },
+  TAG_ESHRAM: { en: "e-Shram", hi: "ई-श्रम" },
+  TAG_ESHRAM_SR: { en: "On the e-Shram list as", hi: "ई-श्रम सूची में इस नाम से" },
+  LANG_HI_LATN: { en: "Hindi, in Latin letters", hi: "हिंदी, रोमन अक्षरों में" },
+  LANG_HI: { en: "Hindi", hi: "हिंदी" },
+  LANG_EN: { en: "English", hi: "अंग्रेज़ी" },
+  LANG_TA: { en: "Tamil", hi: "तमिल" },
+  LANG_BN: { en: "Bengali", hi: "बांग्ला" },
+  LANG_TE: { en: "Telugu", hi: "तेलुगु" },
+  LANG_UR: { en: "Urdu", hi: "उर्दू" },
+  LANG_MR: { en: "Marathi", hi: "मराठी" },
+  LANG_GU: { en: "Gujarati", hi: "गुजराती" },
+  LANG_KN: { en: "Kannada", hi: "कन्नड़" },
+  LANG_OR: { en: "Odia", hi: "ओड़िया" },
+  LANG_ML: { en: "Malayalam", hi: "मलयालम" },
+  LANG_PA: { en: "Punjabi", hi: "पंजाबी" },
 
 } as const;
 

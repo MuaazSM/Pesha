@@ -31,3 +31,21 @@ export const LANDING_CHIPS = [GATE_QUERIES[7], GATE_QUERIES[18], S2_QUERIES["s2-
 
 /** Search app: six gate queries, then the ten examples in other Indian languages. */
 export const APP_CHIPS = [...[7, 8, 11, 17, 18, 29].map((n) => GATE_QUERIES[n]), ...Object.values(S2_QUERIES)];
+
+/** Landing language section: one prepared example per language (no numbers; per-language accuracy is not measured).
+ *  `native` is the language's own name for itself (an endonym), shown beside the interface name from strings.ts. */
+export const LANGUAGE_EXAMPLES: { key: string; lang: string; native: string | null; query: string }[] = [
+  { key: "LANG_HI_LATN", lang: "hi-Latn", native: null, query: GATE_QUERIES[7] },
+  { key: "LANG_HI", lang: "hi", native: "हिन्दी", query: GATE_QUERIES[17] },
+  { key: "LANG_EN", lang: "en", native: null, query: GATE_QUERIES[29] },
+  { key: "LANG_TA", lang: "ta", native: "தமிழ்", query: S2_QUERIES["s2-ta-4"] },
+  { key: "LANG_BN", lang: "bn", native: "বাংলা", query: S2_QUERIES["s2-bn-1"] },
+  { key: "LANG_TE", lang: "te", native: "తెలుగు", query: S2_QUERIES["s2-te-3"] },
+  { key: "LANG_UR", lang: "ur", native: "اردو", query: S2_QUERIES["s2-ur-2"] },
+  { key: "LANG_MR", lang: "mr", native: "मराठी", query: S2_QUERIES["s2-mr-7"] },
+  { key: "LANG_GU", lang: "gu", native: "ગુજરાતી", query: S2_QUERIES["s2-gu-8"] },
+  { key: "LANG_KN", lang: "kn", native: "ಕನ್ನಡ", query: S2_QUERIES["s2-kn-5"] },
+  { key: "LANG_OR", lang: "or", native: "ଓଡ଼ିଆ", query: S2_QUERIES["s2-or-5"] },
+  { key: "LANG_ML", lang: "ml", native: "മലയാളം", query: S2_QUERIES["s2-ml-3"] },
+  { key: "LANG_PA", lang: "pa", native: "ਪੰਜਾਬੀ", query: S2_QUERIES["s2-pa-7"] },
+];
