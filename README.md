@@ -2,11 +2,21 @@
 
 पेशा (pesha) means "occupation".
 
-> **Note for judges (17 December 2026):** BharatGen has revoked our access to the Param 2 API, so searching for new
-> words on the live site or the WhatsApp bot may show an error. The example searches still work: their Param 2
-> vectors were computed earlier and are stored in `eval/`.
+**Live demo:** https://pesha-taupe.vercel.app/ (search, worker page with slip and jobs, browse, batch). The problem:
+workers describe their work in their own words and language, but registrations need one of 3,437 official NCO-2015
+occupations, published in English only. Keyword lookup works only when the worker's words happen to match that title.
 
-**Slides:** [`Pesha_deck.pptx`](Pesha_deck.pptx) (also as [`Pesha_deck.pdf`](Pesha_deck.pdf)), eight slides with a user story, by Muaaz & Vaishnavi.
+**Headline result (E3):** on 43 descriptions of real people's work in 12 languages, the right occupation family is in
+the top five for 83.7% (36/43); keyword search finds 0. Keyword search scores zero here because the official text is
+English and the queries are not, so no word can match; on English official titles (E2) the two tie at 77.4%.
+
+> **Note for judges (17 December 2026):** Param 2 API access may end after the contest window. If it does, the example
+> searches still answer in full: their Param 2 vectors were computed earlier and are stored in `eval/`.
+
+**Index:** 7,241 official texts embedded with Param 2 (`index/texts.jsonl`): one title text per occupation, one
+description text per occupation that has a description, and one text per family, for 3,437 occupations in 373 families.
+
+**Slides:** [`Pesha_deck.pdf`](Pesha_deck.pdf) (also as [`Pesha_deck.pptx`](Pesha_deck.pptx)), eight slides with a user story, by Muaaz & Vaishnavi.
 
 **A worker describes their job in their own words, in any Indian language. Pesha returns the official NCO-2015
 occupation, with its code and the government's own description.** One worker at a time, or two hundred from a
@@ -109,7 +119,7 @@ scheme, often at a Common Service Centre or a help desk. Pesha meets them there 
 
 ## 2. Try it
 
-- Live demo: not deployed yet; run it locally with `make run` (see [Run it](#6-run-it)).
+- Live demo: https://pesha-taupe.vercel.app/ (static site on Vercel; the API runs on Render). Run it locally with `make run` (see [Run it](#6-run-it)).
 - Example queries (the page's chips): `truck chalata hoon`, `कचरा उठाने का काम`, `நான் ஆற்றில் மீன் பிடிக்கிறேன்` (Tamil), `আমি দর্জি, জামাকাপড়
   সেলাই করি` (Bengali), `میں لمبے روٹ پر ٹرک چلاتا ہوں` (Urdu).
 - Recording: not made yet.
@@ -457,7 +467,7 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
 - **WhatsApp through GoWA.** GoWA is an unofficial WhatsApp Web client; WhatsApp may block a number that uses it, so
   it runs on a spare number. It runs where `make whatsapp` runs, not on the hosted site, and slip links in replies
   point to `PUBLIC_URL`.
-- **Not deployed.** There is no public deployment yet. The live timing above is from a local server.
+- **Deployment.** Live at https://pesha-taupe.vercel.app/ on free hosting; the first search after idle can take about a minute while the server wakes. The live timing above is from a local server.
 
 **Ten failures.** These are the first ten E3 queries, in id order, where Full's top family is not the gold family.
 The first four columns are copied from [`reports/failures.md`](reports/failures.md), which `make eval` regenerates.

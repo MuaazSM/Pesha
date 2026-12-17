@@ -243,7 +243,7 @@ export const STRINGS = {
   HM_MOCK_TODAY: { en: "Today", hi: "आज" },
   HM_WA_ONLINE: { en: "online", hi: "ऑनलाइन" },
   HM_WA_TYPING: { en: "typing…", hi: "लिख रहा है…" },
-  API_NOTICE: { en: "BharatGen has revoked our access to the Param 2 API, so a search for new words may show an error. The example searches still work, from results stored earlier.", hi: "भारतजेन ने Param 2 API की हमारी पहुँच वापस ले ली है, इसलिए नए शब्दों की खोज में गड़बड़ी आ सकती है। उदाहरण वाली खोजें अब भी चलती हैं, पहले से सहेजे नतीजों से।" },
+  API_NOTICE: { en: "Param 2 API access may end after the contest window. If it does, the example searches still answer in full from stored Param 2 vectors.", hi: "प्रतियोगिता की अवधि के बाद Param 2 API की पहुँच बंद हो सकती है। तब भी उदाहरण वाली खोजें सहेजे गए Param 2 वेक्टरों से पूरे नतीजे देंगी।" },
   NAV_JOBS: { en: "Jobs", hi: "नौकरियाँ" },
   HM_JOBS_KICK: { en: "Jobs", hi: "नौकरियाँ" },
   HM_JOBS_TITLE_A: { en: "Find your code.", hi: "अपना कोड खोजिए।" },
