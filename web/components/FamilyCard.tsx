@@ -133,7 +133,7 @@ export function FamilyCard({ result, order, compact = false, confident = false }
         </button>
       </div>
 
-      <EshramBand best={result.eshram_best} className={open ? "" : styles.bandLast} />
+      <EshramBand codes={result.eshram_codes} className={open ? "" : styles.bandLast} />
 
       <div id={bodyId} className={styles.body} hidden={!open}>
         {extras?.description && (

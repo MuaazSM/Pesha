@@ -467,6 +467,46 @@
   overflow-wrap: break-word;
 }
 
+/* Every e-Shram code of the family (design §12b .esc): one per line, small, code then tag */
+.eshramList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.eshramItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.eshramItem > :first-child {
+  font-size: 13px;
+  padding: 3px 6px 2px;
+}
+
+.eshramItem .eshram {
+  font-size: 14px;
+}
+
+.eshramItem .eshramLabel {
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.eshramItem .eshramRole {
+  padding: 3px 8px;
+}
+
 /* Table (720 px and wider) */
 .tableWrap {
   display: none;

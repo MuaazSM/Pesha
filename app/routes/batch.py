@@ -25,7 +25,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel
 
-from app.models import MSG_BUSY, ApiProblem, EshramBest, FamilyResult
+from app.models import MSG_BUSY, ApiProblem, EshramCode, FamilyResult
 from app.ratelimit import client_address
 from app.search.normalize import normalize, query_ok
 from app.state import Runtime, get_runtime
@@ -51,7 +51,7 @@ class BatchRow(BaseModel):
     status: Literal["ok", "low", "degraded", "skipped"]
     embed_source: Literal["api", "cache", "keyword"] | None
     families: list[FamilyResult]
-    eshram_best: EshramBest | None  # the top family's eshram_best; null when skipped or none is listed
+    eshram_codes: list[EshramCode]  # the top family's eshram_codes; empty when skipped or none is listed
 
 
 class BatchResponse(BaseModel):
@@ -97,7 +97,7 @@ def to_row(line: int, text: str, answer: dict) -> dict:
         source = "keyword" if answer["embed_source"] == "none" else answer["embed_source"]
     families = answer["results"][:FAMILIES_PER_ROW]
     return {"line": line, "text": text, "status": status, "embed_source": source, "families": families,
-            "eshram_best": families[0].get("eshram_best") if families else None}
+            "eshram_codes": families[0].get("eshram_codes", []) if families else []}
 
 
 @router.post("/api/batch", response_model=BatchResponse)

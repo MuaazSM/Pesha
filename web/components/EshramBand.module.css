@@ -1,56 +1,75 @@
-/* e-Shram closest code band (design §12b .esl): directly under a family card's header, collapsed or expanded.
-   Reads: label · 8-digit code · NCO title · e-Shram tag · Copy code. Under 560 px of card width it runs
-   edge to edge and Copy code goes full width. The card is the size container. */
+/* e-Shram codes in this family (design §12b .esl): directly under a family card's header, collapsed or expanded.
+   Label, muted note, then one compact row per code: 8-digit code · NCO title · e-Shram tag · Copy code.
+   The card is the size container: up to 640 px of card width the tag drops under the title; under 560 px the
+   band runs edge to edge and each row reads code and Copy code, then title, then tag. */
 
 .band {
   min-width: 0;
-  padding: 14px 28px 16px 80px; /* left edge aligns with the card title */
+  padding: 14px 28px 12px 80px; /* left edge aligns with the card title */
   background: var(--paper2);
   border-top: 1px solid var(--rule);
 }
 
 .none {
   background: transparent;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
 .label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
   color: var(--ink);
 }
 
+.note {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+/* Wide: one line per code — code | title | tag | Copy code */
 .row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 112px minmax(10rem, 1fr) minmax(0, max-content) auto;
+  grid-template-areas: "code title tag btn";
+  column-gap: 14px;
+  row-gap: 6px;
   align-items: center;
-  column-gap: 12px;
-  row-gap: 8px;
-  margin-top: 8px;
   min-width: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .code {
+  grid-area: code;
   display: inline-flex;
-  flex: none;
-}
-
-.code > * {
-  font-size: 17px;
-  border-width: 1.5px;
+  justify-self: start;
 }
 
 .title {
+  grid-area: title;
   min-width: 0;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--text);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .tag {
+  grid-area: tag;
   display: inline-flex;
+  justify-self: start;
   max-width: 100%;
   min-width: 0;
 }
@@ -91,29 +110,57 @@
   align-items: center;
   min-width: 0;
   padding: 4px 10px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
-/* Copy code: secondary, small; sits at the band's right edge */
+/* Small Copy code (design .btn.sec.xs): compact look, still a 44 px target */
 .copy {
+  grid-area: btn;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--s-2);
-  min-height: var(--touch);
-  margin-left: auto;
-  padding: 0 16px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: var(--r-ctl);
   border: 1.5px solid var(--ink);
   background: var(--card);
   color: var(--ink);
-  font: 600 15px/1.2 var(--sans);
+  font: 500 14px/1.2 var(--sans);
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--t-fast) var(--ez);
 }
 
 .copy:hover {
   background: var(--paper2);
+}
+
+/* "Show all e-Shram codes" / "Show fewer" (design .tbtn) */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: 500 15px/1.3 var(--sans);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.toggle svg {
+  transition: transform var(--t-mid) var(--ez);
+}
+
+.toggleOpen svg {
+  transform: rotate(180deg);
 }
 
 .noneText {
@@ -124,31 +171,46 @@
 
 /* Devanagari interface strings; official text stays lang="en" */
 .label:lang(hi),
+.note:lang(hi),
+.copy:lang(hi),
+.toggle:lang(hi),
 .noneText:lang(hi) {
   font-family: var(--f-deva);
 }
 
+/* Narrower cards: tag drops under the title */
+@container (max-width: 640px) {
+  .row {
+    grid-template-columns: 112px minmax(8rem, 1fr) auto;
+    grid-template-areas:
+      "code title btn"
+      "code tag   btn";
+  }
+}
+
+/* Phone width: code and Copy code on the first line, then title, then tag */
 @container (max-width: 559px) {
   .band {
-    padding: 14px 18px 16px;
+    padding: 14px 18px 10px;
+  }
+
+  .none {
+    padding-bottom: 14px;
   }
 
   .row {
-    align-items: flex-start;
-  }
-
-  .title {
-    flex-basis: calc(100% - 140px);
-  }
-
-  .copy {
-    margin-left: 0;
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "code btn"
+      "title title"
+      "tag tag";
+    padding: 10px 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy {
+  .copy,
+  .toggle svg {
     transition: none;
   }
 }

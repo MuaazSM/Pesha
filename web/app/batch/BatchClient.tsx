@@ -22,7 +22,7 @@ import {
 import { textLang, useI18n } from "@/lib/i18n";
 import { searchHref } from "@/lib/links";
 import { type StringKey } from "@/lib/strings";
-import type { EmbedSource, EshramBest, FamilyResult, OccupationHit } from "@/lib/types";
+import type { EmbedSource, EshramCode, FamilyResult, OccupationHit } from "@/lib/types";
 import { downloadCsv, firstColumn } from "./csv";
 import styles from "./batch.module.css";
 
@@ -459,13 +459,18 @@ function OccupationValue({ hit }: { hit: OccupationHit }) {
   );
 }
 
-/** The top family's closest e-Shram code: the code, then the e-Shram tag with the job role as listed. */
-function EshramValue({ best }: { best: EshramBest }) {
+/** Every e-Shram code of the top family, in code order, one per line: the code, then the e-Shram tag. */
+function EshramList({ codes }: { codes: EshramCode[] }) {
+  if (codes.length === 0) return <Empty />;
   return (
-    <div className={styles.value}>
-      <OccupationCode code={best.code} />
-      <EshramTag jobRole={best.job_role} />
-    </div>
+    <ul className={styles.eshramList}>
+      {codes.map((item) => (
+        <li key={item.code} className={styles.eshramItem}>
+          <OccupationCode code={item.code} size="sm" />
+          <EshramTag jobRole={item.job_role} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -497,7 +502,7 @@ function TableRow({ row }: { row: BatchRow }) {
         {check && <NextFamilies families={others} />}
       </td>
       <td>{occupation ? <OccupationValue hit={occupation} /> : <Empty />}</td>
-      <td>{row.eshram_best ? <EshramValue best={row.eshram_best} /> : <Empty />}</td>
+      <td><EshramList codes={row.eshram_codes} /></td>
       <td>
         <div className={styles.statusCell}>
           <StatusPill status={row.status} />
@@ -546,7 +551,7 @@ function RowCard({ row }: { row: BatchRow }) {
             </>
           )}
           <p className={styles.key}>{t("BATCH_COL_ESHRAM")}</p>
-          {row.eshram_best ? <EshramValue best={row.eshram_best} /> : <Empty />}
+          <EshramList codes={row.eshram_codes} />
           <a className={styles.cardOpen} href={searchHref(row.text)}>
             {t("BATCH_OPEN_ROW")}
           </a>

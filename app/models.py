@@ -56,13 +56,14 @@ class Evidence(BaseModel):
     text: str
 
 
-class EshramBest(BaseModel):
-    """The family's e-Shram-listed occupation closest to the query (display only; never used in ranking)."""
+class EshramCode(BaseModel):
+    """One occupation of the family on the e-Shram list (display only; never used in ranking).
+
+    `title` is the NCO-2015 title; `job_role` and `sector` as published by e-Shram."""
     code: str
     title: str
     job_role: str
     sector: str
-    dense: float | None
 
 
 class FamilyResult(BaseModel):
@@ -78,7 +79,7 @@ class FamilyResult(BaseModel):
     n_occupations: int
     is_catchall: bool
     evidence: Evidence
-    eshram_best: EshramBest | None = None
+    eshram_codes: list[EshramCode] = []  # code ascending; empty when none of the family is listed
 
 
 class Timing(BaseModel):

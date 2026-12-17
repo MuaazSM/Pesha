@@ -1,6 +1,6 @@
 // POST /api/batch: types and the same-origin fetch helper. Shapes mirror app/routes/batch.py.
 import { ApiError } from "./api";
-import type { EshramBest, FamilyResult } from "./types";
+import type { EshramCode, FamilyResult } from "./types";
 
 export const BATCH_MAX_LINES = 200;
 /** Longest line the server accepts, in characters (Unicode code points), the same limit as /api/search. */
@@ -18,8 +18,8 @@ export interface BatchRow {
   embed_source: BatchSource | null;
   /** The top three families, same shape as /api/search results. */
   families: FamilyResult[];
-  /** The top family's `eshram_best`; null when the row was skipped or that family has no e-Shram occupation. */
-  eshram_best: EshramBest | null;
+  /** The top family's `eshram_codes`; empty when the row was skipped or that family has no e-Shram occupation. */
+  eshram_codes: EshramCode[];
 }
 
 export interface BatchResponse {

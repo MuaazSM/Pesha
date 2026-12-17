@@ -46,16 +46,14 @@ export interface Evidence {
 }
 
 /**
- * The family's e-Shram-listed occupation closest to the query, among all its occupations (not only those shown):
- * highest occupation dense score; without dense scores (degraded, loading), the lowest listed code.
- * `title` is the NCO-2015 title, `job_role` and `sector` as published in e-Shram.
+ * One occupation of the family that is on the e-Shram list (all of the family's occupations count, not only
+ * those shown). `title` is the NCO-2015 title, `job_role` and `sector` as published in e-Shram.
  */
-export interface EshramBest {
+export interface EshramCode {
   code: string;
   title: string;
   job_role: string;
   sector: string;
-  dense: number | null;
 }
 
 export interface FamilyResult {
@@ -71,8 +69,8 @@ export interface FamilyResult {
   n_occupations: number;
   is_catchall: boolean;
   evidence: Evidence;
-  /** Null when no occupation of the family is on the e-Shram list. */
-  eshram_best: EshramBest | null;
+  /** Every e-Shram-listed occupation of the family, code ascending; empty when none is listed. No ranking. */
+  eshram_codes: EshramCode[];
 }
 
 export interface Timing {

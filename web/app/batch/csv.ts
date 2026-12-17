@@ -74,8 +74,8 @@ const COLUMNS = [
   "family_title",
   "occupation_code",
   "occupation_title",
-  "eshram_code",
-  "eshram_job_role",
+  "eshram_codes",
+  "eshram_code_if_single",
   "family_2_code",
   "family_2_title",
   "family_3_code",
@@ -98,6 +98,11 @@ export function cell(value: string | number | null | undefined): string {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+/** Every e-Shram code of the top family, code order, as "code job_role" joined by " | " (as published). */
+function eshramCodesCell(row: BatchRow): string {
+  return row.eshram_codes.map((e) => `${e.code} ${e.job_role}`).join(" | ");
+}
+
 /** The results as CSV text, official titles exactly as returned (apart from the formula guard in `cell`). */
 export function resultsCsv(rows: BatchRow[]): string {
   const lines = [COLUMNS.join(",")];
@@ -113,8 +118,8 @@ export function resultsCsv(rows: BatchRow[]): string {
         f1?.family_title,
         occ?.code,
         occ?.title,
-        row.eshram_best?.code,
-        row.eshram_best?.job_role,
+        eshramCodesCell(row),
+        row.eshram_codes.length === 1 ? row.eshram_codes[0].code : "",
         f2?.family_code,
         f2?.family_title,
         f3?.family_code,
