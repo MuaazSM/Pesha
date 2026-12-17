@@ -128,6 +128,11 @@ earlier for that exact text (the cache), or keyword search only with no model us
 
 ## 3. Results
 
+**Every E3 query and what came back:** [`reports/e3_outputs.md`](reports/e3_outputs.md) (and
+[`reports/e3_outputs.csv`](reports/e3_outputs.csv)) lists all 43 descriptions with the labelled family, where Pesha
+ranked it, Pesha's first answer, and the same for keyword search. It is written by `python -m evalkit.outputs` from the
+committed index and stored query vectors, with no model call.
+
 - **E3** (real people's job descriptions, our lead set): run. 43 one-line descriptions of work in 12 languages (Hindi 5, Marathi 5, Tamil 5, Bengali 4, Telugu 4, Hinglish 3, Gujarati 3, Kannada 3, Malayalam 3, Punjabi 3, Odia 3, Urdu 2), written on 17 December 2026 by friends of the team about people they know who do that work, in the way those people would say it. They are not the workers' own messages. Two of us labelled each line with a family, separately and without the tool; we agreed on 39 of 43 and settled the other 4 together; the labels were committed (`eval/e3_*.csv`) before any line was embedded. What we see in the 43 results
   ([`reports/eval.md`](reports/eval.md)):
   - **Right first (17):** 4 of the 5 home cooks (one went to Waiters), all 3 construction labourers, both garage

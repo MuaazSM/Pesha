@@ -30,7 +30,7 @@ gate:
 calibrate:
 	$(PY) -m evalkit.calibrate
 eval:
-	$(PY) -m evalkit.report
+	$(PY) -m evalkit.report && $(PY) -m evalkit.outputs
 readme:
 	$(PY) -m scripts.first_screen && $(PY) scripts/readme_tables.py
 web:
