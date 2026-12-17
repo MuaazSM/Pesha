@@ -5,8 +5,9 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { APP_CHIPS, LANDING_CHIPS } from "@/lib/examples";
 import { README_URL } from "@/lib/links";
 import { textLang, useI18n } from "@/lib/i18n";
-import type { StringKey } from "@/lib/strings";
+import { str, type StringKey } from "@/lib/strings";
 import { SiteHeader } from "../SiteHeader";
+import { WaPhone } from "./WaPhone";
 import styles from "./Home.module.css";
 
 const MAX_CHARS = 500;
@@ -269,10 +270,6 @@ function Hero() {
 
   return (
     <section className={styles.hero}>
-      <div className={styles.blob} aria-hidden="true" />
-      <div className={styles.skyline} aria-hidden="true">
-        <span /><span /><span /><span /><span /><span /><span />
-      </div>
       <div className={`${styles.wrap} ${styles.heroGrid}`}>
         <div className={styles.heroText}>
           <p className={`${styles.kicker} ${styles.rise}`}>{t("HM_KICKER")}</p>
@@ -321,39 +318,12 @@ function Hero() {
   );
 }
 
-/** A phone drawn in CSS, showing a real answer from the tool, with icon bubbles on a dashed path. */
+/** The hero's right side: the WhatsApp bot on a phone, over a soft glow. */
 function Phone() {
-  const { t } = useI18n();
   return (
     <div className={styles.phoneStage}>
-      <svg className={styles.path} viewBox="0 0 400 480" aria-hidden="true" focusable="false">
-        <path d="M30 420 C 0 300, 90 240, 60 150 S 160 10, 330 40" />
-        <g className={styles.plane} transform="translate(332 22) rotate(18)">
-          <path d="M0 14 L34 0 L22 30 L16 20 Z" />
-          <path d="M16 20 L34 0" />
-        </g>
-      </svg>
-      <span className={`${styles.bubble} ${styles.b1}`} aria-hidden="true"><IconSpeak /></span>
-      <span className={`${styles.bubble} ${styles.b2}`} aria-hidden="true"><IconCode /></span>
-      <span className={`${styles.bubble} ${styles.b3}`} aria-hidden="true"><IconBag /></span>
-      <span className={`${styles.bubble} ${styles.b4}`} aria-hidden="true"><IconSlip /></span>
-      <div className={styles.phone}>
-        <div className={styles.notch} aria-hidden="true" />
-        <div className={styles.screen}>
-          <p className={styles.scrLabel}>{t("HM_MOCK_YOU")}</p>
-          <p className={styles.scrQuery} lang="en">{MOCK_QUERY}</p>
-          <div className={styles.scrCard}>
-            <p className={styles.scrLabel}>{t("HM_MOCK_CODE")}</p>
-            <p className={styles.scrCode} lang="en">{MOCK_CODE}</p>
-            <p className={styles.scrTitle} lang="en">{MOCK_TITLE}</p>
-            <p className={styles.scrLabel}>{t("HM_MOCK_FAMILY")}</p>
-            <p className={styles.scrFamily} lang="en">{MOCK_FAMILY}</p>
-          </div>
-          <div className={styles.scrBars} aria-hidden="true">
-            <span /><span /><span />
-          </div>
-        </div>
-      </div>
+      <div className={styles.glow} aria-hidden="true" />
+      <WaPhone />
     </div>
   );
 }

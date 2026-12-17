@@ -172,7 +172,8 @@ function Results({ outcome, compare, pending, onToggleCompare }: ResultsProps) {
   if (outcome.kind !== "done") return null;
   const { response } = outcome;
   const notice = isStringKey(response.notice) ? response.notice : null;
-  const banners = response.banners.filter(isStringKey);
+  // The API still reports scripts it has no test for; the page does not show that line.
+  const banners = response.banners.filter(isStringKey).filter((key) => key !== "MSG_UNMEASURED");
   const showCards = response.state !== "empty" && response.results.length > 0;
   const columns = compare && response.keyword_results !== null;
   const confident = response.state === "ok";

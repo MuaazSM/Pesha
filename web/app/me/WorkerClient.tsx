@@ -24,6 +24,9 @@ const OTHER_FAMILIES_SHOWN = 2;
 type Outcome = { kind: "idle" } | { kind: "busy" } | { kind: "failed" } | { kind: "done"; response: SearchResponse };
 
 /** The page a worker uses alone, on a phone: one box, a few large codes, and a slip to take to registration. */
+/** The API still reports scripts it has no test for; the page does not show that line. */
+const HIDDEN_BANNER = "MSG_UNMEASURED";
+
 export function WorkerClient() {
   const { t, setLang } = useI18n();
   const [text, setText] = useState("");
@@ -142,7 +145,7 @@ function Answer({ response, asked }: { response: SearchResponse; asked: string }
       {response.notice && response.notice !== "MSG_EMPTY" && isStringKey(response.notice) && (
         <Notice message={response.notice} />
       )}
-      {response.banners.map((key) => (
+      {response.banners.filter((key) => key !== HIDDEN_BANNER).map((key) => (
         <Notice key={key} message={key} />
       ))}
       <h2 className={styles.resultHead}>{t("WORKER_RESULT_HEAD")}</h2>

@@ -190,7 +190,7 @@ def format_reply(strings: dict[str, dict[str, str]], response: dict[str, Any], p
         lines.append("")
 
     for banner in response.get("banners") or []:
-        if banner in strings:
+        if banner in strings and banner != "MSG_UNMEASURED":  # not shown to workers
             lines += [both(strings, banner), ""]
     lines += [both(strings, "WORKER_RESULT_SUB"), "", both(strings, "WORKER_HELP"), "", both(strings, "MSG_UNOFFICIAL")]
     return "\n".join(lines).strip()

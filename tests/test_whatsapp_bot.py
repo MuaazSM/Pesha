@@ -66,7 +66,7 @@ def test_reply_holds_codes_titles_roles_and_slip_links_only():
     assert "Tailor - General" in text
     assert "https://pesha.example/slip/?code=7531.0100" in text
     assert "7533.0100" in text
-    assert STRINGS["MSG_UNMEASURED"]["en"] in text
+    assert STRINGS["MSG_UNMEASURED"]["en"] not in text  # reported by the API, not shown to workers
     assert STRINGS["MSG_UNOFFICIAL"]["hi"] in text
     assert "darzi" not in text  # the worker's words are never echoed into links
 
