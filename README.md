@@ -18,6 +18,19 @@ spreadsheet. It says when it is not sure.
 
 **Any Indian language in.** The official texts are in English. Param 2 Embedding matches meaning across languages,
 so a description in Tamil, Bengali or Urdu can still find them, where keyword search cannot match a single word.
+On E3, 43 descriptions of real people's work in 12 languages, the right family is first for 39.5% (17/43) and in
+the top five for 83.7% (36/43); keyword search finds none of them (below). That is too few lines to give a number for
+any one language. The S2 language check further down uses sentences an AI assistant wrote, so it shows behaviour, not
+accuracy.
+
+**What is measured, and what is not**
+
+| | Result | Source |
+|---|---|---|
+| Official NCO-2004 index titles (E2 test, 3,225 titles) | right family first 77.4%, in the top five 92.6% | [`reports/eval.md`](reports/eval.md) |
+| Order of occupations inside the right family (E2 dev, 585 titles) | right occupation first 85.1%, in the top three 94.7% | [`reports/q4_occupation_dev.md`](reports/q4_occupation_dev.md) |
+| Descriptions of real people's work, 12 languages (E3, 43 lines) | right family first 39.5%, in the top five 83.7%; keyword search 0% | [Results](#3-results) |
+| Descriptions an AI assistant wrote in 12 languages (S1, S2) | shown below as behaviour, **not evidence** | [Results](#3-results) |
 
 **Example: `courier ke parcel ghar ghar deliver karta hoon`** ("I deliver courier parcels door to door"; try it in
 the Compare view). From [`reports/first_screen.md`](reports/first_screen.md), written by `make readme` from the stored
@@ -28,8 +41,8 @@ query vectors:
 | Keyword search (BM25) | 8321 Motorcycle Drivers, 5112, 4321, 3139, 2512: the right family is not among them |
 | This tool | **9621 Messengers, Package Deliverers and Luggage Porters** first, then 5243, 8321, 9321, 4412 |
 
-The query is one of the S1 descriptions, which were written and labelled by an AI assistant ; 9621 is its label
-there. One example shows how the tool behaves, not how often it is right.
+The query is one of the S1 descriptions, which were written and labelled by an AI assistant (see Evaluation); 9621 is
+its label there. One example shows how the tool behaves; the evaluation below is the evidence.
 
 ## 1. What it is
 
@@ -113,21 +126,121 @@ clothes"): the closest occupations with large codes, then the scheme that names 
 Under every result list, one line says where the answer came from: the Param 2 API, a Param 2 vector computed
 earlier for that exact text (the cache), or keyword search only with no model used.
 
-## 3. How it was tested
+## 3. Results
 
-The test sets, their labels and the scripts that score them are in the repository (`eval/`, `evalkit/`, `reports/`),
-and `make eval` reruns every test from committed files with no key and no model. The README does not quote scores.
-
-- **E3:** one-line descriptions of work in 12 languages, written by friends of the team about people they know who do
-  that work, in the way those people would say it. They are not the workers' own messages. Two of us labelled each line
-  with a family, separately and without the tool, and the labels were committed (`eval/e3_*.csv`) before any line was
-  embedded.
-- **E2:** titles from the NCO-2004 alphabetical index, each given the 2015 family its old code maps to. These are
-  official titles, not workers' words, so they favour keyword search.
+- **E3** (real people's job descriptions, our lead set): run. 43 one-line descriptions of work in 12 languages (Hindi 5, Marathi 5, Tamil 5, Bengali 4, Telugu 4, Hinglish 3, Gujarati 3, Kannada 3, Malayalam 3, Punjabi 3, Odia 3, Urdu 2), written on 17 December 2026 by friends of the team about people they know who do that work, in the way those people would say it. They are not the workers' own messages. Two of us labelled each line with a family, separately and without the tool; we agreed on 39 of 43 and settled the other 4 together; the labels were committed (`eval/e3_*.csv`) before any line was embedded. What we see in the 43 results
+  ([`reports/eval.md`](reports/eval.md)):
+  - **Right first (17):** 4 of the 5 home cooks (one went to Waiters), all 3 construction labourers, both garage
+    mechanics, the tailor, the painter, the truck driver, the cycle rickshaw puller, the tiffin delivery man, the sea
+    fisherman, the vegetable grower and one auto driver.
+  - **Auto-rickshaw drivers:** we labelled all four 8322 (Car, Taxi and Van Drivers). Three came back first as 8321
+    Motorcycle Drivers, and NCO-2015 itself lists "Driver Auto Rickshaw" as 8321.0101, so on these three the tool
+    matches the official classification and our labels do not. We report the numbers against our labels as committed
+    and have not changed them.
+  - **Domestic help:** 0 of 5 first. They go to 5152 Domestic Housekeepers or 5131 Waiters, with 9111 Domestic
+    Cleaners and Helpers at rank 3 or 4. Waiters is a wrong answer for house help.
+  - **Small shops:** 0 of 7 first, 3 in the top five. The tool prefers 5211 Stall and Market Salespersons (which holds
+    "Shop Attendant/Sales Assistant") or 5249 to our label 5223 Shop Sales Assistants; the shop-owner families were
+    hard for us to choose between too.
+  - **Farmers on their own land** go to 9211 Crop Farm Labourers rather than 6111; the tractor ploughman also goes to
+    9211; both milk delivery men miss the top five; one fish seller is placed in Hunters and Trappers.
+- **E2** (titles from the NCO-2004 alphabetical index): run. Each index title's NCO-2004 code is looked up in the
+  title table's own NCO-2004 column; a title is kept when every matching 2015 occupation is in one family, which
+  becomes its gold family. The index is read from the Internet Archive copy listed under [Data](#5-data). These are
+  official titles, not workers' words, so they favour keyword search; on them BM25 alone is level with Full at Hit@1 and slightly above it at Hit@5.
 - **E1** (Hindi family names): **not run.** The e-Shram file has no Hindi text (see [Data](#5-data)).
-- **Gate:** queries we wrote ourselves, used to choose the query instruction. A smoke test, not evidence.
-- **S1, S2:** job descriptions written and labelled by an AI assistant (Claude), in English and 12 languages. A stress
-  test across scripts, **not evidence and not user data**.
+- **Gate:** 30 queries we wrote ourselves. They are a smoke test, not evidence.
+- **S1:** 61 job descriptions written and labelled by an AI assistant (Claude), not by workers or by us. They are a
+  stress test across scripts, **not evidence and not user data**.
+- **S2:** the same 8 jobs written in 12 languages (English, Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada,
+  Malayalam, Punjabi, Odia, Urdu) by an AI assistant, which also chose the gold families. It tests how results hold
+  across languages and scripts; 8 queries per language is far too few for per-language accuracy claims, and it is
+  **not evidence from workers**.
+
+The block between the markers is copied verbatim from [`reports/eval.md`](reports/eval.md) by `make readme`; no number
+in it is typed by hand.
+
+<!-- EVAL:START -->
+# Evaluation
+
+Family level. Hit@k: the gold family is among the top k families. Intervals are 95% Wilson intervals. Query vectors are the stored ones in eval/.
+
+## E3: real people's job descriptions
+
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 0.0% (0/43; 95% CI 0.0–8.2) | 0.0% (0/43; 95% CI 0.0–8.2) |
+| Dense | 37.2% (16/43; 95% CI 24.4–52.1) | 83.7% (36/43; 95% CI 70.0–91.9) |
+| Full | 39.5% (17/43; 95% CI 26.4–54.4) | 83.7% (36/43; 95% CI 70.0–91.9) |
+
+Label agreement before discussion: 90.7% (39/43; 95% CI 78.4–96.3)
+
+Confidence threshold T_low = 0.7034.
+
+Share of E3 in `ok`: 90.7% (39/43; 95% CI 78.4–96.3)
+
+| State | n | Full Hit@1 | Full Hit@5 |
+|---|---|---|---|
+| ok | 39 | 41.0% (16/39; 95% CI 27.1–56.6) | 87.2% (34/39; 95% CI 73.3–94.4) |
+| low | 4 | 25.0% (1/4; 95% CI 4.6–69.9) | 50.0% (2/4; 95% CI 15.0–85.0) |
+
+## E2 test: NCO-2004 index titles
+
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 77.4% (2496/3225; 95% CI 75.9–78.8) | 93.0% (2998/3225; 95% CI 92.0–93.8) |
+| Dense | 72.5% (2338/3225; 95% CI 70.9–74.0) | 89.3% (2880/3225; 95% CI 88.2–90.3) |
+| Full | 77.4% (2496/3225; 95% CI 75.9–78.8) | 92.6% (2985/3225; 95% CI 91.6–93.4) |
+
+## E1: Hindi family names (e-Shram list)
+
+Hindi names are hidden from the index for this set, so Full here is not the shipped product, and BM25 scores zero by construction.
+
+not run: eval/e1.jsonl not present
+
+## Gate (smoke set, written by us, not evidence)
+
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 20.0% (6/30; 95% CI 9.5–37.3) | 33.3% (10/30; 95% CI 19.2–51.2) |
+| Dense | 53.3% (16/30; 95% CI 36.1–69.8) | 76.7% (23/30; 95% CI 59.1–88.2) |
+| Full | 50.0% (15/30; 95% CI 33.1–66.8) | 76.7% (23/30; 95% CI 59.1–88.2) |
+
+## S1: AI-written job descriptions
+
+Written and labelled by an AI assistant (Claude), not by workers or by us; the same assistant chose the gold families, so this is a stress test across scripts, not evidence.
+
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 21.3% (13/61; 95% CI 12.9–33.1) | 34.4% (21/61; 95% CI 23.8–46.9) |
+| Dense | 70.5% (43/61; 95% CI 58.1–80.5) | 90.2% (55/61; 95% CI 80.2–95.4) |
+| Full | 70.5% (43/61; 95% CI 58.1–80.5) | 88.5% (54/61; 95% CI 78.2–94.3) |
+
+## S2: the same jobs in 12 languages (AI-written)
+
+The same 8 jobs described in 12 languages, written and labelled by an AI assistant (Claude), not by workers; it shows how results hold across languages and scripts, not evidence; 8 queries per language.
+
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 8.3% (8/96; 95% CI 4.3–15.6) | 8.3% (8/96; 95% CI 4.3–15.6) |
+| Dense | 72.9% (70/96; 95% CI 63.3–80.8) | 97.9% (94/96; 95% CI 92.7–99.4) |
+| Full | 75.0% (72/96; 95% CI 65.5–82.6) | 97.9% (94/96; 95% CI 92.7–99.4) |
+
+| Language | BM25 Hit@1 | BM25 Hit@5 | Dense Hit@1 | Dense Hit@5 | Full Hit@1 | Full Hit@5 |
+|---|---|---|---|---|---|---|
+| English | 8/8 | 8/8 | 5/8 | 8/8 | 7/8 | 8/8 |
+| Hindi | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+| Bengali | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+| Marathi | 0/8 | 0/8 | 5/8 | 7/8 | 5/8 | 7/8 |
+| Tamil | 0/8 | 0/8 | 5/8 | 8/8 | 5/8 | 8/8 |
+| Telugu | 0/8 | 0/8 | 6/8 | 8/8 | 6/8 | 8/8 |
+| Gujarati | 0/8 | 0/8 | 5/8 | 8/8 | 5/8 | 8/8 |
+| Kannada | 0/8 | 0/8 | 4/8 | 8/8 | 4/8 | 8/8 |
+| Malayalam | 0/8 | 0/8 | 6/8 | 7/8 | 6/8 | 7/8 |
+| Punjabi | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+| Odia | 0/8 | 0/8 | 6/8 | 8/8 | 6/8 | 8/8 |
+| Urdu | 0/8 | 0/8 | 7/8 | 8/8 | 7/8 | 8/8 |
+<!-- EVAL:END -->
 
 **Method, in plain words.**
 
@@ -135,6 +248,30 @@ and `make eval` reruns every test from committed files with no key and no model.
 2. A query is turned into a vector the same way (with a fixed instruction), and families are ranked by their closest vector.
 3. Separately, plain keyword search (BM25, a counting formula, not a model) ranks the same official text.
 4. The two rankings are merged by rank (reciprocal rank fusion, fixed weights), and results are grouped by 4-digit family.
+5. Hit@1 and Hit@5 ask whether the correct family is first, or in the top five; intervals are 95% Wilson intervals.
+
+**What "Full" means.** E3 and E2 are run against exactly what is shipped, so "Full" is the product. E1 hides the Hindi
+names it is testing, so its "Full" is **not** the shipped product, and BM25 scores zero on it by construction.
+
+The query instruction was chosen on the gate (30 queries we wrote ourselves) after the documents were embedded;
+documents are embedded with no instruction, so the choice changes only how queries are embedded. The comparison is in
+[`reports/gate.json`](reports/gate.json). On E3, Full and dense search alone differ by one line at Hit@1 (17 and 16 of
+43) and not at Hit@5, which 43 lines cannot tell apart; keyword search alone finds none of the 43, since almost all of
+them are in Indian scripts and the official text is English.
+
+**Experiments we tried and did not adopt.** Each rule was written down before the numbers were computed, on dev
+splits only (the gate and the E2 dev split), and the shipped settings stayed as they were:
+- e-Shram role names added to keyword search: [`reports/q1_dev.md`](reports/q1_dev.md).
+- a top-1/top-2 margin for the "may not fit" notice: [`reports/q2_margin_dev.md`](reports/q2_margin_dev.md).
+- other BM25 fusion weights (0 to 1); with keyword search switched off, dev Hit@1 is 73.6% against 78.8% as shipped:
+  [`reports/q3_fusion_dev.md`](reports/q3_fusion_dev.md).
+
+**Order of occupations inside a family** (dev only, rule written first,
+[`reports/q4_occupation_dev.md`](reports/q4_occupation_dev.md)): on the 585 E2 dev titles whose family Full ranks first
+and whose NCO-2004 code matches one 2015 occupation, the shipped order puts that occupation first in 85.1% of them and
+in the top three in 94.7%; code order does so in 11.6% and 29.1%. These are official index titles, which are close to
+the 2015 titles, so the numbers say little about workers' own words. That is why the batch page lists three
+occupations to check and the e-Shram codes are listed in code order rather than picked.
 
 ## 4. Every model call
 
@@ -235,6 +372,13 @@ it sends the query to the Param 2 event API (C2). No weights run anywhere. A cac
 notice "Meaning search is unavailable right now. Showing keyword matches only." and the source line "Answered by
 keyword search only. No model was used."
 
+**Live timing.** Measured against a local server (host `localhost:7860`), with answers served from the cache. This is
+not hosted latency; the median query time on a deployed server is not measured.
+
+<!-- LIVE:START -->
+Live check against `localhost:7860`: median 8 ms, p90 9 ms over 6 example queries (total time per request).
+<!-- LIVE:END -->
+
 ## 6. Run it
 
 Requires Python 3.12 and Node (for the web build).
@@ -249,15 +393,15 @@ make run          # http://localhost:7860
 The key is read from the environment only; it is never sent to the browser, logged or committed. Without a key, set
 `EMBED_BACKEND=cache`: cached queries answer in full and others get labelled keyword results.
 
-Rerun the evaluation from committed files, with no key and no model: `make eval`.
+Reproduce the evaluation from committed files, with no key and no model: `make eval`, then `make readme`.
 Other commands: `make test`, `make audit`, `make smoke` (checks API access), `make titles`, `make parse`,
 `make ingest`, `make evalsets`, `make e3`, `make index` (C1), `make cache` (C3), `make gate`, `make calibrate`,
 `make lock`, `make image`, `make check-live`.
 
 ## 7. Limits
 
-- **E3 is small and second-hand.** A few lines per language, written by friends of the team about people they
-  know, not sent by workers themselves. Domestic help and small
+- **E3 is small and second-hand.** 43 lines, 2 to 5 per language, written by friends of the team about people they
+  know, not sent by workers themselves; the intervals are wide (Hit@1 95% CI 26.4–54.4%). Domestic help and small
   shopkeepers are the weakest groups we saw. The gate numbers come from our own queries. S1 was written and labelled by an AI assistant (Claude); it
   is a stress test, not evidence, and not user data.
 - **E2 measures official titles, not workers' words.** The NCO-2004 index is no longer served by dge.gov.in, so we
@@ -269,11 +413,12 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   family names are in the index.
 - **Confidence threshold.** The low-confidence line is calibrated on the gate queries and the E2 dev split
   ([`config/thresholds.json`](config/thresholds.json)), so it is calibrated on official titles and our own queries,
-  not on real people's descriptions. On E3 it marked most lines `ok`, including many whose first answer is wrong, so **on real descriptions the low-confidence line does not catch most
+  not on real people's descriptions. On E3 it marked 39 of 43 as `ok`, and only 41.0% (16/39) of those have the
+  right family first (87.2% in the top five), so **on real descriptions the low-confidence line does not catch most
   wrong first answers**. Read the top five, not only the first.
 - **Scripts and languages.** Only Latin and Devanagari count as measured scripts, and only by our own gate queries.
-  S1 and S2 are AI-written, so they do not count: a query in any other script shows "We have not yet measured
-  accuracy for this script." E3 has too few lines per language to measure any one language. The
+  S1 and S2 are AI-written, so they do not count: the API marks a query in any other script as
+  unmeasured (the site no longer shows that line). E3 has 2 to 5 lines per language, too few to measure any one language. The
   interface itself is in English and Hindi only.
 - **Known misses we have seen** (single examples from trying the tool, not measured): "mobile repair shop" finds
   "Mobile Equipment Maintenance" (mobile machinery) instead of phone repair; "naai ka kaam, baal kaatna" (barber)
@@ -329,5 +474,6 @@ model works inside.
 
 - e-Shram's own search: we have not tested it and make no claim about it. The only comparison here is plain keyword
   search (BM25) over the same official text.
-- Accuracy per language on real people's descriptions: E3 has too few lines per language. Accuracy on descriptions sent by workers themselves (rather than written by people who know them): not
+- Accuracy per language on real people's descriptions: E3 has 2 to 5 lines per language, so no language has its own
+  number. Accuracy on descriptions sent by workers themselves (rather than written by people who know them): not
   measured.
