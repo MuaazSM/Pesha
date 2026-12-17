@@ -222,3 +222,26 @@
   background: var(--surface-sunk, var(--paper2));
   color: var(--text);
 }
+
+/* The jump to jobs, paid training and schemes under the result heading. */
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--mari-t);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.help {
+  scroll-margin-top: 96px;
+}

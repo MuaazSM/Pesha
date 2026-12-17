@@ -150,14 +150,19 @@ function Answer({ response, asked }: { response: SearchResponse; asked: string }
       ))}
       <h2 className={styles.resultHead}>{t("WORKER_RESULT_HEAD")}</h2>
       <p className={styles.resultSub}>{t("WORKER_RESULT_SUB")}</p>
+      <a className={styles.jump} href="#work-help">
+        {t("WORKER_JUMP_HELP")} <span aria-hidden="true">↓</span>
+      </a>
       <ul className={styles.cards}>
         {first.occupations.slice(0, FIRST_FAMILY_SHOWN).map((hit) => (
           <WorkerCard key={hit.code} hit={hit} family={first} asked={asked} />
         ))}
       </ul>
-      <Schemes familyCode={first.family_code} />
-      <Jobs familyCode={first.family_code} />
-      <Apprenticeships familyCode={first.family_code} />
+      <div id="work-help" className={styles.help}>
+        <Jobs familyCode={first.family_code} />
+        <Apprenticeships familyCode={first.family_code} />
+        <Schemes familyCode={first.family_code} />
+      </div>
       {others.length > 0 && (
         <details className={styles.other}>
           <summary>{t("WORKER_OTHER")}</summary>

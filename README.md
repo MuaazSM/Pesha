@@ -2,6 +2,10 @@
 
 पेशा (pesha) means "occupation".
 
+> **Note for judges (17 December 2026):** BharatGen has revoked our access to the Param 2 API, so searching for new
+> words on the live site or the WhatsApp bot may show an error. The example searches still work: their Param 2
+> vectors were computed earlier and are stored in `eval/`.
+
 **A worker describes their job in their own words, in any Indian language. Pesha returns the official NCO-2015
 occupation, with its code and the government's own description.** One worker at a time, or two hundred from a
 spreadsheet. It says when it is not sure.

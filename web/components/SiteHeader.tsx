@@ -27,6 +27,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   return (
+    <>
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
@@ -91,5 +92,9 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+    <p className={styles.apiNotice} role="note">
+      {t("API_NOTICE")}
+    </p>
+    </>
   );
 }
