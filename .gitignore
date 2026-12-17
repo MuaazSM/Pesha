@@ -17,3 +17,5 @@ web/out/
 *.egg-info/
 build/
 .claude/agents/
+.gowa.env
+docs-local.zip
