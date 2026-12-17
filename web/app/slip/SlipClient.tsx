@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { occupation } from "@/lib/api";
+import { ApiError, occupation } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { langOf } from "@/lib/script";
 import { str } from "@/lib/strings";
@@ -10,6 +10,7 @@ import type { OccupationRecord } from "@/lib/types";
 import { OccupationCode } from "@/components/Code";
 import { Apprenticeships } from "@/components/Apprenticeships";
 import { Jobs } from "@/components/Jobs";
+import { Notice } from "@/components/Notice";
 import { Schemes } from "@/components/Schemes";
 import styles from "./slip.module.css";
 
@@ -25,6 +26,7 @@ export function SlipClient() {
   const words = (params.get("q") ?? "").trim();
   const { t } = useI18n();
   const [record, setRecord] = useState<OccupationRecord | null>(null);
+  const [missing, setMissing] = useState(false);
   const [date, setDate] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -33,6 +35,7 @@ export function SlipClient() {
   }, []);
 
   useEffect(() => {
+    setMissing(false);
     if (!code) {
       setRecord(null);
       return;
@@ -42,8 +45,11 @@ export function SlipClient() {
       .then((value) => {
         if (current) setRecord(value);
       })
-      .catch(() => {
-        if (current) setRecord(null);
+      .catch((error: unknown) => {
+        if (!current) return;
+        setRecord(null);
+        // A code the API does not know: say so, instead of showing an empty slip.
+        setMissing(error instanceof ApiError && error.status === 404);
       });
     return () => {
       current = false;
@@ -81,6 +87,14 @@ export function SlipClient() {
           <span className="slip-date">{date}</span>
         </div>
         <h1 className="slip-heading">{t("SLIP_TITLE")}</h1>
+        {missing && (
+          <>
+            <Notice message="SLIP_NOT_FOUND" tone="error" />
+            <p>
+              <a href="/me/">{t("NAV_WORKER")}</a>
+            </p>
+          </>
+        )}
         {record && (
           <>
             <p className="slip-show">{t("SLIP_SHOW")}</p>
