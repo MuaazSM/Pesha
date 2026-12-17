@@ -14,8 +14,10 @@ spreadsheet. It says when it is not sure.
 
 **Any Indian language in.** The official texts are in English. Param 2 Embedding matches meaning across languages,
 so a description in Tamil, Bengali or Urdu can still find them, where keyword search cannot match a single word.
-How accurate this is for each language on real people's descriptions is **not measured yet** (that is E3, below);
-the S2 language check further down uses sentences an AI assistant wrote, so it shows the behaviour, not accuracy.
+On E3, 43 descriptions of real people's work in 12 languages, the right family is first for 39.5% (17/43) and in
+the top five for 83.7% (36/43); keyword search finds none of them (below). That is too few lines to give a number for
+any one language. The S2 language check further down uses sentences an AI assistant wrote, so it shows behaviour, not
+accuracy.
 
 **What is measured, and what is not**
 
@@ -23,7 +25,7 @@ the S2 language check further down uses sentences an AI assistant wrote, so it s
 |---|---|---|
 | Official NCO-2004 index titles (E2 test, 3,225 titles) | right family first 77.4%, in the top five 92.6% | [`reports/eval.md`](reports/eval.md) |
 | Order of occupations inside the right family (E2 dev, 585 titles) | right occupation first 85.1%, in the top three 94.7% | [`reports/q4_occupation_dev.md`](reports/q4_occupation_dev.md) |
-| Real workers' own descriptions, any language (E3) | **not measured** | [Results](#3-results) |
+| Descriptions of real people's work, 12 languages (E3, 43 lines) | right family first 39.5%, in the top five 83.7%; keyword search 0% | [Results](#3-results) |
 | Descriptions an AI assistant wrote in 12 languages (S1, S2) | shown below as behaviour, **not evidence** | [Results](#3-results) |
 
 **Example: `courier ke parcel ghar ghar deliver karta hoon`** ("I deliver courier parcels door to door"; try it in
@@ -122,8 +124,22 @@ earlier for that exact text (the cache), or keyword search only with no model us
 
 ## 3. Results
 
-- **E3** (real people's one-line job descriptions, meant as our lead set): **not measured.** The descriptions were
-  not collected and no labels were made, so there is no E3 number anywhere in this README.
+- **E3** (real people's job descriptions, our lead set): run. 43 one-line descriptions of work in 12 languages (Hindi 5, Marathi 5, Tamil 5, Bengali 4, Telugu 4, Hinglish 3, Gujarati 3, Kannada 3, Malayalam 3, Punjabi 3, Odia 3, Urdu 2), written on 17 December 2026 by friends of the team about people they know who do that work, in the way those people would say it. They are not the workers' own messages. Two of us labelled each line with a family, separately and without the tool; we agreed on 39 of 43 and settled the other 4 together; the labels were committed (`eval/e3_*.csv`) before any line was embedded. What we see in the 43 results
+  ([`reports/eval.md`](reports/eval.md)):
+  - **Right first (17):** 4 of the 5 home cooks (one went to Waiters), all 3 construction labourers, both garage
+    mechanics, the tailor, the painter, the truck driver, the cycle rickshaw puller, the tiffin delivery man, the sea
+    fisherman, the vegetable grower and one auto driver.
+  - **Auto-rickshaw drivers:** we labelled all four 8322 (Car, Taxi and Van Drivers). Three came back first as 8321
+    Motorcycle Drivers, and NCO-2015 itself lists "Driver Auto Rickshaw" as 8321.0101, so on these three the tool
+    matches the official classification and our labels do not. We report the numbers against our labels as committed
+    and have not changed them.
+  - **Domestic help:** 0 of 5 first. They go to 5152 Domestic Housekeepers or 5131 Waiters, with 9111 Domestic
+    Cleaners and Helpers at rank 3 or 4. Waiters is a wrong answer for house help.
+  - **Small shops:** 0 of 7 first, 3 in the top five. The tool prefers 5211 Stall and Market Salespersons (which holds
+    "Shop Attendant/Sales Assistant") or 5249 to our label 5223 Shop Sales Assistants; the shop-owner families were
+    hard for us to choose between too.
+  - **Farmers on their own land** go to 9211 Crop Farm Labourers rather than 6111; the tractor ploughman also goes to
+    9211; both milk delivery men miss the top five; one fish seller is placed in Hunters and Trappers.
 - **E2** (titles from the NCO-2004 alphabetical index): run. Each index title's NCO-2004 code is looked up in the
   title table's own NCO-2004 column; a title is kept when every matching 2015 occupation is in one family, which
   becomes its gold family. The index is read from the Internet Archive copy listed under [Data](#5-data). These are
@@ -147,7 +163,22 @@ Family level. Hit@k: the gold family is among the top k families. Intervals are 
 
 ## E3: real people's job descriptions
 
-not run: eval/e3.jsonl not present
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 0.0% (0/43; 95% CI 0.0–8.2) | 0.0% (0/43; 95% CI 0.0–8.2) |
+| Dense | 37.2% (16/43; 95% CI 24.4–52.1) | 83.7% (36/43; 95% CI 70.0–91.9) |
+| Full | 39.5% (17/43; 95% CI 26.4–54.4) | 83.7% (36/43; 95% CI 70.0–91.9) |
+
+Label agreement before discussion: 90.7% (39/43; 95% CI 78.4–96.3)
+
+Confidence threshold T_low = 0.7034.
+
+Share of E3 in `ok`: 90.7% (39/43; 95% CI 78.4–96.3)
+
+| State | n | Full Hit@1 | Full Hit@5 |
+|---|---|---|---|
+| ok | 39 | 41.0% (16/39; 95% CI 27.1–56.6) | 87.2% (34/39; 95% CI 73.3–94.4) |
+| low | 4 | 25.0% (1/4; 95% CI 4.6–69.9) | 50.0% (2/4; 95% CI 15.0–85.0) |
 
 ## E2 test: NCO-2004 index titles
 
@@ -220,8 +251,9 @@ names it is testing, so its "Full" is **not** the shipped product, and BM25 scor
 
 The query instruction was chosen on the gate (30 queries we wrote ourselves) after the documents were embedded;
 documents are embedded with no instruction, so the choice changes only how queries are embedded. The comparison is in
-[`reports/gate.json`](reports/gate.json). Whether fusion beats dense search alone on real people's descriptions is not
-measured (that needs E3).
+[`reports/gate.json`](reports/gate.json). On E3, Full and dense search alone differ by one line at Hit@1 (17 and 16 of
+43) and not at Hit@5, which 43 lines cannot tell apart; keyword search alone finds none of the 43, since almost all of
+them are in Indian scripts and the official text is English.
 
 **Experiments we tried and did not adopt.** Each rule was written down before the numbers were computed, on dev
 splits only (the gate and the E2 dev split), and the shipped settings stayed as they were:
@@ -364,8 +396,9 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
 
 ## 7. Limits
 
-- **E3 is not measured.** Real people's descriptions were not collected, so there is no evidence of accuracy on
-  them. The gate numbers come from our own queries. S1 was written and labelled by an AI assistant (Claude); it
+- **E3 is small and second-hand.** 43 lines, 2 to 5 per language, written by friends of the team about people they
+  know, not sent by workers themselves; the intervals are wide (Hit@1 95% CI 26.4–54.4%). Domestic help and small
+  shopkeepers are the weakest groups we saw. The gate numbers come from our own queries. S1 was written and labelled by an AI assistant (Claude); it
   is a stress test, not evidence, and not user data.
 - **E2 measures official titles, not workers' words.** The NCO-2004 index is no longer served by dge.gov.in, so we
   use the Internet Archive copy (URL and SHA-256 under [Data](#5-data)). While parsing it ([`reports/index2004_parse.json`](reports/index2004_parse.json)), 372 index entries whose
@@ -376,10 +409,12 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   family names are in the index.
 - **Confidence threshold.** The low-confidence line is calibrated on the gate queries and the E2 dev split
   ([`config/thresholds.json`](config/thresholds.json)), so it is calibrated on official titles and our own queries,
-  not on real people's descriptions. The share of E3 in `ok` and accuracy inside `ok` and `low` are not measured.
+  not on real people's descriptions. On E3 it marked 39 of 43 as `ok`, and only 41.0% (16/39) of those have the
+  right family first (87.2% in the top five), so **on real descriptions the low-confidence line does not catch most
+  wrong first answers**. Read the top five, not only the first.
 - **Scripts and languages.** Only Latin and Devanagari count as measured scripts, and only by our own gate queries.
   S1 and S2 are AI-written, so they do not count: a query in any other script shows "We have not yet measured
-  accuracy for this script." Accuracy on real people's words is not measured in any language (that is E3). The
+  accuracy for this script." E3 has 2 to 5 lines per language, too few to measure any one language. The
   interface itself is in English and Hindi only.
 - **Known misses we have seen** (single examples from trying the tool, not measured): "mobile repair shop" finds
   "Mobile Equipment Maintenance" (mobile machinery) instead of phone repair; "naai ka kaam, baal kaatna" (barber)
@@ -413,27 +448,28 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   point to `PUBLIC_URL`.
 - **Not deployed.** There is no public deployment yet. The live timing above is from a local server.
 
-**Ten failures.** These are the first ten E2 test queries, in id order, where Full's top family is not the gold
-family. E3 was not run, so they come from E2. The first four columns are copied from
-[`reports/failures.md`](reports/failures.md), which `make eval` regenerates. The last column is our own reading of the
-stored data (the query, the gold family, our top five and the official texts of those families). It is not a claim
-about how the model works inside.
+**Ten failures.** These are the first ten E3 queries, in id order, where Full's top family is not the gold family.
+The first four columns are copied from [`reports/failures.md`](reports/failures.md), which `make eval` regenerates.
+The last column is our own reading of the line, the gold family and our top five. It is not a claim about how the
+model works inside.
 
 | Id | Query | Gold family | Our top 1 | Our reading: cause |
 |---|---|---|---|---|
-| e2-00009 | Accountant, Auditors and Others | 2412 Financial and Investment Advisors | 2411 Accountants | The title table's NCO-2004 column maps this entry to "Financial and Investment Advisors, Other". Our #1 has occupations titled "Accountant" and "Auditor". Gold is in our top 5. |
-| e2-00010 | Accounts Clerk | 4313 Payroll Clerks | 4311 Accounting and Bookkeeping Clerks | Gold holds "Accounts Clerk/Accounts Executive (Payroll)"; our #1 has several "Accounts Executive" titles and "Clerk, Cost Accounting". BM25 alone ranked gold first; Full puts it second. |
-| e2-00019 | Adhikari (Village Official) | 4419 Clerical Support Workers Not Elsewhere Classified | 3353 Government Social Benefits Officials | "Adhikari" appears only inside the description of Patwari (4419). Our #1 holds "Village Level Worker". Gold is second. |
-| e2-00022 | Administrative Clerk, Court | 4110 General Office Clerks | 2619 Legal Professionals, Not Elsewhere Classified | Gold is "Clerk, General", and no 4110 title has "Court" in it. Several 2619 titles do (High Court registrars, "Court Receiver and Liquidator"). Gold is second. |
-| e2-00048 | Agriculture Officer | 2132 Farming, Forestry and Fisheries Advisors | 2412 Financial and Investment Advisors | The title table's NCO-2004 column maps this entry to "Agronomist"; no 2132 title has "agriculture" or "officer" in it. Our #1 holds "Agriculture Field Officer", a bank role that promotes loans to farmers. Gold is not in our top 5. |
-| e2-00054 | Aircraft Assemblers and Mechanics, Other | 7232 Aircraft Engine Mechanics and Repairers | 8211 Mechanical Machinery Assemblers | Our #1 has many titles starting "Assembler". Gold is "Aircraft Mechanics, Other". BM25 alone ranked gold first; Full puts it second. |
-| e2-00057 | Aircraft Field Technician | 7232 Aircraft Engine Mechanics and Repairers | 7421 Electronic Mechanics and Servicers | Our #1 has many "Field Technician: …" titles (appliances and electronics). Gold's title is "Mechanic Aircraft Engine, Field Service". Dense alone ranked gold first; Full puts it second. |
-| e2-00060 | Air Frame Erector | 7232 Aircraft Engine Mechanics and Repairers | 7214 Structural Metal Preparers and Erectors | The query writes "Air Frame" as two words, but the gold title is "Airframe Erector". Our #1 holds "Erector, Structural". Dense alone ranked gold first; Full puts it second. |
-| e2-00067 | Air Service Traffic Assistant | 1324 Supply, Distribution and Related Managers | 3154 Air Traffic Controllers | Two families hold near-identical titles: "Traffic Controller, Air Service" (3154, our #1) and "Traffic Officer, Air Service/Traffic Controller" (1324, gold). Gold is second. |
-| e2-00071 | Alcohol Still Operator | 8131 Chemical Products Plant and Machine Operators | 3133 Chemical Processing Plant Controllers | Our #1 holds "Batch Still Operator, Chemical", whose text mentions alcohol. The title table's NCO-2004 column maps this entry to "Extraction Attendant, Chemical", whose text has neither "still" nor "alcohol". Gold is not in our top 5. |
+| e3-001 | सुबह करीब 7 बजे ऑटो लेकर निकल जाता हूँ। दिनभर सवारी मिलती रहती है। कोई स्टेशन जाना चाहता है, कोई ऑफिस। कभी बहुत भीड़ रहती है तो कभी खाली बैठना पड़ता है। | 8322 Car, Taxi and Van Drivers | 8321 Motorcycle Drivers | Auto-rickshaw driver. NCO-2015 lists "Driver Auto Rickshaw" as 8321.0101, so our #1 is the official family; our label 8322 is the one that disagrees with the book. Gold is at rank 2. |
+| e3-002 | मैं चार-पाँच घरों में काम करती हूँ। कहीं झाड़ू-पोंछा, कहीं बर्तन और दो घरों में खाना भी बना देती हूँ। दोपहर तक काम निपटाकर घर आ जाती हूँ। | 9111 Domestic Cleaners and Helpers | 5131 Waiters | House help who cleans and also cooks. Our #1 Waiters is wrong for this work; 9111 is at rank 4. |
+| e3-004 | सुबह जल्दी डिपो पहुंचना होता है। बस लेकर अपने रूट पर निकलता हूँ। दिन में कई चक्कर होते हैं, ट्रैफिक में कभी-कभी बहुत देर हो जाती है। शाम को गाड़ी वापस जमा करके घर जाता हूँ। | 8331 Bus and Tram Drivers | 8322 Car, Taxi and Van Drivers | City bus driver from a depot. Our #1 is the general driver family; Bus and Tram Drivers is at rank 2. |
+| e3-006 | Meri chhoti si kirane ki dukaan hai. Subah samaan set karta hoon, phir customers aane lagte hain. Kabhi bheed itni hoti hai ki chai peene ka bhi time nahi milta. | 5223 Shop Sales Assistants | 5211 Stall and Market Salespersons | Owner of a small kirana shop. Our #1 holds "Shop Attendant/Sales Assistant"; we labelled 5223 Shop Sales Assistants, at rank 3. The shop families overlap. |
+| e3-008 | Tempo leke subah nikalta hoon. Dukaan walon ka maal godown se shops tak pahunchana hota hai. Kabhi 2-3 delivery mein din nikal jaata hai, kabhi poora sheher ghoomna padta hai. | 8322 Car, Taxi and Van Drivers | 4321 Stock Clerks | Tempo driver carrying shop goods from a godown. The words about godowns, stock and shops put Stock Clerks first; the only driver family in our top five is 8321 Motorcycle Drivers, at rank 2. |
+| e3-010 | मी सकाळी लवकर कामाला जाते. दोन घरची भांडी, तीन घरची साफसफाई असं असतं. सगळं आवरून घरी आले की माझ्या घरची कामं पण असतातच. | 9111 Domestic Cleaners and Helpers | 5152 Domestic Housekeepers | House help: dishes and cleaning. Our #1 Domestic Housekeepers is close; 9111 is at rank 3. |
+| e3-012 | पहाटेच दूध वाटायला बाहेर पडतो. सोसायटीतल्या घरांना दूध देतो. काही जण रोज घेतात तर काहींनी महिन्याचे पैसे आधीच दिलेले असतात. माझं काम लवकर संपतं. | 9621 Messengers, Package Deliverers and Luggage Porters | 5212 Street Food Salespersons | Milk delivery to homes. Our top five are food sellers and dairy families; the delivery family is not among them. |
+| e3-013 | सकाळी सोसायटीत गाड्या धुवायला जातो. एकेक गाडी पाण्याने धुवून पुसून देतो. काही लोक महिन्याला पैसे देतात, तर काही रोजच्या हिशोबाने देतात. | 9122 Vehicle Cleaners | 8322 Car, Taxi and Van Drivers | Car washer in housing societies. "Car" pulls toward drivers; Vehicle Cleaners is at rank 5. |
+| e3-014 | தினமும் காலையிலேயே மார்க்கெட்டுக்குப் போயிடுவேன். காய்கறி வாங்கிட்டு வந்து கடையில் வைப்பேன். நல்லா இருக்கிறதா பார்த்துத்தான் வாங்கணும், இல்லனா வாடிக்கையாளர்கள் திரும்பி வந்துடுவாங்க. | 5223 Shop Sales Assistants | 5211 Stall and Market Salespersons | Vegetable shop owner who buys at the market. Our #1 Stall and Market Salespersons is defensible; our label 5223 is not in the top five. |
+| e3-016 | ஆட்டோ ஓட்டுறேன். ஸ்டாண்ட் பக்கத்துல நிப்பேன், சவாரி கிடைச்சா கூட்டிட்டு போவேன். சில நேரம் தொடர்ந்து சவாரி கிடைக்கும், இல்லனா கொஞ்ச நேரம் காத்திருக்க வேண்டியிருக்கும். | 8322 Car, Taxi and Van Drivers | 8321 Motorcycle Drivers | Auto-rickshaw driver, as e3-001: our #1 8321 is the family of the official title "Driver Auto Rickshaw". |
 
 ## 8. What we did not verify
 
 - e-Shram's own search: we have not tested it and make no claim about it. The only comparison here is plain keyword
   search (BM25) over the same official text.
-- Accuracy on real people's own descriptions, in any language, Hindi and English included: not measured (that is E3).
+- Accuracy per language on real people's descriptions: E3 has 2 to 5 lines per language, so no language has its own
+  number. Accuracy on descriptions sent by workers themselves (rather than written by people who know them): not
+  measured.

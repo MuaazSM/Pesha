@@ -4,7 +4,22 @@ Family level. Hit@k: the gold family is among the top k families. Intervals are 
 
 ## E3: real people's job descriptions
 
-not run: eval/e3.jsonl not present
+| System | Hit@1 | Hit@5 |
+|---|---|---|
+| BM25 | 0.0% (0/43; 95% CI 0.0–8.2) | 0.0% (0/43; 95% CI 0.0–8.2) |
+| Dense | 37.2% (16/43; 95% CI 24.4–52.1) | 83.7% (36/43; 95% CI 70.0–91.9) |
+| Full | 39.5% (17/43; 95% CI 26.4–54.4) | 83.7% (36/43; 95% CI 70.0–91.9) |
+
+Label agreement before discussion: 90.7% (39/43; 95% CI 78.4–96.3)
+
+Confidence threshold T_low = 0.7034.
+
+Share of E3 in `ok`: 90.7% (39/43; 95% CI 78.4–96.3)
+
+| State | n | Full Hit@1 | Full Hit@5 |
+|---|---|---|---|
+| ok | 39 | 41.0% (16/39; 95% CI 27.1–56.6) | 87.2% (34/39; 95% CI 73.3–94.4) |
+| low | 4 | 25.0% (1/4; 95% CI 4.6–69.9) | 50.0% (2/4; 95% CI 15.0–85.0) |
 
 ## E2 test: NCO-2004 index titles
 
