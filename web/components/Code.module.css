@@ -1,27 +1,84 @@
+/* Codes. Family (4 digits): solid ink block. Occupation (8 digits): outline, family digits bold, suffix muted.
+   Unknown: dashed. All in Plex Mono with tabular figures. */
 .family {
-  display: inline-block;
-  font-family: var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  font-size: var(--code-family-size);
-  line-height: var(--code-family-lh);
-  letter-spacing: 0.04em;
-  color: var(--indigo-900);
-  background: var(--surface-sunk);
-  border-radius: var(--radius-sm);
-  padding: 2px var(--s-2);
-}
-
-.occupation {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 400;
-  font-size: var(--code-occ-size);
-  line-height: var(--code-occ-lh);
-  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 6px 9px 5px;
+  border-radius: var(--r-code);
   white-space: nowrap;
 }
 
+.family.lg {
+  font-size: 24px;
+  padding: 9px 13px 8px;
+  border-radius: 5px;
+}
+
+.family.sm {
+  font-size: 14px;
+  padding: 5px 7px 4px;
+}
+
+.occupation {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 5px 8px 4px;
+  border-radius: var(--r-code);
+  background: var(--card);
+  white-space: nowrap;
+}
+
+.occupation.lg {
+  font-size: 24px;
+  padding: 8px 12px 7px;
+}
+
+.occupation.sm {
+  font-size: 14px;
+}
+
+.head {
+  font-weight: 600;
+}
+
 .tail {
-  color: var(--ink-muted);
+  color: var(--muted);
+}
+
+.unknown {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  padding: 6px 9px 5px;
+  border-radius: var(--r-code);
+  white-space: nowrap;
+}
+
+@media print {
+  .family {
+    background: none;
+    color: #000;
+    border: 1.5px solid #000;
+  }
 }

@@ -1,16 +1,21 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
+import { occupation as fetchOccupation, related as fetchRelated } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import type { FamilyResult } from "@/lib/types";
+import type { FamilyResult, RelatedFamily } from "@/lib/types";
 import { FamilyCode } from "./Code";
-import { OccupationRow } from "./OccupationRow";
+import { CheckIcon, ChevronIcon } from "./Icons";
+import { OccupationRow, RelatedList } from "./OccupationRow";
 import styles from "./FamilyCard.module.css";
 
 interface Props {
   result: FamilyResult;
   order: number;
+  /** One line per family (compare columns, landing): no expand, no occupation rows. */
   compact?: boolean;
+  /** The search was confident (state "ok"): the first card is marked and opens by itself. */
+  confident?: boolean;
 }
 
 const EVIDENCE_LABELS = {
@@ -21,38 +26,138 @@ const EVIDENCE_LABELS = {
   keyword: "EV_KEYWORD",
 } as const;
 
-/** A 4-digit family with its division and up to three occupations. The first card carries the accent rule. */
-export function FamilyCard({ result, order, compact = false }: Props) {
+interface FamilyExtras {
+  description: string;
+  related: RelatedFamily[];
+}
+
+/** The family description (carried on any of its occupation records) and related families. Failures show nothing. */
+async function loadExtras(result: FamilyResult): Promise<FamilyExtras> {
+  const first = result.occupations[0];
+  const [description, related] = await Promise.all([
+    first
+      ? fetchOccupation(first.code)
+          .then((record) => record.family_description ?? "")
+          .catch(() => "")
+      : Promise.resolve(""),
+    fetchRelated(result.family_code)
+      .then((response) => response.related)
+      .catch(() => [] as RelatedFamily[]),
+  ]);
+  return { description, related };
+}
+
+/** A 4-digit family: rank, code, title, division, which text matched; expands to its occupations. */
+export function FamilyCard({ result, order, compact = false, confident = false }: Props) {
   const { t } = useI18n();
+  const bodyId = useId();
+  const best = confident && order === 0;
+  const [open, setOpen] = useState(best && !compact);
+  const [extras, setExtras] = useState<FamilyExtras | null>(null);
   const { evidence } = result;
-  const style = { "--i": order } as CSSProperties;
-  return (
-    <li className={`${styles.card} ${order === 0 ? styles.first : ""} ${compact ? styles.compact : ""}`} style={style}>
-      <div className={styles.head}>
-        <FamilyCode code={result.family_code} />
-        <div className={styles.titles}>
-          <h3 className={styles.title} lang="en">
+  const style = { "--i": Math.min(order, 4) } as CSSProperties;
+
+  useEffect(() => {
+    if (!open || extras || compact) return;
+    let live = true;
+    void loadExtras(result).then((loaded) => {
+      if (live) setExtras(loaded);
+    });
+    return () => {
+      live = false;
+    };
+  }, [open, extras, compact, result]);
+
+  const rank = (
+    <span className={`${styles.rank} ${best ? styles.rankBest : ""}`} aria-hidden="true">
+      {result.rank}
+    </span>
+  );
+  const evidenceLine = (
+    <p className={styles.evidence}>
+      <CheckIcon size={18} className={styles.evidenceIcon} />
+      <span>{t(EVIDENCE_LABELS[evidence.view])}</span>
+    </p>
+  );
+  const division = (
+    <p className={styles.division} lang="en">
+      ({result.division_title})
+    </p>
+  );
+
+  if (compact) {
+    return (
+      <li className={`${styles.compactRow} ${styles.settle}`} style={style}>
+        {rank}
+        <div className={styles.compactBody}>
+          <FamilyCode code={result.family_code} />
+          <h3 className={`${styles.title} ${styles.titleCompact}`} lang="en">
             {result.family_title}
           </h3>
-          <p className={styles.division} lang="en">
-            {result.division_title}
-          </p>
-          {result.is_catchall && <p className={styles.tag}>{t("TAG_CATCHALL")}</p>}
-          <p className={styles.evidence}>
-            <span className={styles.evidenceLabel}>{t(EVIDENCE_LABELS[evidence.view])}</span>
-            <span className={styles.evidenceText} lang={evidence.view === "hi" ? "hi" : "en"}>
+          {division}
+          {evidenceLine}
+        </div>
+      </li>
+    );
+  }
+
+  return (
+    <li className={`${styles.card} ${best ? styles.best : ""} ${styles.settle}`} style={style}>
+      <div className={styles.head}>
+        {rank}
+        <span className={`${styles.code} ${best ? styles.codeLarge : ""}`}>
+          <FamilyCode code={result.family_code} />
+        </span>
+        <div className={styles.divisionArea}>{division}</div>
+        <h3 className={`${styles.title} ${best ? styles.titleBest : ""}`} lang="en">
+          {result.family_title}
+        </h3>
+        <div className={styles.evidenceArea}>
+          {evidenceLine}
+          {evidence.text && (
+            <p className={styles.evidenceText} lang={evidence.view === "hi" ? "hi" : "en"}>
               {evidence.text}
-            </span>
-          </p>
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          className={`${styles.expand} ${open ? styles.expandOpen : ""}`}
+          aria-expanded={open}
+          aria-controls={bodyId}
+          aria-label={result.family_title}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <ChevronIcon />
+        </button>
+      </div>
+
+      <div id={bodyId} className={styles.body} hidden={!open}>
+        {extras?.description && (
+          <div className={styles.block}>
+            <p className={styles.description} lang="en">
+              {extras.description}
+            </p>
+          </div>
+        )}
+        {result.occupations.length > 0 && (
+          <div className={`${styles.block} ${styles.occupations}`}>
+            <ul className={styles.occupationList}>
+              {result.occupations.map((hit, index) => (
+                <OccupationRow key={hit.code} hit={hit} showRelated={false} primary={best && index === 0} />
+              ))}
+            </ul>
+          </div>
+        )}
+        {extras && extras.related.length > 0 && (
+          <div className={styles.block}>
+            <RelatedList families={extras.related} />
+          </div>
+        )}
+        <div className={styles.footer}>
+          <p className={styles.source}>{t("SRC_LINE")}</p>
         </div>
       </div>
-      {!compact && result.occupations.length > 0 && (
-        <ul className={styles.occupations}>
-          {result.occupations.map((hit) => (
-            <OccupationRow key={hit.code} hit={hit} />
-          ))}
-        </ul>
-      )}
     </li>
   );
 }

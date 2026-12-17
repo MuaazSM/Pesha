@@ -29,7 +29,7 @@ export function EvalResults() {
   const labels = report?.labels ?? null;
 
   return (
-    <section className={styles.section} aria-labelledby="results-title">
+    <section className={`${styles.section} ${styles.ruled}`} aria-labelledby="results-title">
       <div className="container">
         <header className={styles.sectionHead}>
           <h2 id="results-title" className={styles.h2}>
@@ -40,33 +40,49 @@ export function EvalResults() {
         {labels === null ? (
           <p className={styles.notMeasured}>{t("LP_NOT_MEASURED")}</p>
         ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table} lang="en">
-            <thead>
-              <tr>
-                <td />
-                <th scope="col">{labels.hit1}</th>
-                <th scope="col">{labels.hit5}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SYSTEMS.map((key) => {
-                const metrics: HitMetrics | undefined = systems?.[key];
-                return (
-                  <tr key={key} className={key === "full" ? styles.fullRow : undefined}>
-                    <th scope="row">{labels.systems[key]}</th>
-                    <td>
-                      <Cell p={metrics?.hit1} labels={labels} />
-                    </td>
-                    <td>
-                      <Cell p={metrics?.hit5} labels={labels} />
-                    </td>
+          <>
+            <div className={styles.tableWrap}>
+              <table className={styles.table} lang="en">
+                <thead>
+                  <tr>
+                    <td />
+                    <th scope="col">{labels.hit1}</th>
+                    <th scope="col">{labels.ci}</th>
+                    <th scope="col">{labels.hit5}</th>
+                    <th scope="col">{labels.ci}</th>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                </thead>
+                <tbody>
+                  {SYSTEMS.map((key) => {
+                    const metrics: HitMetrics | undefined = systems?.[key];
+                    return (
+                      <tr key={key} className={key === "full" ? styles.fullRow : undefined}>
+                        <th scope="row">{labels.systems[key]}</th>
+                        <td>
+                          <Rate p={metrics?.hit1} />
+                        </td>
+                        <td>
+                          <Interval p={metrics?.hit1} />
+                        </td>
+                        <td>
+                          <Rate p={metrics?.hit5} />
+                        </td>
+                        <td>
+                          <Interval p={metrics?.hit5} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <ul className={styles.metricCards} lang="en">
+              {SYSTEMS.map((key) => (
+                <MetricCard key={key} name={labels.systems[key]} metrics={systems?.[key]} labels={labels}
+                  best={key === "full"} />
+              ))}
+            </ul>
+          </>
         )}
       </div>
     </section>
@@ -77,15 +93,66 @@ function pct(x: number): string {
   return (100 * x).toFixed(1);
 }
 
-function Cell({ p, labels }: { p: Proportion | undefined; labels: EvalLabels }) {
+function measured(p: Proportion | undefined): p is Proportion {
+  return Boolean(p && p.n);
+}
+
+function NotMeasured() {
   const { t } = useI18n();
-  if (!p || !p.n) return <span className={styles.notMeasured}>{t("LP_NOT_MEASURED")}</span>;
+  return <span className={styles.notMeasured}>{t("LP_NOT_MEASURED")}</span>;
+}
+
+/** The rate, then hits/n under it. */
+function Rate({ p }: { p: Proportion | undefined }) {
+  if (!measured(p)) return <NotMeasured />;
   return (
     <span className={styles.metric}>
       <span className={styles.rate}>{pct(p.rate)}%</span>
       <span className={styles.detail}>
-        {p.hits}/{p.n} · {labels.ci} {pct(p.wilson[0])}–{pct(p.wilson[1])}
+        {p.hits}/{p.n}
       </span>
     </span>
+  );
+}
+
+/** The Wilson interval, as in the report. */
+function Interval({ p }: { p: Proportion | undefined }) {
+  if (!measured(p)) return <NotMeasured />;
+  return (
+    <span className={styles.detail}>
+      {pct(p.wilson[0])}–{pct(p.wilson[1])}
+    </span>
+  );
+}
+
+/** Below 720 px: one card per system, the same numbers as the table. */
+function MetricCard({ name, metrics, labels, best }: {
+  name: string;
+  metrics: HitMetrics | undefined;
+  labels: EvalLabels;
+  best: boolean;
+}) {
+  return (
+    <li className={`${styles.metricCard} ${best ? styles.metricCardBest : ""}`}>
+      <p className={styles.metricName}>{name}</p>
+      <dl className={styles.metricList}>
+        <dt>{labels.hit1}</dt>
+        <dd>
+          <Rate p={metrics?.hit1} />
+        </dd>
+        <dt className={styles.metricSub}>{labels.ci}</dt>
+        <dd>
+          <Interval p={metrics?.hit1} />
+        </dd>
+        <dt>{labels.hit5}</dt>
+        <dd>
+          <Rate p={metrics?.hit5} />
+        </dd>
+        <dt className={styles.metricSub}>{labels.ci}</dt>
+        <dd>
+          <Interval p={metrics?.hit5} />
+        </dd>
+      </dl>
+    </li>
   );
 }

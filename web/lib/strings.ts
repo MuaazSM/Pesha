@@ -117,6 +117,7 @@ export const STRINGS = {
   LANG_OR: { en: "Odia", hi: "ओड़िया" },
   LANG_ML: { en: "Malayalam", hi: "मलयालम" },
   LANG_PA: { en: "Punjabi", hi: "पंजाबी" },
+  MSG_SEARCH_FAILED: { en: "The search could not be completed. Try again in a minute.", hi: "खोज पूरी नहीं हो सकी। एक मिनट बाद फिर कोशिश करें।" },
 
 } as const;
 

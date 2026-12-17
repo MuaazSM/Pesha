@@ -1,4 +1,18 @@
 .list {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--s-4);
+  min-width: 0;
+}
+
+.compact {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .list {
+    gap: var(--s-3);
+  }
 }

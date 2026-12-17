@@ -20,13 +20,16 @@ function isCurrent(pathname: string | null, href: string): boolean {
   return path === href;
 }
 
+/** Wordmark, the four links, and EN | हिं. Below 768 px the links become a 2 × 2 grid under the wordmark. */
 export function SiteHeader() {
   const { t } = useI18n();
   const pathname = usePathname();
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Wordmark />
+        <div className={styles.brand}>
+          <Wordmark />
+        </div>
         <nav className={styles.nav}>
           <ul className={styles.pages}>
             {PAGES.map(({ href, label }) => (
@@ -36,12 +39,16 @@ export function SiteHeader() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href={README_URL} rel="noreferrer">
+                {t("LNK_README")}
+              </a>
+            </li>
           </ul>
-          <a href={README_URL} rel="noreferrer">
-            {t("LNK_README")}
-          </a>
-          <LangToggle />
         </nav>
+        <div className={styles.lang}>
+          <LangToggle />
+        </div>
       </div>
     </header>
   );

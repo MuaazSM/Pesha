@@ -1,4 +1,76 @@
-/* Element defaults and shared utilities. Components style themselves with CSS Modules. */
+/* Element defaults, per-script font stacks and shared utilities. Components style themselves with CSS Modules.
+   Fonts are same-origin only: the self-hosted IBM Plex faces from app/fonts.ts (web/public/fonts/), then fonts
+   already installed on the device, named by family. Nothing here points to another host. */
+
+/* ------------------------------------------------------------------------
+   Font stacks. Each lists the self-hosted face (if one exists), then system
+   fonts shipped with Windows (Nirmala UI and older script fonts), macOS and
+   iOS (Sangam MN, Kohinoor), Android (Noto) and Linux (Lohit), then generic.
+   ------------------------------------------------------------------------ */
+:root {
+  --f-latin:
+    var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+
+  --f-deva:
+    var(--font-plex-deva), "IBM Plex Sans Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari",
+    "Devanagari Sangam MN", "Nirmala UI", "Mangal", "Lohit Devanagari", var(--font-plex-sans), sans-serif;
+
+  --f-tamil:
+    "Noto Sans Tamil", "Tamil Sangam MN", "Nirmala UI", "Latha", "Lohit Tamil", var(--font-plex-sans), sans-serif;
+
+  --f-bengali:
+    "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", "Nirmala UI", "Vrinda", "Lohit Bengali",
+    var(--font-plex-sans), sans-serif;
+
+  --f-telugu:
+    "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", "Gautami", "Lohit Telugu",
+    var(--font-plex-sans), sans-serif;
+
+  --f-gujarati:
+    "Noto Sans Gujarati", "Kohinoor Gujarati", "Gujarati Sangam MN", "Nirmala UI", "Shruti", "Lohit Gujarati",
+    var(--font-plex-sans), sans-serif;
+
+  --f-gurmukhi:
+    "Noto Sans Gurmukhi", "Gurmukhi Sangam MN", "Gurmukhi MN", "Nirmala UI", "Raavi", "Lohit Gurmukhi",
+    var(--font-plex-sans), sans-serif;
+
+  --f-odia:
+    "Noto Sans Oriya", "Noto Sans Odia", "Oriya Sangam MN", "Nirmala UI", "Kalinga", "Lohit Odia",
+    var(--font-plex-sans), sans-serif;
+
+  --f-kannada:
+    "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", "Tunga", "Lohit Kannada", var(--font-plex-sans),
+    sans-serif;
+
+  --f-malayalam:
+    "Noto Sans Malayalam", "Malayalam Sangam MN", "Nirmala UI", "Kartika", "Lohit Malayalam", var(--font-plex-sans),
+    sans-serif;
+
+  --f-urdu:
+    "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Geeza Pro",
+    "Segoe UI", serif;
+
+  /* The UI stack: Latin first, then every Indic face, so mixed text picks a proper face per glyph. */
+  --sans:
+    var(--font-plex-sans), var(--font-plex-deva), "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya",
+    "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Nastaliq Urdu", "Nirmala UI", "Kohinoor Devanagari",
+    "Tamil Sangam MN", "Bangla Sangam MN", "Telugu Sangam MN", "Gujarati Sangam MN", "Gurmukhi MN",
+    "Oriya Sangam MN", "Kannada Sangam MN", "Malayalam Sangam MN", system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+
+  --deva: var(--f-deva);
+
+  --serif: var(--font-plex-serif), "IBM Plex Serif", var(--font-plex-deva), Georgia, "Times New Roman", serif;
+
+  --mono:
+    var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
 *,
 *::before,
 *::after {
@@ -8,22 +80,27 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  min-width: 0;
   background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
+  color: var(--text);
+  font-family: var(--sans);
   font-size: var(--body-size);
   line-height: var(--body-lh);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+  overflow-x: clip;
 }
 
 h1,
 h2,
 h3,
+h4,
 p,
 ol,
 ul,
@@ -33,6 +110,18 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ol,
 ul {
   padding: 0;
@@ -40,19 +129,19 @@ ul {
 }
 
 a {
-  color: var(--indigo-700);
-  text-underline-offset: 3px;
+  color: var(--ink);
+  text-underline-offset: 5px;
   text-decoration-thickness: 1px;
+  transition: color var(--t-fast) var(--ez);
 }
 
 a:hover {
-  color: var(--indigo-900);
+  color: var(--ink2);
   text-decoration-thickness: 2px;
 }
 
-button,
-input,
-textarea {
+/* Zero specificity, and before the per-script rules, so a lang-tagged control still gets its script's font. */
+:where(button, input, textarea, select) {
   font: inherit;
   color: inherit;
 }
@@ -61,22 +150,133 @@ button {
   cursor: pointer;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder);
+}
+
+/* No horizontal overflow at 390 px: media and controls never exceed their box, long words break, and
+   flex or grid children may shrink below their content width. */
+img,
+svg,
+video,
+canvas,
+input,
+textarea,
+select,
+table {
+  max-width: 100%;
+}
+
+p,
+li,
+dd,
+dt,
+td,
+th,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+
+main,
+header,
+footer,
+section,
+article,
+nav,
+form {
+  min-width: 0;
+}
+
+:where(div, section, article, li, form, nav, header, footer, main, label, p) {
+  min-width: 0;
+}
+
+/* Focus: 2px ink ring hugging the control, 3px marigold outside it. */
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
-}
-
-:lang(hi) {
-  font-family: var(--font-deva);
-  line-height: var(--deva-body-lh);
+  box-shadow: var(--focus-inner);
 }
 
 code,
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
 
+/* ------------------------------------------------------------------------
+   Per-script font selection. Put lang on every user-written or example
+   string. Exact values on purpose: lang="hi-Latn" (Hinglish) stays Latin.
+   Zero specificity (:where) so a component's own font always wins.
+   Devanagari runs 1.75 leading, other Indic scripts 1.8, Urdu 2.3.
+   ------------------------------------------------------------------------ */
+:where([lang="hi"], [lang="mr"], [lang="ne"]) {
+  font-family: var(--f-deva);
+  line-height: 1.75;
+}
+
+:where([lang="ta"]) {
+  font-family: var(--f-tamil);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="bn"], [lang="as"]) {
+  font-family: var(--f-bengali);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="te"]) {
+  font-family: var(--f-telugu);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="gu"]) {
+  font-family: var(--f-gujarati);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="pa"]) {
+  font-family: var(--f-gurmukhi);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="or"]) {
+  font-family: var(--f-odia);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="kn"]) {
+  font-family: var(--f-kannada);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="ml"]) {
+  font-family: var(--f-malayalam);
+  line-height: var(--indic-lh);
+}
+
+:where([lang="ur"]) {
+  font-family: var(--f-urdu);
+  line-height: var(--urdu-lh);
+}
+
+:where([lang="en"], [lang$="-Latn"]) {
+  font-family: var(--f-latin);
+}
+
+/* The page itself: body keeps the UI stack (Latin first, Devanagari per glyph) in both interface languages;
+   the Hindi interface gets Devanagari leading. */
+html[lang="hi"] body {
+  line-height: var(--deva-body-lh);
+}
+
+/* ------------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------------ */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -96,9 +296,14 @@ code,
   padding: 0 var(--side);
 }
 
-@media (min-width: 1024px) {
-  .container {
-    max-width: calc(var(--content-max) + 2 * var(--gutter));
-    padding: 0 var(--gutter);
+/* ------------------------------------------------------------------------
+   Reduced motion: nothing moves; colour changes stay.
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }

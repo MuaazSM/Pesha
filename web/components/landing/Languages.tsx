@@ -1,10 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { LANGUAGE_EXAMPLES } from "@/lib/examples";
 import { useI18n } from "@/lib/i18n";
+import { searchHref } from "@/lib/links";
+import { isStringKey } from "@/lib/strings";
 import styles from "./Landing.module.css";
 
-/** Cross-language section. Per-language accuracy is shown only from real, blind-labelled descriptions (E3);
- *  until those exist this section states the claim and says it is not measured. AI-written sets never count. */
+/** One prepared example per language, each opening the search. No numbers: per-language accuracy is not measured,
+ *  and AI-written examples are never evidence. */
 export function Languages() {
   const { t } = useI18n();
   return (
@@ -16,6 +20,28 @@ export function Languages() {
           </h2>
           <p className={styles.sectionSub}>{t("LP_LANG_SUB")}</p>
         </header>
+        <ol className={styles.langList}>
+          {LANGUAGE_EXAMPLES.map((example) => (
+            <li key={example.key} className={styles.langRow}>
+              <span className={styles.langName}>
+                {isStringKey(example.key) ? t(example.key) : null}
+                {example.native && (
+                  <span className={styles.langNative} lang={example.lang} dir="auto">
+                    {example.native}
+                  </span>
+                )}
+              </span>
+              <Link
+                className={styles.langExample}
+                href={searchHref(example.query)}
+                lang={example.lang}
+                dir={example.lang === "ur" ? "rtl" : "auto"}
+              >
+                {example.query}
+              </Link>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

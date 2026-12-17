@@ -1,12 +1,31 @@
 .source {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
   font-size: var(--small-size);
-  line-height: var(--small-lh);
-  color: var(--ink-muted);
+  line-height: 1.5;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.rule {
   padding-top: var(--s-3);
   border-top: var(--border);
 }
 
-/* Devanagari type scale (design tokens, Devanagari column) */
+.icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.model {
+  color: var(--ink);
+}
+
+.text {
+  min-width: 0;
+}
+
 .source:lang(hi) {
   font-size: var(--deva-small-size);
   line-height: var(--deva-small-lh);

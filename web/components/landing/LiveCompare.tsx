@@ -8,33 +8,51 @@ import { textLang, useI18n } from "@/lib/i18n";
 import { isStringKey } from "@/lib/strings";
 import type { SearchResponse } from "@/lib/types";
 import { CompareColumns } from "../CompareColumns";
-import { ArrowIcon } from "../Icons";
+import { ArrowIcon, SearchIcon } from "../Icons";
 import { Notice } from "../Notice";
 import { SourceLine } from "../SourceLine";
 import styles from "./Landing.module.css";
 
-/** Real output: keyword search's top five beside ours, for the configured example query. */
-export function LiveCompare() {
-  const { t } = useI18n();
-  const [response, setResponse] = useState<SearchResponse | null>(null);
-  const [failed, setFailed] = useState(false);
+// One live search per page view for the configured example query, shared by the hero preview and this section.
+let pending: Promise<SearchResponse> | null = null;
 
+function exampleSearch(): Promise<SearchResponse> {
+  if (pending === null) {
+    pending = health().then((h) => search({ q: h.example_query, compare: true }));
+    pending.catch(() => {
+      pending = null;
+    });
+  }
+  return pending;
+}
+
+/** The live /api/search answer for the configured example query: null while loading, "failed" on error. */
+export function useExampleSearch(): SearchResponse | null | "failed" {
+  const [state, setState] = useState<SearchResponse | null | "failed">(null);
   useEffect(() => {
     let live = true;
-    health()
-      .then((h) => search({ q: h.example_query, compare: true }))
-      .then((r) => live && setResponse(r))
-      .catch(() => live && setFailed(true));
+    exampleSearch()
+      .then((r) => live && setState(r))
+      .catch(() => live && setState("failed"));
     return () => {
       live = false;
     };
   }, []);
+  return state;
+}
+
+/** Real output: keyword search's top five beside ours, for the configured example query. */
+export function LiveCompare() {
+  const { t } = useI18n();
+  const state = useExampleSearch();
+  const response = state === "failed" ? null : state;
+  const failed = state === "failed";
 
   const query = response?.query.raw ?? "";
   const notice = response && isStringKey(response.notice) ? response.notice : null;
 
   return (
-    <section className={styles.section} aria-labelledby="compare-title">
+    <section className={`${styles.section} ${styles.band}`} aria-labelledby="compare-title">
       <div className="container">
         <header className={styles.sectionHead}>
           <h2 id="compare-title" className={styles.h2}>
@@ -45,8 +63,9 @@ export function LiveCompare() {
         <div className={styles.compareBody} aria-busy={!response && !failed}>
           {response && (
             <>
-              <p className={styles.exampleQuery}>
-                <span className={styles.quote} lang={textLang(query)}>
+              <p className={styles.queryBox}>
+                <SearchIcon className={styles.queryIcon} />
+                <span className={styles.queryText} lang={textLang(query)} dir="auto">
                   {query}
                 </span>
               </p>

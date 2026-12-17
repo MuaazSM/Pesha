@@ -1,156 +1,326 @@
-.card {
-  position: relative;
-  background: var(--surface);
-  border: var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--s-5);
-  transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease);
-  animation: settle var(--dur-settle) var(--ease) both;
-  animation-delay: calc(var(--i, 0) * var(--stagger));
-}
+/* Result card (design §11 .rc, .rh, .rk, .ttl, .dv, .ev, .blk) and the compact compare row.
+   The card reads its own width: at 560 px and up the rank sits left and the expand control right;
+   below that rank, code and expand share the first line and the title runs full width under them. */
 
-.card:hover {
-  border-color: var(--rule-strong);
-}
-
-.card:focus-within {
-  box-shadow: var(--shadow-raise);
-}
-
-.first {
-  border-left: var(--best-rule);
-  padding-left: calc(var(--s-5) - 3px);
-}
-
-.head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-4);
-}
-
-.titles {
-  display: grid;
-  gap: var(--s-1);
-  min-width: 0;
-}
-
-.title {
-  font-size: var(--h3-size);
-  line-height: var(--h3-lh);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.title:lang(hi) {
-  font-size: var(--deva-h3-size);
-  line-height: var(--deva-h3-lh);
-}
-
-.division {
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  color: var(--ink-muted);
-}
-
-.evidence {
-  display: grid;
-  gap: var(--s-1);
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  color: var(--ink-muted);
-}
-
-.evidence:lang(hi) {
-  font-size: var(--deva-small-size);
-  line-height: var(--deva-small-lh);
-}
-
-.evidenceLabel {
-  font-weight: 600;
-}
-
-.evidenceText:lang(hi) {
-  font-size: var(--deva-small-size);
-  line-height: var(--deva-small-lh);
-}
-
-.occupations {
-  margin-top: var(--s-4);
-}
-
-.compact {
-  padding: var(--s-4);
-}
-
-.compact.first {
-  padding-left: calc(var(--s-4) - 3px);
-}
-
-.compact .title {
-  font-size: var(--body-size);
-  line-height: var(--body-lh);
-}
-
-.compact .head {
-  gap: var(--s-3);
+/* Results settle: short, never from invisible, no rise with reduced motion */
+.settle {
+  animation: settle 160ms var(--ez) both;
+  animation-delay: calc(var(--i, 0) * 20ms);
 }
 
 @keyframes settle {
   from {
-    opacity: 0;
-    transform: translateY(var(--settle-shift));
+    opacity: 0.4;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 719px) {
-  .card {
-    padding: var(--s-4);
-  }
-
-  .first {
-    padding-left: calc(var(--s-4) - 3px);
-  }
-
-  .head {
-    flex-direction: column;
-    gap: var(--s-2);
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
-    animation: none;
+  .settle {
+    animation: fade 120ms linear both;
+    animation-delay: 0ms;
   }
 }
 
-/* Devanagari type scale (design tokens, Devanagari column) */
-.division:lang(hi) {
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Card */
+.card {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+}
+
+.best {
+  border: 1.5px solid var(--ink);
+  box-shadow: var(--shadow-best);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 32px auto minmax(0, 1fr) 44px;
+  grid-template-areas:
+    "rank code division expand"
+    "rank title title expand"
+    "rank evidence evidence expand";
+  column-gap: 20px;
+  align-items: center;
+  padding: 24px 28px;
+}
+
+.head > .rank {
+  grid-area: rank;
+  align-self: start;
+}
+
+.code {
+  grid-area: code;
+  display: inline-flex;
+  min-width: 0;
+}
+
+/* The confident first result carries the large family code */
+.codeLarge > * {
+  font-size: 24px;
+  padding: 9px 13px 8px;
+  border-radius: 5px;
+}
+
+.divisionArea {
+  grid-area: division;
+  min-width: 0;
+  margin-left: -6px;
+}
+
+.head > .title {
+  grid-area: title;
+  margin-top: 12px;
+}
+
+.evidenceArea {
+  grid-area: evidence;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+.expand {
+  grid-area: expand;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.expand:hover {
+  border-color: var(--line);
+}
+
+.expand svg {
+  transition: transform var(--t-mid) var(--ez);
+}
+
+.expandOpen svg {
+  transform: rotate(180deg);
+}
+
+/* Rank */
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font: 500 15px/1 var(--mono);
+  color: var(--muted);
+}
+
+.rankBest {
+  background: var(--mari);
+  border-color: var(--mari);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Text */
+.title {
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.titleBest {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 26px;
+}
+
+.division {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.evidence {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.evidenceIcon {
+  margin-top: 1px;
+}
+
+.evidenceText {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Expanded body */
+.body {
+  min-width: 0;
+}
+
+.body[hidden] {
+  display: none;
+}
+
+.block {
+  border-top: 1px solid var(--rule);
+  padding: 22px 28px 22px 80px;
+  min-width: 0;
+}
+
+.occupations {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.occupationList > li:first-child {
+  border-top: 0;
+}
+
+.description {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: 72ch;
+}
+
+.footer {
+  padding: 16px 28px 18px 80px;
+  background: var(--paper2);
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 11px 11px;
+}
+
+.source {
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  color: var(--muted);
+}
+
+/* Narrow card (390 phones) */
+@container (max-width: 559px) {
+  .head {
+    grid-template-columns: 32px auto minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "rank code . expand"
+      "title title title title"
+      "division division division division"
+      "evidence evidence evidence evidence";
+    column-gap: 12px;
+    padding: 18px;
+  }
+
+  .head > .rank {
+    align-self: center;
+  }
+
+  .divisionArea {
+    margin-left: 0;
+    margin-top: 6px;
+  }
+
+  .head > .title {
+    margin-top: 10px;
+  }
+
+  .titleBest {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  .codeLarge > * {
+    font-size: 21px;
+  }
+
+  .block {
+    padding: 18px;
+  }
+
+  .occupations {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .footer {
+    padding: 14px 18px 16px;
+  }
+}
+
+/* Compact row: compare columns and the landing page */
+.compactRow {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.compactBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.titleCompact {
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand svg {
+    transition: none;
+  }
+}
+
+/* Devanagari interface strings; official text stays lang="en" in the Latin stack */
+.evidence:lang(hi) {
+  font-family: var(--f-deva);
   font-size: var(--deva-small-size);
   line-height: var(--deva-small-lh);
 }
 
-.compact .title:lang(hi) {
-  font-size: var(--deva-body-size);
-  line-height: var(--deva-body-lh);
-}
-
-.tag {
-  justify-self: start;
-  width: fit-content;
-  padding: 0 var(--s-2);
-  border-radius: var(--radius-sm);
-  background: var(--surface-sunk);
-  color: var(--ink-muted);
-  font-size: var(--eyebrow-size);
-  line-height: var(--eyebrow-lh);
-  font-weight: 600;
-}
-
-.tag:lang(hi) {
-  font-size: var(--deva-eyebrow-size);
-  line-height: var(--deva-eyebrow-lh);
+.source:lang(hi) {
+  font-size: var(--deva-small-size);
+  line-height: var(--deva-small-lh);
 }

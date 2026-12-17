@@ -1,40 +1,94 @@
+/* Notices. amber: low, busy, unmeasured · slate: degraded, loading · neutral: empty · brick: errors. */
 .notice {
-  padding: var(--s-3) var(--s-4);
-  border-left: 4px solid var(--rule-strong);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-size: var(--body-size);
-  line-height: var(--body-lh);
-  animation: noticeIn var(--dur-notice) var(--ease) both;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-radius: var(--r-ctl);
+  border: 1px solid;
+  font-size: 16px;
+  line-height: 1.5;
+  min-width: 0;
+  animation: noticeIn var(--dur-notice) var(--ez) both;
+}
+
+.notice:lang(hi) {
+  font-size: var(--deva-body-size);
+  line-height: 1.75;
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
 }
 
 .neutral {
-  background: var(--surface);
-  color: var(--ink);
-  border-left-color: var(--indigo-700);
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--text);
 }
 
 .caution {
-  background: var(--amber-100);
-  color: var(--amber-800);
-  border-left-color: var(--amber-500);
+  background: var(--amb-t);
+  border-color: var(--amb-b);
+  color: var(--amb);
 }
 
 .degraded {
-  background: var(--slate-100);
-  color: var(--slate-800);
-  border-left-color: var(--slate-500);
+  background: var(--sl-t);
+  border-color: var(--sl-b);
+  color: var(--sl);
 }
 
 .error {
-  background: var(--surface);
-  color: var(--danger-700);
-  border-left-color: var(--danger-700);
+  background: var(--err-t);
+  border-color: var(--err-b);
+  color: var(--err);
 }
 
 .browse {
   color: inherit;
   font-weight: 600;
-  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.browse:hover {
+  color: inherit;
+}
+
+/* Indeterminate bar for "The model is still loading…" */
+.progress {
+  position: relative;
+  height: 3px;
+  margin-top: 10px;
+  background: var(--sl-track);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: var(--sl);
+  animation: slide 1.6s var(--ez) infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
 }
 
 @keyframes noticeIn {
@@ -46,8 +100,11 @@
   }
 }
 
-/* Devanagari type scale (design tokens, Devanagari column) */
-.notice:lang(hi) {
-  font-size: var(--deva-body-size);
-  line-height: var(--deva-body-lh);
+/* Reduced motion: the bar stands still, tinted. */
+@media (prefers-reduced-motion: reduce) {
+  .progress span {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
 }

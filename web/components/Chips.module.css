@@ -1,31 +1,56 @@
+/* Example chips. They wrap; each renders in its own script (font from base.css by lang). */
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2);
+  gap: 10px;
+  min-width: 0;
+}
+
+.item {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch);
-  padding: 0 var(--s-4);
-  border: var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--indigo-900);
-  font-size: var(--body-size);
-  line-height: var(--body-lh);
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 400;
+  text-align: start;
   text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    border-color var(--t-fast) var(--ez),
+    background-color var(--t-fast) var(--ez),
+    color var(--t-fast) var(--ez);
 }
 
 .chip:hover {
-  color: var(--indigo-900);
-  border-color: var(--rule-strong);
-  background: var(--indigo-100);
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--card);
 }
 
-/* Devanagari type scale (design tokens, Devanagari column) */
+.chip:active {
+  background: var(--paper2);
+}
+
+/* Nastaliq needs room above and below the line. */
+.urdu {
+  line-height: 2.1;
+  padding: 0 16px 6px;
+}
+
 .chip:lang(hi) {
-  font-size: var(--deva-body-size);
-  line-height: var(--deva-body-lh);
+  line-height: 1.6;
 }

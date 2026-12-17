@@ -1,48 +1,73 @@
 .wordmark {
   display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-  color: var(--indigo-900);
-  text-decoration: none;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 4px;
   min-height: var(--touch);
-  justify-content: center;
-  border-radius: var(--radius-sm);
+  min-width: 0;
+  padding: 6px 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--r-code);
 }
 
 .wordmark:hover {
-  color: var(--indigo-900);
-}
-
-.names {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--s-3);
+  color: var(--ink);
 }
 
 .latin {
-  font-family: var(--font-plex-serif), Georgia, serif;
+  font-family: var(--serif);
   font-weight: 600;
   font-size: 28px;
-  line-height: 32px;
-  letter-spacing: -0.01em;
+  line-height: 1;
+  letter-spacing: -0.012em;
 }
 
 .deva {
-  font-family: var(--font-deva);
-  font-weight: 600;
+  font-family: var(--f-deva);
+  font-weight: 500;
   font-size: 24px;
-  line-height: 32px;
+  line-height: 1;
 }
 
 .descriptor {
-  font-size: var(--small-size);
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--muted);
+  padding-left: 12px;
+  margin-left: 2px;
+  border-left: 1px solid var(--line);
 }
 
-/* Devanagari type scale (design tokens, Devanagari column) */
 .descriptor:lang(hi) {
-  font-size: var(--deva-small-size);
-  line-height: var(--deva-small-lh);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sm .latin {
+  font-size: 22px;
+}
+
+.sm .deva {
+  font-size: 19px;
+}
+
+@media (max-width: 767px) {
+  .latin {
+    font-size: 25px;
+  }
+
+  .deva {
+    font-size: 21px;
+  }
+
+  .descriptor {
+    flex-basis: 100%;
+    border-left: 0;
+    padding-left: 0;
+    margin: 4px 0 0;
+  }
 }

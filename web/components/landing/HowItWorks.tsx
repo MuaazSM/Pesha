@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { type StringKey } from "@/lib/strings";
+import { ArrowIcon } from "../Icons";
 import styles from "./Landing.module.css";
 
 const STEPS: StringKey[] = ["LP_HOW_1", "LP_HOW_2", "LP_HOW_3"];
@@ -22,10 +24,14 @@ export function HowItWorks() {
               <span className={styles.stepNumber} aria-hidden="true">
                 {i + 1}
               </span>
-              <p>{t(key)}</p>
+              <p className={styles.stepText}>{t(key)}</p>
             </li>
           ))}
         </ol>
+        <Link className={`${styles.primary} ${styles.tryIt}`} href="/search/">
+          <span>{t("LP_CTA")}</span>
+          <ArrowIcon />
+        </Link>
       </div>
     </section>
   );

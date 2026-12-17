@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { FamilyCode, OccupationCode } from "@/components/Code";
 import { Notice } from "@/components/Notice";
 import { SourceLine } from "@/components/SourceLine";
 import { ApiError } from "@/lib/api";
 import {
+  BATCH_MAX_CHARS,
   BATCH_MAX_LINES,
   batch,
+  charCount,
   needsCheck,
   tooLongLines,
   withSourceLines,
@@ -19,8 +21,7 @@ import {
 import { textLang, useI18n } from "@/lib/i18n";
 import { searchHref } from "@/lib/links";
 import { type StringKey } from "@/lib/strings";
-import type { EmbedSource, FamilyResult } from "@/lib/types";
-import noticeStyles from "@/components/Notice.module.css";
+import type { EmbedSource, FamilyResult, OccupationHit } from "@/lib/types";
 import { downloadCsv, firstColumn } from "./csv";
 import styles from "./batch.module.css";
 
@@ -66,13 +67,58 @@ function sourceLines(lines: string[], text: string, csv: CsvSource | null): numb
   return lines.map((_, i) => i + 1);
 }
 
-/** A failure notice in the shared notice style, announced at once. */
+// Inline stroke icons from the design (24 grid, currentColor), decorative only.
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {children}
+    </svg>
+  );
+}
+
+const CheckMark = () => (
+  <Icon>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Icon>
+);
+const Caution = () => (
+  <Icon>
+    <path d="M12 4.5l8.5 15h-17z" />
+    <path d="M12 10.5v4M12 17.3v.2" />
+  </Icon>
+);
+const Dash = () => (
+  <Icon>
+    <path d="M7 12h10" />
+  </Icon>
+);
+const Upload = () => (
+  <Icon>
+    <path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9" />
+    <path d="M4.5 15v4.5h15V15" />
+  </Icon>
+);
+const Download = () => (
+  <Icon>
+    <path d="M12 4.5v11M7.5 11L12 15.5 16.5 11" />
+    <path d="M4.5 15v4.5h15V15" />
+  </Icon>
+);
+const Info = () => (
+  <Icon>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 11v5.5M12 7.8v.2" />
+  </Icon>
+);
+
+/** A failure notice in the batch error style, announced at once. */
 function AlertNotice({ message }: { message: StringKey }) {
   const { t } = useI18n();
   return (
-    <p className={`${noticeStyles.notice} ${noticeStyles.error}`} role="alert">
-      {t(message)}
-    </p>
+    <div className={styles.alert} role="alert">
+      <Caution />
+      <p>{t(message)}</p>
+    </div>
   );
 }
 
@@ -83,11 +129,13 @@ export function BatchClient() {
   const [pending, setPending] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
   const controller = useRef<AbortController | null>(null);
+  const gutter = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => () => controller.current?.abort(), []);
 
   const lines = splitLines(text);
   const tooMany = lines.length > BATCH_MAX_LINES;
+  const tooLong = outcome.kind === "tooLong";
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -130,38 +178,74 @@ export function BatchClient() {
     reader.readAsText(file, "utf-8");
   }
 
+  // The gutter numbers every textarea line (empty ones too) and marks lines over the length limit.
+  const allLines = text.split(/\r\n|\r|\n/);
+
   return (
     <main className={styles.main}>
       <div className="container">
-        <section className={styles.inputArea}>
-          <h1 className={styles.title}>{t("BATCH_TITLE")}</h1>
-          <p className={styles.sub}>{t("BATCH_SUB")}</p>
-          <p id="batch-privacy" className={styles.small}>
-            {t("PRIVACY")}
-          </p>
+        <div className={styles.layout}>
+          <header className={styles.head}>
+            <h1 className={styles.title}>{t("BATCH_TITLE")}</h1>
+            <p className={styles.sub}>{t("BATCH_SUB")}</p>
+          </header>
+
           <form className={styles.form} onSubmit={onSubmit}>
-            <label htmlFor="batch-lines" className={styles.label}>
-              {t("BATCH_INPUT_LABEL")}
-            </label>
-            <textarea
-              id="batch-lines"
-              className={styles.input}
-              aria-describedby="batch-privacy batch-limit"
-              name="lines"
-              rows={10}
-              value={text}
-              lang={textLang(text)}
-              onChange={(e) => setText(e.target.value)}
-              spellCheck={false}
-              autoCorrect="off"
-              autoCapitalize="off"
-              autoComplete="off"
-            />
-            <p id="batch-limit" className={styles.small}>
-              {t("BATCH_LIMIT")}
-            </p>
+            {outcome.kind === "busy" && <Notice message="MSG_BUSY" />}
+            {tooLong && <AlertNotice message="BATCH_TOO_LONG" />}
+            {outcome.kind === "failed" && <AlertNotice message="BATCH_FAILED" />}
+            <div>
+              <label htmlFor="batch-lines" className={styles.label}>
+                {t("BATCH_INPUT_LABEL")}
+              </label>
+              <div className={`${styles.editor} ${tooLong ? styles.editorInvalid : ""}`}>
+                <div className={styles.gutter} ref={gutter} aria-hidden="true">
+                  {allLines.map((line, i) =>
+                    charCount(line) > BATCH_MAX_CHARS ? (
+                      <b key={i}>{i + 1} !</b>
+                    ) : (
+                      <span key={i}>{i + 1}</span>
+                    ),
+                  )}
+                </div>
+                <textarea
+                  id="batch-lines"
+                  className={styles.input}
+                  aria-describedby="batch-privacy batch-limit"
+                  aria-invalid={tooLong || undefined}
+                  name="lines"
+                  rows={9}
+                  value={text}
+                  lang={textLang(text)}
+                  onChange={(e) => setText(e.target.value)}
+                  onScroll={(e) => {
+                    if (gutter.current) gutter.current.scrollTop = e.currentTarget.scrollTop;
+                  }}
+                  spellCheck={false}
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  autoComplete="off"
+                />
+              </div>
+              <p id="batch-limit" className={styles.limit}>
+                {t("BATCH_LIMIT")}
+              </p>
+            </div>
             {tooMany && <Notice message="BATCH_TOO_MANY" />}
-            <div className={styles.fileRow}>
+            <div className={styles.actions}>
+              <button
+                type="submit"
+                className={`${styles.primary} ${pending ? styles.wait : ""}`}
+                aria-disabled={pending || undefined}
+                disabled={pending}
+              >
+                {pending ? t("BATCH_RUNNING") : t("BTN_BATCH_RUN")}
+              </button>
+              {pending && (
+                <div className={styles.progress} aria-hidden="true">
+                  <span />
+                </div>
+              )}
               <label className={styles.fileButton}>
                 <input
                   type="file"
@@ -170,24 +254,32 @@ export function BatchClient() {
                   aria-describedby="batch-csv-hint"
                   onChange={onFile}
                 />
+                <Upload />
                 <span>{t("BATCH_OPEN_CSV")}</span>
               </label>
+            </div>
+          </form>
+
+          <aside className={styles.aside}>
+            <div className={styles.asideBlock}>
+              <p className={styles.asideTitle} aria-hidden="true">
+                <Upload />
+                {t("BATCH_OPEN_CSV")}
+              </p>
               <p id="batch-csv-hint" className={styles.small}>
                 {t("BATCH_CSV_HINT")}
               </p>
             </div>
-            <div>
-              <button type="submit" className={styles.primary} disabled={pending}>
-                {pending ? t("BATCH_RUNNING") : t("BTN_BATCH_RUN")}
-              </button>
+            <div className={styles.asideRule}>
+              <p id="batch-privacy" className={styles.privacy}>
+                <Info />
+                {t("PRIVACY")}
+              </p>
             </div>
-          </form>
-        </section>
+          </aside>
+        </div>
 
         <section className={styles.results} aria-live="polite" aria-busy={pending}>
-          {outcome.kind === "busy" && <Notice message="MSG_BUSY" />}
-          {outcome.kind === "tooLong" && <AlertNotice message="BATCH_TOO_LONG" />}
-          {outcome.kind === "failed" && <AlertNotice message="BATCH_FAILED" />}
           {outcome.kind === "done" && <Results response={outcome.response} pending={pending} />}
         </section>
       </div>
@@ -211,97 +303,230 @@ function Results({ response, pending }: { response: BatchResponse; pending: bool
   return (
     <div className={`${styles.resultsInner} ${pending ? styles.pending : ""}`}>
       {degraded && <Notice message="MSG_DEGRADED" />}
-      <div className={styles.summaryRow}>
-        <p className={styles.summary}>
-          {t("BATCH_SUMMARY_OK")} <span className={styles.count}>{response.n_ok}</span>
-          {" · "}
-          {t("BATCH_SUMMARY_CHECK")} <span className={styles.count}>{response.n_check}</span>
+      <div className={styles.summaryBar}>
+        <p className={styles.summary} role="status">
+          <span className={`${styles.sum} ${styles.sumOk}`}>
+            <CheckMark />
+            {t("BATCH_SUMMARY_OK")} <b>{response.n_ok}</b>
+          </span>
+          <span className={`${styles.sum} ${styles.sumCheck}`}>
+            <Caution />
+            {t("BATCH_SUMMARY_CHECK")} <b>{response.n_check}</b>
+          </span>
         </p>
-        <button type="button" className={styles.secondary} onClick={() => downloadCsv(rows, DOWNLOAD_NAME)}>
+        <button type="button" className={styles.download} onClick={() => downloadCsv(rows, DOWNLOAD_NAME)}>
+          <Download />
           {t("BTN_BATCH_DOWNLOAD")}
         </button>
       </div>
-      <div className={styles.tableWrap} role="region" aria-label={t("BATCH_TITLE")} tabIndex={0}>
+
+      <div className={styles.tableWrap}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th scope="col">{t("BATCH_COL_LINE")}</th>
-              <th scope="col">{t("BATCH_COL_TEXT")}</th>
-              <th scope="col">{t("BATCH_COL_FAMILY")}</th>
-              <th scope="col">{t("BATCH_COL_OCCUPATION")}</th>
-              <th scope="col">{t("BATCH_COL_STATUS")}</th>
+              <th scope="col" className={styles.colLine}>
+                {t("BATCH_COL_LINE")}
+              </th>
+              <th scope="col" className={styles.colText}>
+                {t("BATCH_COL_TEXT")}
+              </th>
+              <th scope="col" className={styles.colFamily}>
+                {t("BATCH_COL_FAMILY")}
+              </th>
+              <th scope="col" className={styles.colOccupation}>
+                {t("BATCH_COL_OCCUPATION")}
+              </th>
+              <th scope="col" className={styles.colStatus}>
+                {t("BATCH_COL_STATUS")}
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <Row key={row.line} row={row} />
+              <TableRow key={row.line} row={row} />
             ))}
           </tbody>
         </table>
       </div>
-      {sources.map(([batchSource, source]) => (
-        <SourceLine key={batchSource} source={source} />
-      ))}
+
+      <ol className={styles.cards}>
+        {rows.map((row) => (
+          <RowCard key={row.line} row={row} />
+        ))}
+      </ol>
+
+      <div className={styles.sources}>
+        <p className={styles.small}>{t("SRC_LINE")}</p>
+        {sources.map(([batchSource, source]) => (
+          <SourceLine key={batchSource} source={source} />
+        ))}
+      </div>
     </div>
   );
 }
 
-function FamilyLine({ family }: { family: FamilyResult }) {
+function StatusPill({ status }: { status: BatchStatus }) {
+  const { t } = useI18n();
+  const check = needsCheck(status);
+  const tone = check ? styles.stCheck : status === "skipped" ? styles.stSkipped : styles.stOk;
   return (
-    <span className={styles.pair}>
-      <FamilyCode code={family.family_code} />{" "}
+    <span className={`${styles.status} ${tone}`}>
+      {check ? <Caution /> : status === "skipped" ? <Dash /> : <CheckMark />}
+      {t(STATUS_KEY[status])}
+    </span>
+  );
+}
+
+function UserText({ text }: { text: string }) {
+  return (
+    <span className={styles.userText} lang={textLang(text)} dir="auto">
+      {text}
+    </span>
+  );
+}
+
+function FamilyValue({ family }: { family: FamilyResult }) {
+  return (
+    <div className={styles.value}>
+      <FamilyCode code={family.family_code} />
       <span className={styles.official} lang="en">
         {family.family_title}
+      </span>
+    </div>
+  );
+}
+
+/** The next two families on a row that needs checking, numbered 2 and 3. */
+function NextFamilies({ families }: { families: FamilyResult[] }) {
+  if (families.length === 0) return null;
+  return (
+    <ol className={styles.next}>
+      {families.map((family, i) => (
+        <li key={family.family_code}>
+          <span className={styles.nextRank} aria-hidden="true">
+            {i + 2}
+          </span>
+          <span className={styles.nextBody}>
+            <FamilyCode code={family.family_code} />{" "}
+            <span className={styles.official} lang="en">
+              {family.family_title}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** e-Shram job role as listed for this code; screen readers hear "On the e-Shram list as <role>". */
+function EshramTag({ hit }: { hit: OccupationHit }) {
+  const { t } = useI18n();
+  if (!hit.eshram) return null;
+  return (
+    <span className={styles.eshram}>
+      <span className={styles.eshramLabel} aria-hidden="true">
+        {t("TAG_ESHRAM")}
+      </span>
+      <span className="visually-hidden">{t("TAG_ESHRAM_SR")} </span>
+      <span className={styles.eshramRole} lang="en">
+        {hit.eshram.job_role}
       </span>
     </span>
   );
 }
 
-function Row({ row }: { row: BatchRow }) {
+function OccupationValue({ hit }: { hit: OccupationHit }) {
+  return (
+    <div className={styles.value}>
+      <OccupationCode code={hit.code} />
+      <span className={styles.official} lang="en">
+        {hit.title}
+      </span>
+      <EshramTag hit={hit} />
+    </div>
+  );
+}
+
+function Empty() {
+  return (
+    <span className={styles.empty} aria-hidden="true">
+      —
+    </span>
+  );
+}
+
+function rowTone(status: BatchStatus): string {
+  if (needsCheck(status)) return styles.check;
+  return status === "skipped" ? styles.skipped : "";
+}
+
+function TableRow({ row }: { row: BatchRow }) {
   const { t } = useI18n();
   const check = needsCheck(row.status);
   const [first, ...others] = row.families;
   const occupation = first?.occupations[0];
-  const rowClass = check ? styles.check : row.status === "skipped" ? styles.skipped : "";
 
   return (
-    <tr className={rowClass}>
+    <tr className={rowTone(row.status)}>
       <td className={styles.lineCell}>{row.line}</td>
-      <td className={styles.textCell}>
-        <span className={styles.userText} lang={textLang(row.text)}>
-          {row.text}
-        </span>
-        {row.status !== "skipped" && (
-          <a className={styles.open} href={searchHref(row.text)}>
-            {t("BATCH_OPEN_ROW")}
-          </a>
-        )}
-      </td>
+      <td>{row.status === "skipped" ? <Empty /> : <UserText text={row.text} />}</td>
       <td>
-        {first && <FamilyLine family={first} />}
-        {check && others.length > 0 && (
-          <ol className={styles.others} start={2}>
-            {others.map((family) => (
-              <li key={family.family_code}>
-                <FamilyLine family={family} />
-              </li>
-            ))}
-          </ol>
-        )}
+        {first ? <FamilyValue family={first} /> : <Empty />}
+        {check && <NextFamilies families={others} />}
       </td>
+      <td>{occupation ? <OccupationValue hit={occupation} /> : <Empty />}</td>
       <td>
-        {occupation && (
-          <span className={styles.pair}>
-            <OccupationCode code={occupation.code} />{" "}
-            <span className={styles.official} lang="en">
-              {occupation.title}
-            </span>
-          </span>
-        )}
-      </td>
-      <td>
-        <span className={`${styles.status} ${check ? styles.statusCheck : ""}`}>{t(STATUS_KEY[row.status])}</span>
+        <div className={styles.statusCell}>
+          <StatusPill status={row.status} />
+          {row.status !== "skipped" && (
+            <a className={styles.open} href={searchHref(row.text)}>
+              {t("BATCH_OPEN_ROW")}
+            </a>
+          )}
+        </div>
       </td>
     </tr>
+  );
+}
+
+/** Below 720 px each row is a card: line and status, the text, then family and occupation. */
+function RowCard({ row }: { row: BatchRow }) {
+  const { t } = useI18n();
+  const check = needsCheck(row.status);
+  const [first, ...others] = row.families;
+  const occupation = first?.occupations[0];
+
+  return (
+    <li className={`${styles.card} ${rowTone(row.status)}`}>
+      <div className={styles.cardHead}>
+        <span className={styles.cardLine}>
+          {t("BATCH_COL_LINE")} {row.line}
+        </span>
+        <StatusPill status={row.status} />
+      </div>
+      {row.status !== "skipped" && (
+        <>
+          <p className={styles.cardText}>
+            <UserText text={row.text} />
+          </p>
+          {first && (
+            <>
+              <p className={styles.key}>{t("BATCH_COL_FAMILY")}</p>
+              <FamilyValue family={first} />
+              {check && <NextFamilies families={others} />}
+            </>
+          )}
+          {occupation && (
+            <>
+              <p className={styles.key}>{t("BATCH_COL_OCCUPATION")}</p>
+              <OccupationValue hit={occupation} />
+            </>
+          )}
+          <a className={styles.cardOpen} href={searchHref(row.text)}>
+            {t("BATCH_OPEN_ROW")}
+          </a>
+        </>
+      )}
+    </li>
   );
 }

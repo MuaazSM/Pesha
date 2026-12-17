@@ -6,7 +6,7 @@ import { confirm as confirmChoice, occupation as fetchOccupation, related as fet
 import { useI18n } from "@/lib/i18n";
 import type { OccupationHit, OccupationRecord, QualificationPack, RelatedFamily } from "@/lib/types";
 import { FamilyCode, OccupationCode } from "./Code";
-import { CheckIcon, ChevronIcon, CopyIcon } from "./Icons";
+import { CheckIcon, ChevronIcon, ChevronRightIcon, CopyIcon, PrintIcon, WarningIcon } from "./Icons";
 import styles from "./OccupationRow.module.css";
 
 const COPIED_MS = 2000;
@@ -24,15 +24,19 @@ function currentQuery(): string {
   return new URLSearchParams(window.location.search).get("q") ?? "";
 }
 
-/** The values of one pack as published, in the order reference, name, level; a missing level is left out. */
-function packLine(pack: QualificationPack): string {
-  return [pack.qp_nos_reference, pack.qp_nos_name, pack.nsqf_level]
-    .filter((value): value is string => Boolean(value))
-    .join(" · ");
+interface Props {
+  hit: OccupationHit;
+  /** Show related families inside the expanded description (Browse). A family card shows them itself. */
+  showRelated?: boolean;
+  /** Draw Confirm as the primary action (first occupation of the confident first result). */
+  primary?: boolean;
 }
 
-/** One occupation: code, official title, Copy code, Print slip, and (if a description exists) an expand control. */
-export function OccupationRow({ hit }: { hit: OccupationHit }) {
+/**
+ * One occupation: 8-digit code, official title, e-Shram and catch-all tags on their own lines, then Copy code,
+ * Confirm this occupation and Print slip. If a description exists, the title expands it, as published.
+ */
+export function OccupationRow({ hit, showRelated = true, primary = false }: Props) {
   const { t } = useI18n();
   const panelId = useId();
   const [open, setOpen] = useState(false);
@@ -52,10 +56,13 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
     setConfirmed(false);
   }, [hit.code]);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-    if (confirmTimer.current) clearTimeout(confirmTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+      if (confirmTimer.current) clearTimeout(confirmTimer.current);
+    },
+    [],
+  );
 
   async function toggle() {
     const next = !open;
@@ -64,7 +71,7 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
       try {
         const loaded = await fetchOccupation(hit.code);
         setRecord(loaded);
-        void loadRelated(loaded.family_code);
+        if (showRelated) void loadRelated(loaded.family_code);
       } catch {
         setOpen(false);
       }
@@ -108,11 +115,14 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
     </span>
   );
   const expanded = open && record !== null;
+  const eshram = hit.eshram ?? null;
 
   return (
     <li className={`${styles.row} ${expanded ? styles.isOpen : ""}`}>
-      <div className={styles.line}>
-        <OccupationCode code={hit.code} />
+      <div className={styles.grid}>
+        <span className={styles.code}>
+          <OccupationCode code={hit.code} />
+        </span>
         <div className={styles.main}>
           {hit.has_description ? (
             <button
@@ -127,78 +137,135 @@ export function OccupationRow({ hit }: { hit: OccupationHit }) {
               <ChevronIcon className={styles.chevron} />
             </button>
           ) : (
-            <span className={styles.static}>{title}</span>
+            <p className={styles.static}>{title}</p>
           )}
-          {hit.is_catchall && <span className={styles.tag}>{t("TAG_CATCHALL")}</span>}
-        </div>
-        <button type="button" className={styles.copy} onClick={copy}>
-          {copied ? <CheckIcon /> : <CopyIcon />}
-          <span>{copied ? t("COPIED") : t("BTN_COPY")}</span>
-        </button>
-        {hasQuery && (
-          <button type="button" className={styles.confirm} onClick={confirm} disabled={confirmed}>
-            {confirmed && <CheckIcon />}
-            <span>{confirmed ? t("CONFIRMED") : t("BTN_CONFIRM")}</span>
-          </button>
-        )}
-        <a
-          href={slip}
-          target="_blank"
-          rel="noopener"
-          className={styles.slip}
-          onClick={(event) => {
-            event.currentTarget.href = slipHref(hit.code, currentQuery());
-          }}
-        >
-          {t("BTN_SLIP")}
-        </a>
-      </div>
-      <span className="visually-hidden" aria-live="polite">
-        {copied ? t("COPIED") : confirmed ? t("CONFIRMED") : ""}
-      </span>
-      {hit.has_description && (
-        <div id={panelId} className={styles.panel} data-open={expanded} hidden={!expanded}>
-          <div className={styles.panelInner}>
-            {record && (
-              <>
-                <p className={styles.description} lang="en">
-                  {record.description}
-                </p>
-                <p className={styles.source}>{t("SRC_LINE")}</p>
-                {record.qp.length > 0 && (
-                  <section className={styles.packs}>
-                    <h4 className={styles.packsHead}>{t("QP_HEAD")}</h4>
-                    <p className={styles.sectionNote}>{t("QP_NOTE")}</p>
-                    <ul className={styles.packList}>
-                      {record.qp.map((pack, index) => (
-                        <li key={index} lang="en">
-                          {packLine(pack)}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-                {relatedFamilies.length > 0 && (
-                  <section className={styles.related}>
-                    <h4 className={styles.packsHead}>{t("RELATED_HEAD")}</h4>
-                    <p className={styles.sectionNote}>{t("RELATED_NOTE")}</p>
-                    <ul className={styles.relatedList}>
-                      {relatedFamilies.map((family) => (
-                        <li key={family.family_code}>
-                          <Link href={`/browse/?family=${encodeURIComponent(family.family_code)}`} className={styles.relatedLink}>
-                            <FamilyCode code={family.family_code} />
-                            <span lang="en">{family.family_title}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-              </>
+
+          {eshram && (
+            <p className={styles.tagLine}>
+              <span className={styles.es} aria-hidden="true">
+                <span className={styles.esLabel}>{t("TAG_ESHRAM")}</span>
+                <span className={styles.esName} lang="en">
+                  {eshram.job_role}
+                </span>
+              </span>
+              <span className="visually-hidden">
+                {t("TAG_ESHRAM_SR")} <span lang="en">{eshram.job_role}</span>
+              </span>
+            </p>
+          )}
+          {hit.is_catchall && (
+            <p className={styles.tagLine}>
+              <span className={styles.tag}>
+                <WarningIcon size={18} className={styles.tagIcon} />
+                <span>{t("TAG_CATCHALL")}</span>
+              </span>
+            </p>
+          )}
+
+          <div className={`${styles.actions} ${confirmed ? styles.actionsDone : ""}`}>
+            <button type="button" className={`${styles.btn} ${styles.sec}`} onClick={copy}>
+              {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
+              <span>{copied ? t("COPIED") : t("BTN_COPY")}</span>
+            </button>
+            {hasQuery && !confirmed && (
+              <button
+                type="button"
+                className={`${styles.btn} ${primary ? styles.pri : styles.sec}`}
+                onClick={confirm}
+              >
+                <span>{t("BTN_CONFIRM")}</span>
+              </button>
             )}
+            <div className={styles.slipGroup}>
+              {confirmed && (
+                <span className={styles.done}>
+                  <CheckIcon size={18} />
+                  <span>{t("CONFIRMED")}</span>
+                </span>
+              )}
+              <a
+                href={slip}
+                target="_blank"
+                rel="noopener"
+                className={`${styles.btn} ${styles.quiet}`}
+                onClick={(event) => {
+                  event.currentTarget.href = slipHref(hit.code, currentQuery());
+                }}
+              >
+                <PrintIcon size={18} />
+                <span>{t("BTN_SLIP")}</span>
+              </a>
+            </div>
           </div>
+
+          <span className="visually-hidden" aria-live="polite">
+            {copied ? t("COPIED") : confirmed ? t("CONFIRMED") : ""}
+          </span>
+
+          {hit.has_description && (
+            <div id={panelId} className={styles.panel} hidden={!expanded}>
+              {record && (
+                <>
+                  <p className={styles.description} lang="en">
+                    {record.description}
+                  </p>
+                  {record.qp.length > 0 && <PackList packs={record.qp} />}
+                  {showRelated && relatedFamilies.length > 0 && <RelatedList families={relatedFamilies} />}
+                  <p className={styles.source}>{t("SRC_LINE")}</p>
+                </>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </li>
+  );
+}
+
+/** The values of one pack after its reference, as published: name, then level; a missing level is left out. */
+function packText(pack: QualificationPack): string {
+  return [pack.qp_nos_name, pack.nsqf_level].filter((value): value is string => Boolean(value)).join(" · ");
+}
+
+/** Qualification packs (NSQF) of one occupation, as published. */
+export function PackList({ packs }: { packs: QualificationPack[] }) {
+  const { t } = useI18n();
+  return (
+    <section className={styles.block}>
+      <h4 className={styles.label}>{t("QP_HEAD")}</h4>
+      <p className={styles.note}>{t("QP_NOTE")}</p>
+      <ul className={styles.packList}>
+        {packs.map((pack, index) => (
+          <li key={index} className={styles.pack} lang="en">
+            {pack.qp_nos_reference && <span className={styles.packRef}>{pack.qp_nos_reference}</span>}
+            <span className={styles.packName}>{packText(pack)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Related occupation families, nearest first; each opens the family in Browse. */
+export function RelatedList({ families }: { families: RelatedFamily[] }) {
+  const { t } = useI18n();
+  return (
+    <section className={styles.block}>
+      <h4 className={styles.label}>{t("RELATED_HEAD")}</h4>
+      <p className={styles.note}>{t("RELATED_NOTE")}</p>
+      <ul className={styles.relatedList}>
+        {families.map((family) => (
+          <li key={family.family_code}>
+            <Link href={`/browse/?family=${encodeURIComponent(family.family_code)}`} className={styles.relatedLink}>
+              <FamilyCode code={family.family_code} />
+              <span className={styles.relatedTitle} lang="en">
+                {family.family_title}
+              </span>
+              <ChevronRightIcon size={18} className={styles.relatedChevron} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

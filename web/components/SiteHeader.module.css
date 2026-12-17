@@ -1,59 +1,144 @@
+/* Header. 1200 px and up: wordmark · links · EN | हिं on one 80 px row.
+   768–1199: links on a second row. Below 768: links become a 2 × 2 grid of 48 px cells, edge to edge. */
 .header {
-  border-bottom: var(--border);
+  border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
 
 .inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand lang"
+    "nav nav";
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-4);
-  padding-top: var(--s-4);
-  padding-bottom: var(--s-4);
+  column-gap: var(--s-4);
+}
+
+.brand {
+  grid-area: brand;
+  min-width: 0;
+  padding: var(--s-3) 0;
+}
+
+.lang {
+  grid-area: lang;
+  justify-self: end;
 }
 
 .nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--s-5);
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  font-weight: 500;
-}
-
-.nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch);
+  grid-area: nav;
+  min-width: 0;
 }
 
 .pages {
   display: flex;
   flex-wrap: wrap;
+  gap: 2px;
+}
+
+.pages li {
+  display: flex;
+  min-width: 0;
+}
+
+.pages a {
+  display: inline-flex;
   align-items: center;
-  gap: 0 var(--s-5);
+  min-height: var(--touch);
+  padding: 0 14px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ez);
+}
+
+.pages a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
 .pages a[aria-current="page"] {
-  color: var(--indigo-900);
+  color: var(--ink);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--marigold-500);
+  box-shadow: inset 0 -2px 0 var(--ink);
+  text-decoration: none;
 }
 
-@media (max-width: 719px) {
-  .nav,
+.pages a:lang(hi) {
+  line-height: 1.5;
+}
+
+/* 768–1199: links on their own row, aligned with the wordmark. */
+@media (min-width: 768px) and (max-width: 1199px) {
   .pages {
-    gap: 0 var(--s-4);
+    margin-left: -14px;
+    padding-bottom: var(--s-1);
   }
 }
 
-/* Devanagari type scale (design tokens, Devanagari column) */
-.nav:lang(hi) {
-  font-size: var(--deva-small-size);
-  line-height: var(--deva-small-lh);
+/* 1200 and up: one row. */
+@media (min-width: 1200px) {
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav lang";
+    column-gap: var(--s-6);
+    min-height: 80px;
+  }
+
+  .pages {
+    justify-content: flex-end;
+  }
+}
+
+/* Below 768: 2 × 2 grid of links, full bleed. */
+@media (max-width: 767px) {
+  .inner {
+    align-items: start;
+  }
+
+  .brand {
+    padding: var(--s-4) 0 var(--s-3);
+  }
+
+  .lang {
+    padding-top: var(--s-2);
+  }
+
+  .nav {
+    margin: 0 calc(-1 * var(--side));
+    border-top: 1px solid var(--rule);
+  }
+
+  .pages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .pages li {
+    display: block;
+  }
+
+  .pages a {
+    display: flex;
+    min-height: 48px;
+    height: 100%;
+    padding: 6px var(--side);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pages li:nth-child(odd) a {
+    border-right: 1px solid var(--rule);
+  }
+
+  .pages li:nth-last-child(-n + 2) a {
+    border-bottom: 0;
+  }
+
+  .pages a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
 }
