@@ -71,3 +71,16 @@
     margin: 4px 0 0;
   }
 }
+
+.stack {
+  row-gap: 2px;
+}
+
+.stack .descriptor {
+  flex-basis: 100%;
+  border-left: 0;
+  padding-left: 0;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}

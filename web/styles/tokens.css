@@ -3,25 +3,25 @@
    are the source; the older long names stay as aliases so every component keeps working. */
 :root {
   /* Colour: grounds */
-  --paper: #f2f1f6; /* page ground */
-  --paper2: #e9e7f2; /* bands, table heads, card footers */
+  --paper: #f7faf8; /* page ground */
+  --paper2: #e6f6ec; /* bands, table heads, card footers */
   --card: #ffffff; /* cards, inputs */
 
   /* Colour: ink and text (contrast on --paper) */
-  --ink: #1d1a4f; /* primary, headings, family codes: 13.5:1 */
-  --ink2: #3a2f86; /* link hover */
-  --text: #1a1c33; /* body: 14.9:1 */
-  --muted: #555873; /* meta, code suffixes: 6.3:1 */
-  --placeholder: #686d7e; /* 5.1:1 on card */
+  --ink: #14663a; /* primary, headings, family codes: 13.5:1 */
+  --ink2: #0e4f2c; /* link hover */
+  --text: #1d2421; /* body: 14.9:1 */
+  --muted: #4f5a54; /* meta, code suffixes: 6.3:1 */
+  --placeholder: #66706b; /* 5.1:1 on card */
 
   /* Colour: lines */
-  --rule: #dcd9e8; /* hairlines, decorative only */
-  --line: #8a86a3; /* control borders: 3.4:1, non-text */
-  --bar-placeholder: #e4e1ee;
+  --rule: #dbe7df; /* hairlines, decorative only */
+  --line: #86978d; /* control borders: 3.4:1, non-text */
+  --bar-placeholder: #e2ece5;
 
   /* Colour: accent. Focus ring and the confident first result only. Never text. */
-  --mari: #e64980;
-  --mari-t: #fde4ee;
+  --mari: #f07b20;
+  --mari-t: #fdeedf;
 
   /* Colour: caution (low, busy, unmeasured script, "check") */
   --amb: #7a4d00;
@@ -41,7 +41,14 @@
 
   /* Colour: on ink (text on solid ink blocks) */
   --on-ink: #ffffff;
-  --ink-wait: #4b5488;
+  --green: #1a7f45;
+  --mint: #effaf3;
+  --mint2: #e6f6ec;
+  --orange: #f07b20;
+  --orange-d: #c25a0b;
+  --slate-deep: #2f2a45;
+  --head: #16181d;
+  --ink-wait: #5f8a71;
 
   /* Colour aliases kept for existing components */
   --surface: var(--card);
@@ -50,7 +57,7 @@
   --ink-muted: var(--muted);
   --indigo-900: var(--ink);
   --indigo-700: var(--ink2);
-  --indigo-100: #e8e5f7;
+  --indigo-100: #e6f6ec;
   --marigold-500: var(--mari);
   --marigold-800: var(--amb);
   --marigold-100: var(--mari-t);
@@ -139,7 +146,7 @@
   --border: 1px solid var(--rule);
   --border-ctl: 1px solid var(--line);
   --border-ink: 1.5px solid var(--ink);
-  --shadow-best: 0 1px 0 rgba(27, 37, 89, 0.05), 0 18px 40px -28px rgba(27, 37, 89, 0.45);
+  --shadow-best: 0 1px 0 rgba(20, 60, 38, 0.05), 0 18px 40px -28px rgba(20, 60, 38, 0.4);
   --shadow-raise: var(--shadow-best);
 
   /* Focus: 2px ink ring on the control, 3px marigold outside it */

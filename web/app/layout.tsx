@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FAF7F0",
+  themeColor: "#FFFFFF",
 };
 
 const fontVars = [plexSans.variable, plexDevanagari.variable, plexSerif.variable, plexMono.variable].join(" ");
