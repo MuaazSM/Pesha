@@ -5,6 +5,7 @@ import { FamilyCode, OccupationCode } from "@/components/Code";
 import { Notice } from "@/components/Notice";
 import { SourceLine } from "@/components/SourceLine";
 import { ApiError } from "@/lib/api";
+import { BATCH_EXAMPLE_LINES } from "@/lib/examples";
 import {
   BATCH_MAX_CHARS,
   BATCH_MAX_LINES,
@@ -21,7 +22,7 @@ import {
 import { textLang, useI18n } from "@/lib/i18n";
 import { searchHref } from "@/lib/links";
 import { type StringKey } from "@/lib/strings";
-import type { EmbedSource, FamilyResult, OccupationHit } from "@/lib/types";
+import type { EmbedSource, EshramBest, FamilyResult, OccupationHit } from "@/lib/types";
 import { downloadCsv, firstColumn } from "./csv";
 import styles from "./batch.module.css";
 
@@ -178,6 +179,12 @@ export function BatchClient() {
     reader.readAsText(file, "utf-8");
   }
 
+  // Example lines replace the textarea; line numbers then follow the textarea, not an earlier CSV file.
+  function onExample() {
+    setText(BATCH_EXAMPLE_LINES.join("\n"));
+    setCsv(null);
+  }
+
   // The gutter numbers every textarea line (empty ones too) and marks lines over the length limit.
   const allLines = text.split(/\r\n|\r|\n/);
 
@@ -257,6 +264,9 @@ export function BatchClient() {
                 <Upload />
                 <span>{t("BATCH_OPEN_CSV")}</span>
               </label>
+              <button type="button" className={styles.exampleButton} onClick={onExample}>
+                {t("BTN_BATCH_EXAMPLE")}
+              </button>
             </div>
           </form>
 
@@ -335,6 +345,9 @@ function Results({ response, pending }: { response: BatchResponse; pending: bool
               </th>
               <th scope="col" className={styles.colOccupation}>
                 {t("BATCH_COL_OCCUPATION")}
+              </th>
+              <th scope="col" className={styles.colEshram}>
+                {t("BATCH_COL_ESHRAM")}
               </th>
               <th scope="col" className={styles.colStatus}>
                 {t("BATCH_COL_STATUS")}
@@ -419,9 +432,8 @@ function NextFamilies({ families }: { families: FamilyResult[] }) {
 }
 
 /** e-Shram job role as listed for this code; screen readers hear "On the e-Shram list as <role>". */
-function EshramTag({ hit }: { hit: OccupationHit }) {
+function EshramTag({ jobRole }: { jobRole: string }) {
   const { t } = useI18n();
-  if (!hit.eshram) return null;
   return (
     <span className={styles.eshram}>
       <span className={styles.eshramLabel} aria-hidden="true">
@@ -429,7 +441,7 @@ function EshramTag({ hit }: { hit: OccupationHit }) {
       </span>
       <span className="visually-hidden">{t("TAG_ESHRAM_SR")} </span>
       <span className={styles.eshramRole} lang="en">
-        {hit.eshram.job_role}
+        {jobRole}
       </span>
     </span>
   );
@@ -442,7 +454,17 @@ function OccupationValue({ hit }: { hit: OccupationHit }) {
       <span className={styles.official} lang="en">
         {hit.title}
       </span>
-      <EshramTag hit={hit} />
+      {hit.eshram && <EshramTag jobRole={hit.eshram.job_role} />}
+    </div>
+  );
+}
+
+/** The top family's closest e-Shram code: the code, then the e-Shram tag with the job role as listed. */
+function EshramValue({ best }: { best: EshramBest }) {
+  return (
+    <div className={styles.value}>
+      <OccupationCode code={best.code} />
+      <EshramTag jobRole={best.job_role} />
     </div>
   );
 }
@@ -475,6 +497,7 @@ function TableRow({ row }: { row: BatchRow }) {
         {check && <NextFamilies families={others} />}
       </td>
       <td>{occupation ? <OccupationValue hit={occupation} /> : <Empty />}</td>
+      <td>{row.eshram_best ? <EshramValue best={row.eshram_best} /> : <Empty />}</td>
       <td>
         <div className={styles.statusCell}>
           <StatusPill status={row.status} />
@@ -489,7 +512,7 @@ function TableRow({ row }: { row: BatchRow }) {
   );
 }
 
-/** Below 720 px each row is a card: line and status, the text, then family and occupation. */
+/** Below 720 px each row is a card: line and status, the text, then family, occupation and e-Shram code. */
 function RowCard({ row }: { row: BatchRow }) {
   const { t } = useI18n();
   const check = needsCheck(row.status);
@@ -522,6 +545,8 @@ function RowCard({ row }: { row: BatchRow }) {
               <OccupationValue hit={occupation} />
             </>
           )}
+          <p className={styles.key}>{t("BATCH_COL_ESHRAM")}</p>
+          {row.eshram_best ? <EshramValue best={row.eshram_best} /> : <Empty />}
           <a className={styles.cardOpen} href={searchHref(row.text)}>
             {t("BATCH_OPEN_ROW")}
           </a>

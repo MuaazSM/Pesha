@@ -49,3 +49,16 @@ export const LANGUAGE_EXAMPLES: { key: string; lang: string; native: string | nu
   { key: "LANG_ML", lang: "ml", native: "മലയാളം", query: S2_QUERIES["s2-ml-3"] },
   { key: "LANG_PA", lang: "pa", native: "ਪੰਜਾਬੀ", query: S2_QUERIES["s2-pa-7"] },
 ];
+
+/** Batch page "Try with example lines": seven prepared examples in five scripts, with one empty line in the middle so
+ *  the "skipped (empty)" status shows. Built only from the constants above, so every line is in the query cache. */
+export const BATCH_EXAMPLE_LINES: readonly string[] = [
+  GATE_QUERIES[7],
+  GATE_QUERIES[17],
+  S2_QUERIES["s2-ta-4"],
+  S2_QUERIES["s2-bn-1"],
+  "",
+  S2_QUERIES["s2-ur-2"],
+  GATE_QUERIES[29],
+  GATE_QUERIES[8],
+];

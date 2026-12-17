@@ -125,6 +125,7 @@
 
 .primary,
 .fileButton,
+.exampleButton,
 .download,
 .cardOpen {
   display: inline-flex;
@@ -163,12 +164,14 @@
 }
 
 .fileButton,
+.exampleButton,
 .cardOpen {
   background: var(--card);
   color: var(--ink);
 }
 
 .fileButton:hover,
+.exampleButton:hover,
 .cardOpen:hover {
   background: var(--paper2);
   color: var(--ink);
@@ -504,19 +507,23 @@
 }
 
 .colLine {
-  width: 7%;
+  width: 6%;
 }
 
 .colText {
-  width: 25%;
+  width: 20%;
 }
 
 .colFamily {
-  width: 25%;
+  width: 21%;
 }
 
 .colOccupation {
-  width: 26%;
+  width: 21%;
+}
+
+.colEshram {
+  width: 15%;
 }
 
 .colStatus {
@@ -778,6 +785,7 @@
 
   .primary,
   .fileButton,
+  .exampleButton,
   .download,
   .cardOpen,
   .resultsInner {
