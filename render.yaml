@@ -1,0 +1,30 @@
+# Render Blueprint for Pesha: one Docker web service that serves the API and the static site.
+# Spec: https://render.com/docs/blueprint-spec
+# Secrets use `sync: false`: Render asks for them in the dashboard when the Blueprint is first applied.
+# Real values never go in this file.
+services:
+  - type: web
+    runtime: docker
+    name: pesha
+    region: singapore          # fixed at creation; cannot be changed later
+    plan: free                 # free sleeps after 15 idle minutes; 0.5c-512mb ($7/month) never sleeps
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health   # never calls the Param 2 API and is not rate-limited
+    autoDeployTrigger: commit      # redeploy on every push to the branch below (replaces the old autoDeploy)
+    branch: main
+    envVars:
+      - key: PARAM2_API_BASE
+        sync: false
+      - key: PARAM2_API_KEY
+        sync: false
+      - key: PARAM2_API_MODEL
+        sync: false
+      - key: PARAM2_API_AUTH_HEADER   # optional; leave empty unless the API needs a non-default header
+        sync: false
+      - key: EMBED_BACKEND
+        value: api
+      - key: TRUST_PROXY
+        value: "1"
+      - key: VAR_DIR
+        value: /tmp/pesha
