@@ -4,7 +4,7 @@
 
 **Live demo:** https://pesha-taupe.vercel.app/ (search, worker page with slip and jobs, browse, batch). The problem:
 workers describe their work in their own words and language, but registrations need one of 3,437 official NCO-2015
-occupations, published in English only. Keyword lookup works only when the worker's words happen to match that title.
+occupations, published in formal English. Keyword lookup works only when the worker's words happen to match that title.
 
 **Headline result (E3):** on 43 descriptions of real people's work in 12 languages, the right occupation family is in
 the top five for 83.7% (36/43); keyword search finds 0. Keyword search scores zero here because the official text is
