@@ -464,7 +464,7 @@
   align-items: center;
   padding: 4px 10px;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Table (720 px and wider) */
@@ -515,19 +515,19 @@
 }
 
 .colFamily {
-  width: 21%;
+  width: 19%;
 }
 
 .colOccupation {
-  width: 21%;
+  width: 19%;
 }
 
 .colEshram {
-  width: 15%;
+  width: 18%;
 }
 
 .colStatus {
-  width: 17%;
+  width: 16%;
 }
 
 .lineCell {
