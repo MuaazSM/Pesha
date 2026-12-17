@@ -291,7 +291,7 @@ keyword search only. No model was used."
 not hosted latency; the median query time on a deployed server is not measured.
 
 <!-- LIVE:START -->
-Live check against `localhost:7860`: median 10 ms, p90 10 ms over 6 example queries (total time per request).
+Live check against `localhost:7860`: median 8 ms, p90 8 ms over 6 example queries (total time per request).
 <!-- LIVE:END -->
 
 ## 6. Run it
