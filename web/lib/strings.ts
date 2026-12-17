@@ -147,6 +147,10 @@ export const STRINGS = {
   JOBS_SEEN: { en: "Seen on", hi: "देखी गईं" },
   JOBS_OPEN: { en: "Open on NCS", hi: "NCS पर खोलें" },
   JOBS_ALL: { en: "See all jobs on the National Career Service", hi: "नेशनल करियर सर्विस पर सभी नौकरियाँ देखें" },
+  SCHEMES_HEAD: { en: "Government schemes that name this kind of work", hi: "सरकारी योजनाएँ जिनमें इस तरह के काम का नाम है" },
+  SCHEMES_NOTE: { en: "Each scheme's own page names this work. Check who can apply on the official site; this tool does not decide eligibility.", hi: "हर योजना के अपने पेज पर इस काम का नाम है। कौन आवेदन कर सकता है, यह आधिकारिक साइट पर देखें; यह टूल पात्रता तय नहीं करता।" },
+  SCHEMES_NAMES: { en: "Named on the scheme's page as", hi: "योजना के पेज पर इस नाम से" },
+  SCHEMES_OPEN: { en: "Official site", hi: "आधिकारिक साइट" },
   LP_WORKER_LINK: { en: "Are you a worker? Find your own code", hi: "क्या आप कामगार हैं? अपना कोड खुद खोजिए" },
 
 } as const;

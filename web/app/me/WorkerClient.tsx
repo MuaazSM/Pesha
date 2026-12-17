@@ -5,6 +5,7 @@ import { Chips } from "@/components/Chips";
 import { OccupationCode } from "@/components/Code";
 import { InfoIcon, SearchIcon } from "@/components/Icons";
 import { Jobs } from "@/components/Jobs";
+import { Schemes } from "@/components/Schemes";
 import { Notice } from "@/components/Notice";
 import { ApiError, search } from "@/lib/api";
 import { LANDING_CHIPS } from "@/lib/examples";
@@ -39,6 +40,16 @@ export function WorkerClient() {
     }
     if (stored !== "en" && stored !== "hi") setLang("hi");
   }, [setLang]);
+
+  // A link such as /me/?q=darzi opens with that text searched.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (q) {
+      setText(q);
+      run(q);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function run(query: string) {
     const q = query.trim().slice(0, MAX_CHARS);
@@ -140,6 +151,7 @@ function Answer({ response, asked }: { response: SearchResponse; asked: string }
           <WorkerCard key={hit.code} hit={hit} family={first} asked={asked} />
         ))}
       </ul>
+      <Schemes familyCode={first.family_code} />
       <Jobs familyCode={first.family_code} />
       {others.length > 0 && (
         <details className={styles.other}>

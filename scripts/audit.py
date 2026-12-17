@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SELF = "scripts/audit.py"
@@ -185,6 +186,9 @@ def allowed_external(attr: str, url: str) -> bool:
         return False
     if url == NCS_JOBS or url.startswith(NCS_JOBS + "/"):
         return True  # links to job posts on the National Career Service portal
+    host = urlparse(url).hostname or ""
+    if url.startswith("https://") and (host.endswith((".gov.in", ".nic.in")) or host == "maandhan.in"):
+        return True  # links to official scheme pages
     return url == REPO_URL or url.startswith((REPO_URL + "#", REPO_URL + "/", REPO_URL + "?"))
 
 

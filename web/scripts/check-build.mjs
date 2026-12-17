@@ -12,6 +12,15 @@ const OUT = join(WEB, "out");
 const ALLOWED_EXTERNAL_HREFS = new Set(["https://github.com/MuaazSM/Pesha", "https://github.com/MuaazSM/Pesha#readme"]);
 // Links (never loads) to job posts on the government's National Career Service portal, shown with each family.
 const NCS_JOBS = "https://ncs.gov.in/job-listing";
+// Links (never loads) to official scheme pages: https on a .gov.in or .nic.in host, or maandhan.in.
+const isOfficialSite = (url) => {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && (/\.(gov|nic)\.in$/.test(u.hostname) || u.hostname === "maandhan.in");
+  } catch {
+    return false;
+  }
+};
 const TEXT_EXTENSIONS = new Set([".html", ".js", ".css", ".txt", ".json", ".svg", ".xml", ".webmanifest", ".map"]);
 const SKIP_DIRS = new Set(["node_modules", ".next", "out", "scripts", "public"]);
 
@@ -105,7 +114,7 @@ test("the built search page switches off spell-checking", () => {
   assert.match(batch, /spellcheck="false"/i, "batch page: spellcheck=\"false\" missing");
 });
 
-test("no file in out/ points to another host, except the README, repository and NCS job links", () => {
+test("no file in out/ points to another host, except the README, repository, NCS job and official scheme links", () => {
   const files = walk(OUT, (p) => TEXT_EXTENSIONS.has(extname(p)));
   assert.ok(files.length > 0, "out/ has no text files");
   const problems = [];
@@ -113,6 +122,7 @@ test("no file in out/ points to another host, except the README, repository and 
     for (const ref of externalReferences(read(file))) {
       if (ref.kind === "href" && ALLOWED_EXTERNAL_HREFS.has(ref.url)) continue;
       if (ref.kind === "href" && (ref.url === NCS_JOBS || ref.url.startsWith(`${NCS_JOBS}/`))) continue;
+      if (ref.kind === "href" && isOfficialSite(ref.url)) continue;
       problems.push(`${relative(OUT, file)}: ${ref.kind} ${ref.url}`);
     }
   }

@@ -1,0 +1,325 @@
+{
+ "schemes": [
+  {
+   "for_whom": "An artisan or craftsperson working with hands and tools and engaged in one of the 18 family-based traditional trades mentioned in the scheme, in unorganized sector on self-employment basis",
+   "id": "pm_vishwakarma",
+   "name": "PM Vishwakarma",
+   "source_url": "https://pmvishwakarma.gov.in/",
+   "trades": [
+    {
+     "family_codes": [
+      "7115"
+     ],
+     "trade": "Carpenter (Suthar)",
+     "trade_hi": "कारपेंटर (सुथार)"
+    },
+    {
+     "family_codes": [],
+     "trade": "Boat Maker",
+     "trade_hi": "नाव निर्माता"
+    },
+    {
+     "family_codes": [],
+     "trade": "Armourer"
+    },
+    {
+     "family_codes": [
+      "7221"
+     ],
+     "trade": "Blacksmith (Lohar)",
+     "trade_hi": "ब्‍लैकस्मिथ (लोहार)"
+    },
+    {
+     "family_codes": [],
+     "trade": "Hammer and Tool Kit Maker",
+     "trade_hi": "हथौड़ा और टूलकिट निर्माता"
+    },
+    {
+     "family_codes": [],
+     "trade": "Locksmith",
+     "trade_hi": "ताला बनाने वाला"
+    },
+    {
+     "family_codes": [
+      "7113"
+     ],
+     "trade": "Sculptor (Moortikar, stone carver)",
+     "trade_hi": "स्‍कल्‍पटर (मूर्तिकार, पत्‍थर तराशने वाला)"
+    },
+    {
+     "family_codes": [],
+     "trade": "Stone Breaker",
+     "trade_hi": "पत्‍थर तोड़ने वाला"
+    },
+    {
+     "family_codes": [
+      "7313"
+     ],
+     "trade": "Goldsmith (Sunar)",
+     "trade_hi": "गोल्‍डस्मिथ (सुनार)"
+    },
+    {
+     "family_codes": [
+      "7314"
+     ],
+     "trade": "Potter (Kumhaar)",
+     "trade_hi": "पॉटर (कुम्‍हार)"
+    },
+    {
+     "family_codes": [
+      "7536"
+     ],
+     "trade": "Cobbler (Charmakar)/ Shoesmith/ Footwear Artisan",
+     "trade_hi": "मोची (चर्मकार)/ जूता बनाने वाला/फुटवियर कारीगर"
+    },
+    {
+     "family_codes": [
+      "7112"
+     ],
+     "trade": "Mason (Raajmistri)",
+     "trade_hi": "मेसन (राजमिस्‍त्री)"
+    },
+    {
+     "family_codes": [
+      "7317"
+     ],
+     "trade": "Basket/ Mat/ Broom Maker/ Coir Weaver",
+     "trade_hi": "टोकरी/चटाई/झाड़ू बनाने वाला/कॅयर बुनकर"
+    },
+    {
+     "family_codes": [],
+     "trade": "Doll & Toy Maker (Traditional)",
+     "trade_hi": "गुडि़‍या और खिलौना निर्माता (पारंपरिक)"
+    },
+    {
+     "family_codes": [
+      "5141"
+     ],
+     "trade": "Barber (Naai)",
+     "trade_hi": "बार्बर (नाई)"
+    },
+    {
+     "family_codes": [],
+     "trade": "Garland Maker (Malakaar)",
+     "trade_hi": "गारलेंड मेकर (मालाकार)"
+    },
+    {
+     "family_codes": [
+      "9121"
+     ],
+     "trade": "Washerman (Dhobi)",
+     "trade_hi": "बाशरमैन (धोबी)"
+    },
+    {
+     "family_codes": [
+      "7531"
+     ],
+     "trade": "Tailor (Darzi)",
+     "trade_hi": "टेलर (दर्जी)"
+    },
+    {
+     "family_codes": [],
+     "trade": "Fishing Net Maker",
+     "trade_hi": "फिशिंग नेट निर्माता"
+    }
+   ],
+   "url": "https://pmvishwakarma.gov.in/"
+  },
+  {
+   "for_whom": "The target beneficiaries of the scheme are street vendors vending in various city-regions.",
+   "id": "pm_svanidhi",
+   "name": "PM Street Vendor’s AtmaNirbhar Nidhi",
+   "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles",
+   "trades": [
+    {
+     "family_codes": [
+      "5212",
+      "9520"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles",
+     "trade": "Street Vendor"
+    },
+    {
+     "family_codes": [
+      "5212",
+      "9520"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles",
+     "trade": "hawker"
+    },
+    {
+     "family_codes": [
+      "5212",
+      "9520"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles",
+     "trade": "peddler"
+    },
+    {
+     "family_codes": [],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles",
+     "trade": "squatter"
+    },
+    {
+     "family_codes": [
+      "5212"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles",
+     "trade": "ready-to-eat street food"
+    },
+    {
+     "family_codes": [
+      "5141"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles",
+     "trade": "barber shops"
+    },
+    {
+     "family_codes": [
+      "7536"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles",
+     "trade": "cobblers"
+    },
+    {
+     "family_codes": [],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles",
+     "trade": "pan shops"
+    },
+    {
+     "family_codes": [
+      "9121"
+     ],
+     "source_url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles",
+     "trade": "laundry services"
+    }
+   ],
+   "url": "https://pmsvanidhi.mohua.gov.in/"
+  },
+  {
+   "for_whom": "The intended beneficiaries under the Pradhan Mantri Matsya Sampada Yojana are:",
+   "id": "pmmsy",
+   "name": "Pradhan Mantri Matsya Sampada Yojana",
+   "source_url": "https://dof.gov.in/static/uploads/2025/08/89f0158000ddb527f339428aef82a676.pdf",
+   "trades": [
+    {
+     "family_codes": [
+      "6222",
+      "6223"
+     ],
+     "trade": "Fishers"
+    },
+    {
+     "family_codes": [
+      "6221"
+     ],
+     "trade": "Fish farmers"
+    },
+    {
+     "family_codes": [],
+     "trade": "Fish workers and Fish vendors"
+    }
+   ],
+   "url": "https://www.dof.gov.in/offerings/schemes-and-services/details/pmmsy-whats-new-ADO4ATMtQWa"
+  },
+  {
+   "for_whom": "Pradhan Mantri Shram Yogi Maandhan is a government scheme meant for old age protection and social security of Unorganized Workers (UW).",
+   "id": "pm_sym",
+   "name": "Pradhan Mantri Shram Yogi Maandhan",
+   "source_url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6",
+   "trades": [
+    {
+     "family_codes": [],
+     "trade": "home based workers"
+    },
+    {
+     "family_codes": [
+      "5212",
+      "9520"
+     ],
+     "trade": "street vendors"
+    },
+    {
+     "family_codes": [],
+     "trade": "mid-day meal workers"
+    },
+    {
+     "family_codes": [],
+     "trade": "head loaders"
+    },
+    {
+     "family_codes": [],
+     "trade": "brick kiln workers"
+    },
+    {
+     "family_codes": [
+      "7536"
+     ],
+     "trade": "cobblers"
+    },
+    {
+     "family_codes": [
+      "9611"
+     ],
+     "trade": "rag pickers"
+    },
+    {
+     "family_codes": [
+      "9111"
+     ],
+     "trade": "domestic workers"
+    },
+    {
+     "family_codes": [
+      "9121"
+     ],
+     "trade": "washer men"
+    },
+    {
+     "family_codes": [
+      "9331"
+     ],
+     "trade": "rickshaw pullers"
+    },
+    {
+     "family_codes": [],
+     "trade": "landless laborers"
+    },
+    {
+     "family_codes": [],
+     "trade": "own account workers"
+    },
+    {
+     "family_codes": [],
+     "trade": "agricultural workers"
+    },
+    {
+     "family_codes": [
+      "9313"
+     ],
+     "trade": "construction workers"
+    },
+    {
+     "family_codes": [
+      "7516"
+     ],
+     "trade": "beedi workers"
+    },
+    {
+     "family_codes": [],
+     "trade": "handloom workers"
+    },
+    {
+     "family_codes": [],
+     "trade": "leather workers"
+    },
+    {
+     "family_codes": [],
+     "trade": "audio- visual workers"
+    }
+   ],
+   "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6"
+  }
+ ],
+ "seen_on": "2026-12-17"
+}

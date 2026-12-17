@@ -102,3 +102,12 @@ def test_jobs_for_the_first_family_are_listed_with_their_ncs_links():
     assert "TAILOR - DESIGNER (DHARMIK VASTAR BHANDAR, panipat) https://ncs.gov.in/job-listing/applying?id=3109344" in text
     assert STRINGS["JOBS_NOTE"]["hi"] in text
     assert STRINGS["JOBS_HEAD"]["en"] not in bot.format_reply(STRINGS, response, "http://h", {})
+
+
+def test_schemes_that_name_the_work_are_listed():
+    response = {"state": "ok", "notice": None, "banners": [],
+                "results": [family("7531", "Tailors", [hit("7531.0100", "Tailor, General")])]}
+    schemes = {"schemes": {"pmv": {"name": "PM Vishwakarma", "url": "https://pmvishwakarma.gov.in/", "for_whom": ""}},
+               "families": {"7531": [{"scheme": "pmv", "trade": "Tailor (Darzi)"}]}}
+    text = bot.format_reply(STRINGS, response, "http://h", {}, schemes)
+    assert "PM Vishwakarma (Tailor (Darzi)) https://pmvishwakarma.gov.in/" in text

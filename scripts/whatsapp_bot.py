@@ -7,7 +7,8 @@ POST /send/message. Standard library only.
 
 Every word the bot sends is either a fixed string read from web/lib/strings.ts (English and Hindi, side by side),
 an official NCO-2015 code and title, an e-Shram job role as published, or a job post exactly as the National
-Career Service portal showed it (data/processed/jobs_ncs.csv). Nothing is generated.
+Career Service portal showed it (data/processed/jobs_ncs.csv), or a scheme's official name, link and the trade its
+own page names (web/public/schemes.json). Nothing is generated.
 
 Environment:
   PESHA_URL            the Pesha service, default http://localhost:7860
@@ -44,6 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STRINGS_TS = ROOT / "web" / "lib" / "strings.ts"
 JOBS_CSV = ROOT / "data" / "processed" / "jobs_ncs.csv"
 JOBS_SHOWN = 2
+SCHEMES_JSON = ROOT / "web" / "public" / "schemes.json"
 
 MAX_CHARS = 500
 FIRST_FAMILY_SHOWN = 3
@@ -75,6 +77,13 @@ def load_jobs(path: Path = JOBS_CSV) -> dict[str, list[dict[str, str]]]:
             for row in csv.DictReader(fh):
                 jobs.setdefault(row["family_code"], []).append(row)
     return jobs
+
+
+def load_schemes(path: Path = SCHEMES_JSON) -> dict[str, Any]:
+    """Schemes by family (pipeline/build_schemes.py); empty when the file is missing."""
+    if not path.is_file():
+        return {"schemes": {}, "families": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 # ---------- Incoming messages ----------
@@ -112,7 +121,7 @@ def slip_link(public_url: str, code: str) -> str:
 
 
 def format_reply(strings: dict[str, dict[str, str]], response: dict[str, Any], public_url: str,
-                 jobs: dict[str, list[dict[str, str]]] | None = None) -> str:
+                 jobs: dict[str, list[dict[str, str]]] | None = None, schemes: dict[str, Any] | None = None) -> str:
     """The answer for one search: fixed strings, codes, official titles and e-Shram roles only."""
     state = response.get("state")
     results = response.get("results") or []
@@ -136,6 +145,17 @@ def format_reply(strings: dict[str, dict[str, str]], response: dict[str, Any], p
         if eshram:
             lines.append(f"   {strings['TAG_ESHRAM']['hi']} / {strings['TAG_ESHRAM']['en']}: {eshram['job_role']}")
         lines.append(f"   {slip_link(public_url, hit['code'])}")
+        lines.append("")
+
+    named = (schemes or {}).get("families", {}).get(first["family_code"], [])
+    if named:
+        lines.append(f"*{strings['SCHEMES_HEAD']['hi']}*")
+        lines.append(strings["SCHEMES_HEAD"]["en"])
+        for entry in named:
+            info = schemes["schemes"].get(entry["scheme"])
+            if info:
+                lines.append(f"• {info['name']} ({entry['trade']}) {info['url']}")
+        lines.append(strings["SCHEMES_NOTE"]["hi"])
         lines.append("")
 
     posts = (jobs or {}).get(first["family_code"], [])[:JOBS_SHOWN]
@@ -205,6 +225,7 @@ class Bot:
     def __init__(self) -> None:
         self.strings = load_strings()
         self.jobs = load_jobs()
+        self.schemes = load_schemes()
         self.pesha_url = os.environ.get("PESHA_URL", "http://localhost:7860")
         self.public_url = os.environ.get("PUBLIC_URL", self.pesha_url)
         self.gowa_url = os.environ.get("GOWA_URL", "http://localhost:3010")
@@ -224,7 +245,7 @@ class Bot:
         if text.casefold().strip(" !.?") in GREETINGS:
             return welcome(self.strings)
         try:
-            return format_reply(self.strings, pesha_search(self.pesha_url, text), self.public_url, self.jobs)
+            return format_reply(self.strings, pesha_search(self.pesha_url, text), self.public_url, self.jobs, self.schemes)
         except urllib.error.HTTPError as error:
             return both(self.strings, "MSG_BUSY" if error.code == 429 else "MSG_SEARCH_FAILED")
         except (urllib.error.URLError, TimeoutError, ValueError):

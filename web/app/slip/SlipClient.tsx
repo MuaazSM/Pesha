@@ -9,6 +9,7 @@ import { str } from "@/lib/strings";
 import type { OccupationRecord } from "@/lib/types";
 import { OccupationCode } from "@/components/Code";
 import { Jobs } from "@/components/Jobs";
+import { Schemes } from "@/components/Schemes";
 import styles from "./slip.module.css";
 
 /** Today's date as numbers only (day/month/year), in the en-IN order. */
@@ -112,6 +113,7 @@ export function SlipClient() {
       </article>
       {record && (
         <div className={styles.jobs}>
+          <Schemes familyCode={record.family_code} />
           <Jobs familyCode={record.family_code} limit={5} />
         </div>
       )}

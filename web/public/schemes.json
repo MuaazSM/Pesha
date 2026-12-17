@@ -1,0 +1,201 @@
+{
+ "families": {
+  "5141": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Barber (Naai)"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "barber shops"
+   }
+  ],
+  "5212": [
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "Street Vendor"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "hawker"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "peddler"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "ready-to-eat street food"
+   },
+   {
+    "scheme": "pm_sym",
+    "trade": "street vendors"
+   }
+  ],
+  "6221": [
+   {
+    "scheme": "pmmsy",
+    "trade": "Fish farmers"
+   }
+  ],
+  "6222": [
+   {
+    "scheme": "pmmsy",
+    "trade": "Fishers"
+   }
+  ],
+  "6223": [
+   {
+    "scheme": "pmmsy",
+    "trade": "Fishers"
+   }
+  ],
+  "7112": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Mason (Raajmistri)"
+   }
+  ],
+  "7113": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Sculptor (Moortikar, stone carver)"
+   }
+  ],
+  "7115": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Carpenter (Suthar)"
+   }
+  ],
+  "7221": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Blacksmith (Lohar)"
+   }
+  ],
+  "7313": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Goldsmith (Sunar)"
+   }
+  ],
+  "7314": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Potter (Kumhaar)"
+   }
+  ],
+  "7317": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Basket/ Mat/ Broom Maker/ Coir Weaver"
+   }
+  ],
+  "7516": [
+   {
+    "scheme": "pm_sym",
+    "trade": "beedi workers"
+   }
+  ],
+  "7531": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Tailor (Darzi)"
+   }
+  ],
+  "7536": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Cobbler (Charmakar)/ Shoesmith/ Footwear Artisan"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "cobblers"
+   },
+   {
+    "scheme": "pm_sym",
+    "trade": "cobblers"
+   }
+  ],
+  "9111": [
+   {
+    "scheme": "pm_sym",
+    "trade": "domestic workers"
+   }
+  ],
+  "9121": [
+   {
+    "scheme": "pm_vishwakarma",
+    "trade": "Washerman (Dhobi)"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "laundry services"
+   },
+   {
+    "scheme": "pm_sym",
+    "trade": "washer men"
+   }
+  ],
+  "9313": [
+   {
+    "scheme": "pm_sym",
+    "trade": "construction workers"
+   }
+  ],
+  "9331": [
+   {
+    "scheme": "pm_sym",
+    "trade": "rickshaw pullers"
+   }
+  ],
+  "9520": [
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "Street Vendor"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "hawker"
+   },
+   {
+    "scheme": "pm_svanidhi",
+    "trade": "peddler"
+   },
+   {
+    "scheme": "pm_sym",
+    "trade": "street vendors"
+   }
+  ],
+  "9611": [
+   {
+    "scheme": "pm_sym",
+    "trade": "rag pickers"
+   }
+  ]
+ },
+ "schemes": {
+  "pm_svanidhi": {
+   "for_whom": "The target beneficiaries of the scheme are street vendors vending in various city-regions.",
+   "name": "PM Street Vendor’s AtmaNirbhar Nidhi",
+   "url": "https://pmsvanidhi.mohua.gov.in/"
+  },
+  "pm_sym": {
+   "for_whom": "Pradhan Mantri Shram Yogi Maandhan is a government scheme meant for old age protection and social security of Unorganized Workers (UW).",
+   "name": "Pradhan Mantri Shram Yogi Maandhan",
+   "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6"
+  },
+  "pm_vishwakarma": {
+   "for_whom": "An artisan or craftsperson working with hands and tools and engaged in one of the 18 family-based traditional trades mentioned in the scheme, in unorganized sector on self-employment basis …",
+   "name": "PM Vishwakarma",
+   "url": "https://pmvishwakarma.gov.in/"
+  },
+  "pmmsy": {
+   "for_whom": "",
+   "name": "Pradhan Mantri Matsya Sampada Yojana",
+   "url": "https://www.dof.gov.in/offerings/schemes-and-services/details/pmmsy-whats-new-ADO4ATMtQWa"
+  }
+ },
+ "seen_on": "2026-12-17"
+}

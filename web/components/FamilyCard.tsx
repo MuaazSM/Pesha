@@ -7,6 +7,7 @@ import type { FamilyResult, RelatedFamily } from "@/lib/types";
 import { FamilyCode } from "./Code";
 import { EshramBand } from "./EshramBand";
 import { Jobs } from "./Jobs";
+import { Schemes } from "./Schemes";
 import { CheckIcon, ChevronIcon } from "./Icons";
 import { OccupationRow, RelatedList } from "./OccupationRow";
 import styles from "./FamilyCard.module.css";
@@ -155,6 +156,7 @@ export function FamilyCard({ result, order, compact = false, confident = false }
         )}
         {open && (
           <div className={styles.block}>
+            <Schemes familyCode={result.family_code} />
             <Jobs familyCode={result.family_code} />
           </div>
         )}
