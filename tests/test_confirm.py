@@ -91,3 +91,9 @@ def test_over_limit_is_429(root):
     finally:
         app.dependency_overrides.clear()
         reset_settings()
+
+
+def test_confirmation_goes_to_var_dir_when_set(tmp_path):
+    from app.routes.confirm import confirmed_path
+    assert confirmed_path(tmp_path / "root") == tmp_path / "root" / "var" / "confirmed.jsonl"
+    assert confirmed_path(tmp_path / "root", tmp_path / "w") == tmp_path / "w" / "confirmed.jsonl"

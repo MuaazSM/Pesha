@@ -27,8 +27,8 @@ class ConfirmRequest(BaseModel):
     code: str
 
 
-def confirmed_path(data_root: Path) -> Path:
-    return data_root / "var" / "confirmed.jsonl"
+def confirmed_path(data_root: Path, var_dir: Path | None = None) -> Path:
+    return (var_dir or data_root / "var") / "confirmed.jsonl"
 
 
 def append_confirmation(path: Path, row: dict) -> None:
@@ -48,5 +48,5 @@ def confirm(body: ConfirmRequest, runtime: Runtime = Depends(get_runtime)) -> di
         raise ApiProblem(400, "bad_request", "q is empty")
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     row = {"ts": ts, "q": q, "code": body.code, "script": detect_script(q)}
-    append_confirmation(confirmed_path(runtime.settings.data_root), row)
+    append_confirmation(confirmed_path(runtime.settings.data_root, runtime.settings.var_dir), row)
     return {"ok": True}

@@ -58,6 +58,9 @@ class Settings:
     data_root: Path
     # [search] lexical_eshram: append e-Shram job roles to the BM25 documents (absent from a config means false)
     lexical_eshram: bool = False
+    # VAR_DIR: where run-time files (confirmations) are written; defaults to <data_root>/var. A host with a
+    # read-only project directory (Vercel) sets it to a writable path such as /tmp/pesha.
+    var_dir: Path | None = None
 
     def __repr__(self) -> str:  # never print the key
         return f"Settings(data_root={self.data_root!s}, embed_backend={self.embed_backend!r}, api_key_present={bool(self.api_key)})"
@@ -99,6 +102,7 @@ def _load(data_root: Path) -> Settings:
         service_url=_env("SERVICE_URL", "http://localhost:7860"),
         trust_proxy=_env("TRUST_PROXY").lower() in ("1", "true", "yes"),
         data_root=data_root,
+        var_dir=Path(_env("VAR_DIR")) if _env("VAR_DIR") else None,
     )
 
 
