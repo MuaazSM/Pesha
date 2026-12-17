@@ -484,3 +484,16 @@ model works inside.
 - Accuracy per language on real people's descriptions: E3 has 2 to 5 lines per language, so no language has its own
   number. Accuracy on descriptions sent by workers themselves (rather than written by people who know them): not
   measured.
+
+## 9. Credits
+
+- **Model:** BharatGen's Param 2 Embedding, the only AI model in Pesha, used through the event API.
+- **Official data:** National Classification of Occupations 2015 and the NCO-2004 alphabetical index, Directorate General
+  of Employment, Ministry of Labour and Employment; the e-Shram occupation list. Titles and descriptions are shown as
+  published.
+- **Jobs, training and schemes:** job posts from the National Career Service portal, apprenticeship openings from
+  Apprenticeship India, and the official pages of the schemes listed (see [`reports/schemes_sources.md`](reports/schemes_sources.md)).
+- **Archive:** the Internet Archive copy of the NCO-2004 index (see [Data](#5-data)).
+- **Fonts:** IBM Plex, under the SIL Open Font License, served from this site.
+- **E3 descriptions:** written by friends of the team about people they know; labelled by two of us.
+- **Team:** built for the BharatGen Embeddathon 2026 by MuaazSM and vaishp1005 (GitHub).
