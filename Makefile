@@ -34,7 +34,7 @@ eval:
 readme:
 	$(PY) -m scripts.first_screen && $(PY) scripts/readme_tables.py
 web:
-	cd web && npm ci && NEXT_TELEMETRY_DISABLED=1 npm run build && node --test scripts/check-build.mjs
+	cd web && npm ci && NEXT_TELEMETRY_DISABLED=1 npm run build && node --test scripts/check-build.mjs scripts/units.test.mjs
 run:
 	$(PY) -m uvicorn app.main:app --port 7860
 image:

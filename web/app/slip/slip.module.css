@@ -82,3 +82,10 @@
   max-width: 100%;
   margin: var(--s-5) auto 0;
 }
+
+/* Its sections hide themselves in print; the empty wrapper must go too, or it falls on a blank second page. */
+@media print {
+  .jobs {
+    display: none;
+  }
+}

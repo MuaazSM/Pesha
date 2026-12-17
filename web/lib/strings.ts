@@ -147,6 +147,7 @@ export const STRINGS = {
   BTN_SHARE: { en: "Send to my phone", hi: "मेरे फ़ोन पर भेजें" },
   LINK_COPIED: { en: "Link copied. Paste it in WhatsApp or a message.", hi: "लिंक कॉपी हो गया। इसे व्हाट्सऐप या मैसेज में चिपकाइए।" },
   SLIP_SHOW: { en: "Show this code when you register.", hi: "पंजीकरण के समय यह कोड दिखाइए।" },
+  SLIP_NOT_FOUND: { en: "No occupation has this code. Check the link, or find your code again.", hi: "इस कोड का कोई व्यवसाय नहीं है। लिंक जाँचिए, या अपना कोड फिर से खोजिए।" },
   JOBS_HEAD: { en: "Jobs for this work on the National Career Service", hi: "इस काम की नौकरियाँ, नेशनल करियर सर्विस पर" },
   JOBS_NOTE: { en: "Job posts as shown on the government's National Career Service portal on the date below. Some may already be filled. Apply on the portal, and never pay anyone for a job.", hi: "नीचे दी गई तारीख़ को सरकार के नेशनल करियर सर्विस पोर्टल पर दिखी नौकरियाँ। कुछ भर चुकी हो सकती हैं। पोर्टल पर ही आवेदन करें, और नौकरी के लिए किसी को पैसे न दें।" },
   JOBS_SEEN: { en: "Seen on", hi: "देखी गईं" },
