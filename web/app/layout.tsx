@@ -9,7 +9,10 @@ import "@/styles/base.css";
 export const metadata: Metadata = {
   title: t("APP_NAME"),
   description: t("TAGLINE"),
-  other: { google: "notranslate" },
+  other: { google: "notranslate", "mobile-web-app-capable": "yes" },
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Pesha", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

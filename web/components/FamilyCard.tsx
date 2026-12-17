@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import type { FamilyResult, RelatedFamily } from "@/lib/types";
 import { FamilyCode } from "./Code";
 import { EshramBand } from "./EshramBand";
+import { Jobs } from "./Jobs";
 import { CheckIcon, ChevronIcon } from "./Icons";
 import { OccupationRow, RelatedList } from "./OccupationRow";
 import styles from "./FamilyCard.module.css";
@@ -150,6 +151,11 @@ export function FamilyCard({ result, order, compact = false, confident = false }
                 <OccupationRow key={hit.code} hit={hit} showRelated={false} primary={best && index === 0} />
               ))}
             </ul>
+          </div>
+        )}
+        {open && (
+          <div className={styles.block}>
+            <Jobs familyCode={result.family_code} />
           </div>
         )}
         {extras && extras.related.length > 0 && (

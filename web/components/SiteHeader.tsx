@@ -9,6 +9,7 @@ import { Wordmark } from "./Wordmark";
 import styles from "./SiteHeader.module.css";
 
 const PAGES: { href: string; label: StringKey }[] = [
+  { href: "/me/", label: "NAV_WORKER" },
   { href: "/search/", label: "NAV_SEARCH" },
   { href: "/batch/", label: "NAV_BATCH" },
   { href: "/browse/", label: "NAV_BROWSE" },

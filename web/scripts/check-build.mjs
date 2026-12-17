@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(WEB, "out");
 const ALLOWED_EXTERNAL_HREFS = new Set(["https://github.com/MuaazSM/Pesha", "https://github.com/MuaazSM/Pesha#readme"]);
+// Links (never loads) to job posts on the government's National Career Service portal, shown with each family.
+const NCS_JOBS = "https://ncs.gov.in/job-listing";
 const TEXT_EXTENSIONS = new Set([".html", ".js", ".css", ".txt", ".json", ".svg", ".xml", ".webmanifest", ".map"]);
 const SKIP_DIRS = new Set(["node_modules", ".next", "out", "scripts", "public"]);
 
@@ -103,13 +105,14 @@ test("the built search page switches off spell-checking", () => {
   assert.match(batch, /spellcheck="false"/i, "batch page: spellcheck=\"false\" missing");
 });
 
-test("no file in out/ points to another host, except the README and repository links", () => {
+test("no file in out/ points to another host, except the README, repository and NCS job links", () => {
   const files = walk(OUT, (p) => TEXT_EXTENSIONS.has(extname(p)));
   assert.ok(files.length > 0, "out/ has no text files");
   const problems = [];
   for (const file of files) {
     for (const ref of externalReferences(read(file))) {
       if (ref.kind === "href" && ALLOWED_EXTERNAL_HREFS.has(ref.url)) continue;
+      if (ref.kind === "href" && (ref.url === NCS_JOBS || ref.url.startsWith(`${NCS_JOBS}/`))) continue;
       problems.push(`${relative(OUT, file)}: ${ref.kind} ${ref.url}`);
     }
   }

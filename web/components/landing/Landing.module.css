@@ -784,3 +784,16 @@
     transition: none;
   }
 }
+
+/* Link to the page for workers themselves. */
+.workerLink {
+  margin-top: var(--s-5);
+  font-size: var(--body-lg-size);
+  font-weight: 600;
+}
+
+.workerLink a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

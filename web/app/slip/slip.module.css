@@ -6,6 +6,8 @@
 
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
   justify-content: center;
   margin-bottom: var(--s-4);
 }
@@ -52,4 +54,31 @@
   .print {
     transition: none;
   }
+}
+
+.share {
+  min-height: var(--touch);
+  padding: 0 var(--s-5);
+  border: 1.5px solid var(--indigo-900);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--indigo-900);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.share:disabled {
+  opacity: 0.5;
+}
+
+.copied {
+  text-align: center;
+  margin: 0 0 var(--s-4);
+  color: var(--text);
+}
+
+.jobs {
+  width: 148mm;
+  max-width: 100%;
+  margin: var(--s-5) auto 0;
 }

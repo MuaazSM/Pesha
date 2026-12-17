@@ -8,6 +8,7 @@ import { langOf } from "@/lib/script";
 import { str } from "@/lib/strings";
 import type { OccupationRecord } from "@/lib/types";
 import { OccupationCode } from "@/components/Code";
+import { Jobs } from "@/components/Jobs";
 import styles from "./slip.module.css";
 
 /** Today's date as numbers only (day/month/year), in the en-IN order. */
@@ -23,6 +24,7 @@ export function SlipClient() {
   const { t } = useI18n();
   const [record, setRecord] = useState<OccupationRecord | null>(null);
   const [date, setDate] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setDate(todayNumeric());
@@ -52,7 +54,20 @@ export function SlipClient() {
         <button type="button" className={styles.print} onClick={() => window.print()} disabled={!record}>
           {t("BTN_SLIP")}
         </button>
+        <button
+          type="button"
+          className={styles.share}
+          onClick={() => record && shareSlip(record).then((how) => setCopied(how === "copied"))}
+          disabled={!record}
+        >
+          {t("BTN_SHARE")}
+        </button>
       </div>
+      {copied && (
+        <p className={styles.copied} role="status">
+          {t("LINK_COPIED")}
+        </p>
+      )}
       <article className={`slip-sheet ${styles.sheet}`}>
         <div className="slip-top">
           <span className="slip-app" aria-hidden="true">
@@ -66,6 +81,7 @@ export function SlipClient() {
         <h1 className="slip-heading">{t("SLIP_TITLE")}</h1>
         {record && (
           <>
+            <p className="slip-show">{t("SLIP_SHOW")}</p>
             <div className="slip-code">
               <OccupationCode code={record.code} size="lg" />
             </div>
@@ -94,6 +110,11 @@ export function SlipClient() {
         )}
         <p className="slip-unofficial">{t("MSG_UNOFFICIAL")}</p>
       </article>
+      {record && (
+        <div className={styles.jobs}>
+          <Jobs familyCode={record.family_code} limit={5} />
+        </div>
+      )}
     </main>
   );
 }
@@ -103,4 +124,21 @@ function descriptionLength(text: string): "normal" | "long" | "very-long" {
   if (text.length > 1500) return "very-long";
   if (text.length > 900) return "long";
   return "normal";
+}
+
+/** Opens the phone's share menu (WhatsApp, SMS, …) with the code, its official title and a link to this slip.
+ *  The link carries the code only, never the worker's own words. Where there is no share menu, copies the link. */
+async function shareSlip(record: OccupationRecord): Promise<"shared" | "copied" | "none"> {
+  const url = `${window.location.origin}/slip/?${new URLSearchParams({ code: record.code }).toString()}`;
+  const text = `${record.code} ${record.title}`;
+  try {
+    if (typeof navigator.share === "function") {
+      await navigator.share({ title: text, text, url });
+      return "shared";
+    }
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    return "copied";
+  } catch {
+    return "none";
+  }
 }

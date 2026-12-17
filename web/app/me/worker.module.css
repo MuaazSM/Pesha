@@ -1,0 +1,224 @@
+/* Worker page: one column, large type and large touch targets, built for a phone first. */
+
+.main {
+  max-width: 760px;
+  padding: 32px var(--side, 20px) 56px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--h1-size);
+  line-height: var(--h1-lh);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.title:lang(hi),
+:global(html[lang="hi"]) .title {
+  font-family: var(--font-deva);
+  font-size: var(--deva-h1-size);
+  line-height: var(--deva-h1-lh);
+}
+
+.sub {
+  margin-top: 12px;
+  font-size: var(--body-lg-size);
+  line-height: var(--body-lg-lh);
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.form {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: var(--body-lg-size);
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  min-height: 104px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--card);
+  border: var(--border-ink, 1.5px solid var(--ink));
+  border-radius: var(--r-ctl, 8px);
+  resize: vertical;
+}
+
+.input:focus-visible {
+  outline: var(--focus-ring, 3px solid var(--marigold-500));
+  outline-offset: var(--focus-offset, 2px);
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 24px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--on-ink);
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--r-ctl, 8px);
+  cursor: pointer;
+}
+
+.submit:disabled {
+  background: var(--ink-wait, var(--ink));
+  cursor: progress;
+}
+
+.privacy {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  color: var(--muted);
+}
+
+.chips {
+  margin-top: 20px;
+}
+
+.results {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resultHead {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--h2-size);
+  line-height: var(--h2-lh);
+  color: var(--ink);
+}
+
+:global(html[lang="hi"]) .resultHead {
+  font-family: var(--font-deva);
+  font-size: var(--deva-h2-size);
+  line-height: var(--deva-h2-lh);
+}
+
+.resultSub {
+  margin-top: -8px;
+  color: var(--text);
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px;
+  background: var(--card);
+  border: var(--border, 1px solid var(--rule));
+  border-radius: var(--r-card, 10px);
+  min-width: 0;
+}
+
+.card:first-child {
+  border-color: var(--ink);
+  box-shadow: var(--shadow-best, none);
+}
+
+.cardTitle {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.cardFamily {
+  font-size: var(--small-size);
+  color: var(--muted);
+}
+
+.eshram {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--body-size);
+}
+
+.eshramTag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid var(--rule-strong, var(--rule));
+  border-radius: var(--r-code, 4px);
+  background: var(--surface-sunk, var(--paper2));
+}
+
+.pick {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch, 48px);
+  padding: 0 18px;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-ctl, 8px);
+  text-decoration: none;
+}
+
+.pick:hover {
+  background: var(--indigo-100, var(--paper2));
+}
+
+.other summary {
+  min-height: var(--touch, 48px);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.other .cards {
+  margin-top: 8px;
+}
+
+.none {
+  font-size: var(--body-lg-size);
+  color: var(--text);
+}
+
+.help {
+  margin-top: 32px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--marigold-500, var(--mari));
+  background: var(--surface-sunk, var(--paper2));
+  color: var(--text);
+}

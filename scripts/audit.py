@@ -34,6 +34,7 @@ WEB_DEV_DEPENDENCIES = {"typescript": "5.9.3", "@types/react": "19.3.4", "@types
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data:; font-src 'self'; connect-src 'self'")
 REPO_URL = "https://github.com/MuaazSM/Pesha"
+NCS_JOBS = "https://ncs.gov.in/job-listing"
 
 Result = tuple[bool, str]  # (passed, detail)
 
@@ -182,6 +183,8 @@ TEXT_SUFFIXES = {".html", ".htm", ".css", ".js", ".mjs", ".txt", ".json", ".svg"
 def allowed_external(attr: str, url: str) -> bool:
     if not attr.lower().startswith("href"):
         return False
+    if url == NCS_JOBS or url.startswith(NCS_JOBS + "/"):
+        return True  # links to job posts on the National Career Service portal
     return url == REPO_URL or url.startswith((REPO_URL + "#", REPO_URL + "/", REPO_URL + "?"))
 
 

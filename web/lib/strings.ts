@@ -127,6 +127,27 @@ export const STRINGS = {
   BTN_BATCH_EXAMPLE: { en: "Try with example lines", hi: "उदाहरण की पंक्तियों से आज़माएँ" },
   CHIPS_MORE: { en: "More examples", hi: "और उदाहरण" },
   CHIPS_FEWER: { en: "Fewer examples", hi: "कम उदाहरण" },
+  // Added by the team: the page for workers themselves
+  NAV_WORKER: { en: "Find my code", hi: "मेरा कोड" },
+  WORKER_TITLE: { en: "Find the official code for your work", hi: "अपने काम का आधिकारिक कोड पाइए" },
+  WORKER_SUB: { en: "Write what you do, in your own words and your own language. You get the official occupation code to give when you register, for example on e-Shram.", hi: "आप क्या काम करते हैं, अपने शब्दों में और अपनी भाषा में लिखिए। आपको आधिकारिक व्यवसाय कोड मिलेगा, जो पंजीकरण के समय देना होता है, जैसे ई-श्रम पर।" },
+  WORKER_LABEL: { en: "What work do you do?", hi: "आप क्या काम करते हैं?" },
+  WORKER_BTN: { en: "Find my code", hi: "मेरा कोड खोजें" },
+  WORKER_RESULT_HEAD: { en: "Your work is probably one of these", hi: "आपका काम शायद इनमें से एक है" },
+  WORKER_RESULT_SUB: { en: "Read the names and pick the one that is your work.", hi: "नाम पढ़िए और जो आपका काम है, उसे चुनिए।" },
+  WORKER_PICK: { en: "This is my work: make my slip", hi: "यही मेरा काम है: मेरी पर्ची बनाएँ" },
+  WORKER_OTHER: { en: "Not right? Other kinds of work", hi: "सही नहीं? दूसरे तरह के काम" },
+  WORKER_HELP: { en: "Not sure? Show this page at your registration centre or Common Service Centre and ask for help.", hi: "पक्का नहीं? यह पेज अपने पंजीकरण केंद्र या कॉमन सर्विस सेंटर पर दिखाइए और मदद माँगिए।" },
+  WORKER_NONE: { en: "Nothing close was found. Try other words, or ask at your registration centre.", hi: "कुछ नज़दीकी नहीं मिला। दूसरे शब्दों में लिखिए, या अपने पंजीकरण केंद्र पर पूछिए।" },
+  BTN_SHARE: { en: "Send to my phone", hi: "मेरे फ़ोन पर भेजें" },
+  LINK_COPIED: { en: "Link copied. Paste it in WhatsApp or a message.", hi: "लिंक कॉपी हो गया। इसे व्हाट्सऐप या मैसेज में चिपकाइए।" },
+  SLIP_SHOW: { en: "Show this code when you register.", hi: "पंजीकरण के समय यह कोड दिखाइए।" },
+  JOBS_HEAD: { en: "Jobs for this work on the National Career Service", hi: "इस काम की नौकरियाँ, नेशनल करियर सर्विस पर" },
+  JOBS_NOTE: { en: "Job posts as shown on the government's National Career Service portal on the date below. Some may already be filled. Apply on the portal, and never pay anyone for a job.", hi: "नीचे दी गई तारीख़ को सरकार के नेशनल करियर सर्विस पोर्टल पर दिखी नौकरियाँ। कुछ भर चुकी हो सकती हैं। पोर्टल पर ही आवेदन करें, और नौकरी के लिए किसी को पैसे न दें।" },
+  JOBS_SEEN: { en: "Seen on", hi: "देखी गईं" },
+  JOBS_OPEN: { en: "Open on NCS", hi: "NCS पर खोलें" },
+  JOBS_ALL: { en: "See all jobs on the National Career Service", hi: "नेशनल करियर सर्विस पर सभी नौकरियाँ देखें" },
+  LP_WORKER_LINK: { en: "Are you a worker? Find your own code", hi: "क्या आप कामगार हैं? अपना कोड खुद खोजिए" },
 
 } as const;
 

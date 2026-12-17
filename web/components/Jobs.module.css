@@ -1,0 +1,70 @@
+/* Job posts from the National Career Service portal, under a family. */
+
+.jobs {
+  margin-top: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--marigold-500);
+  border-radius: var(--r-card, 10px);
+  background: var(--card);
+  min-width: 0;
+}
+
+.head {
+  font-size: var(--body-lg-size);
+  line-height: var(--body-lg-lh);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.note {
+  margin-top: 4px;
+  font-size: var(--small-size);
+  line-height: var(--small-lh);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.list {
+  list-style: none;
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: var(--small-size);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.all {
+  display: inline-block;
+  margin-top: var(--s-3);
+  font-size: var(--small-size);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media print {
+  .jobs {
+    display: none;
+  }
+}

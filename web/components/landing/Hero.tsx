@@ -74,6 +74,9 @@ export function Hero() {
             <div className={styles.heroChips}>
               <Chips queries={LANDING_CHIPS} />
             </div>
+            <p className={styles.workerLink}>
+              <Link href="/me/">{t("LP_WORKER_LINK")} →</Link>
+            </p>
           </div>
           {example !== null && example !== "failed" && <Preview response={example} />}
         </div>
