@@ -8,6 +8,7 @@ import { textLang, useI18n } from "@/lib/i18n";
 import { str, type StringKey } from "@/lib/strings";
 import { SiteHeader } from "../SiteHeader";
 import { WaPhone } from "./WaPhone";
+import { JobsShowcase } from "./JobsShowcase";
 import styles from "./Home.module.css";
 
 const MAX_CHARS = 500;
@@ -113,6 +114,8 @@ export function Home() {
             </a>
           </div>
         </section>
+
+        <JobsShowcase />
 
         <section className={styles.section}>
           <div className={styles.wrap}>

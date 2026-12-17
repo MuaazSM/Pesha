@@ -11,6 +11,7 @@ import styles from "./SiteHeader.module.css";
 const PAGES: { href: string; label: StringKey }[] = [
   { href: "/search/", label: "NAV_SEARCH" },
   { href: "/batch/", label: "NAV_BATCH" },
+  { href: "/#jobs", label: "NAV_JOBS" },
   { href: "/browse/", label: "NAV_BROWSE" },
 ];
 

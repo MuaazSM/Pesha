@@ -42,7 +42,7 @@ function useLevel(division: string | null, family: string | null, enabled: boole
  * Picking an occupation opens its record beside (or below) the list.
  */
 export function BrowseClient({ division, family }: { division: string | null; family: string | null }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const familyCode = family || null;
   const root = useLevel(null, null, true);
   const occupations = useLevel(null, familyCode, familyCode !== null);
@@ -60,6 +60,7 @@ export function BrowseClient({ division, family }: { division: string | null; fa
   return (
     <main className={`container ${styles.main}`}>
       <h1 className={styles.heading}>{t("BTN_BROWSE")}</h1>
+      {lang === "hi" && <p className={styles.enNote}>{t("BROWSE_EN_NOTE")}</p>}
       <nav aria-label={t("BTN_BROWSE")} className={styles.crumbs}>
         <ol>
           <li>
