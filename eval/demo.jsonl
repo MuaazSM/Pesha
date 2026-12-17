@@ -10,3 +10,291 @@
 {"id": "demo-10", "set": "demo", "split": "none", "text": "tea stall", "script": "latin", "gold_family": ""}
 {"id": "demo-11", "set": "demo", "split": "none", "text": "raj mistri ka kaam", "script": "latin", "gold_family": ""}
 {"id": "demo-12", "set": "demo", "split": "none", "text": "बढ़ई का काम", "script": "devanagari", "gold_family": ""}
+{"id": "demo-13", "set": "demo", "split": "none", "text": "housemaid work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-14", "set": "demo", "split": "none", "text": "domestic help in two houses", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-15", "set": "demo", "split": "none", "text": "cook in a dhaba", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-16", "set": "demo", "split": "none", "text": "cooking in a canteen", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-17", "set": "demo", "split": "none", "text": "construction labour", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-18", "set": "demo", "split": "none", "text": "daily wage labour at site", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-19", "set": "demo", "split": "none", "text": "bricklaying work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-20", "set": "demo", "split": "none", "text": "plastering work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-21", "set": "demo", "split": "none", "text": "furniture carpenter", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-22", "set": "demo", "split": "none", "text": "door and window fitting", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-23", "set": "demo", "split": "none", "text": "house painter", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-24", "set": "demo", "split": "none", "text": "wall painting and putty work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-25", "set": "demo", "split": "none", "text": "plumbing work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-26", "set": "demo", "split": "none", "text": "bathroom pipe fitting", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-27", "set": "demo", "split": "none", "text": "electrical repair work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-28", "set": "demo", "split": "none", "text": "house wiring work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-29", "set": "demo", "split": "none", "text": "truck driver", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-30", "set": "demo", "split": "none", "text": "lorry driver on highway", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-31", "set": "demo", "split": "none", "text": "auto driver", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-32", "set": "demo", "split": "none", "text": "e-rickshaw driver", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-33", "set": "demo", "split": "none", "text": "taxi driver", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-34", "set": "demo", "split": "none", "text": "car driver for a family", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-35", "set": "demo", "split": "none", "text": "food delivery rider", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-36", "set": "demo", "split": "none", "text": "courier delivery on bike", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-37", "set": "demo", "split": "none", "text": "ladies tailor", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-38", "set": "demo", "split": "none", "text": "stitching blouses", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-39", "set": "demo", "split": "none", "text": "security guard at a factory", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-40", "set": "demo", "split": "none", "text": "night guard at ATM", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-41", "set": "demo", "split": "none", "text": "vegetable vendor", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-42", "set": "demo", "split": "none", "text": "fruit cart", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-43", "set": "demo", "split": "none", "text": "farm labourer", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-44", "set": "demo", "split": "none", "text": "paddy field work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-45", "set": "demo", "split": "none", "text": "dairy farming", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-46", "set": "demo", "split": "none", "text": "selling milk door to door", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-47", "set": "demo", "split": "none", "text": "sea fishing", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-48", "set": "demo", "split": "none", "text": "fishing boat work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-49", "set": "demo", "split": "none", "text": "barber shop", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-50", "set": "demo", "split": "none", "text": "hair cutting salon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-51", "set": "demo", "split": "none", "text": "beautician in a parlour", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-52", "set": "demo", "split": "none", "text": "threading and facial work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-53", "set": "demo", "split": "none", "text": "road sweeper", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-54", "set": "demo", "split": "none", "text": "office cleaning staff", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-55", "set": "demo", "split": "none", "text": "waste picker", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-56", "set": "demo", "split": "none", "text": "scrap collector", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-57", "set": "demo", "split": "none", "text": "loading unloading work", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-58", "set": "demo", "split": "none", "text": "porter at railway station", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-59", "set": "demo", "split": "none", "text": "bike mechanic", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-60", "set": "demo", "split": "none", "text": "car mechanic", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-61", "set": "demo", "split": "none", "text": "welder in a factory", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-62", "set": "demo", "split": "none", "text": "gate grill welding", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-63", "set": "demo", "split": "none", "text": "handloom weaver", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-64", "set": "demo", "split": "none", "text": "power loom worker", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-65", "set": "demo", "split": "none", "text": "tea shop", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-66", "set": "demo", "split": "none", "text": "selling tea on the road", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-67", "set": "demo", "split": "none", "text": "AC repair technician", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-68", "set": "demo", "split": "none", "text": "fridge repair", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-69", "set": "demo", "split": "none", "text": "mobile repair shop", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-70", "set": "demo", "split": "none", "text": "phone screen replacement", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-71", "set": "demo", "split": "none", "text": "ward boy in hospital", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-72", "set": "demo", "split": "none", "text": "patient care attendant", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-73", "set": "demo", "split": "none", "text": "gardener in a housing society", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-74", "set": "demo", "split": "none", "text": "garden maintenance", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-75", "set": "demo", "split": "none", "text": "jhadu pocha ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-76", "set": "demo", "split": "none", "text": "bai ka kaam karti hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-77", "set": "demo", "split": "none", "text": "khana banane wali", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-78", "set": "demo", "split": "none", "text": "dhabe pe cook hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-79", "set": "demo", "split": "none", "text": "site pe majdoori", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-80", "set": "demo", "split": "none", "text": "beldar ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-81", "set": "demo", "split": "none", "text": "chinai ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-82", "set": "demo", "split": "none", "text": "plaster ka kaam karta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-83", "set": "demo", "split": "none", "text": "badhai ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-84", "set": "demo", "split": "none", "text": "furniture banata hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-85", "set": "demo", "split": "none", "text": "rang rogan ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-86", "set": "demo", "split": "none", "text": "putai wala", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-87", "set": "demo", "split": "none", "text": "nal fitting wala", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-88", "set": "demo", "split": "none", "text": "plumber ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-89", "set": "demo", "split": "none", "text": "bijli ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-90", "set": "demo", "split": "none", "text": "light fitting ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-91", "set": "demo", "split": "none", "text": "lorry driver hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-92", "set": "demo", "split": "none", "text": "trailer chalata hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-93", "set": "demo", "split": "none", "text": "auto chalata hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-94", "set": "demo", "split": "none", "text": "rickshaw chalata hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-95", "set": "demo", "split": "none", "text": "taxi chalata hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-96", "set": "demo", "split": "none", "text": "private driver hoon, saheb ki gaadi chalata hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-97", "set": "demo", "split": "none", "text": "khana delivery karta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-98", "set": "demo", "split": "none", "text": "parcel delivery bike pe", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-99", "set": "demo", "split": "none", "text": "silai ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-100", "set": "demo", "split": "none", "text": "kapde silta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-101", "set": "demo", "split": "none", "text": "security guard ki naukri", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-102", "set": "demo", "split": "none", "text": "chowkidari karta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-103", "set": "demo", "split": "none", "text": "sabzi bechta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-104", "set": "demo", "split": "none", "text": "phal ka thela", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-105", "set": "demo", "split": "none", "text": "kheti majdoor", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-106", "set": "demo", "split": "none", "text": "khet mein kaam karta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-107", "set": "demo", "split": "none", "text": "doodh wala", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-108", "set": "demo", "split": "none", "text": "gaay bhains palta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-109", "set": "demo", "split": "none", "text": "machli pakadta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-110", "set": "demo", "split": "none", "text": "machhuara hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-111", "set": "demo", "split": "none", "text": "nai ki dukan", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-112", "set": "demo", "split": "none", "text": "baal kaatne ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-113", "set": "demo", "split": "none", "text": "parlour mein kaam karti hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-114", "set": "demo", "split": "none", "text": "mehndi lagane ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-115", "set": "demo", "split": "none", "text": "safai karmachari", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-116", "set": "demo", "split": "none", "text": "jhadu lagane ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-117", "set": "demo", "split": "none", "text": "kabadi wala", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-118", "set": "demo", "split": "none", "text": "kachra beenne ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-119", "set": "demo", "split": "none", "text": "palledari ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-120", "set": "demo", "split": "none", "text": "coolie hoon station pe", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-121", "set": "demo", "split": "none", "text": "gaadi mistri", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-122", "set": "demo", "split": "none", "text": "bike repair ki dukan", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-123", "set": "demo", "split": "none", "text": "welder hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-124", "set": "demo", "split": "none", "text": "gate grill banane ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-125", "set": "demo", "split": "none", "text": "kapda bunne ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-126", "set": "demo", "split": "none", "text": "handloom pe bunai", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-127", "set": "demo", "split": "none", "text": "chai ki tapri", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-128", "set": "demo", "split": "none", "text": "chai bechta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-129", "set": "demo", "split": "none", "text": "AC fitting aur service", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-130", "set": "demo", "split": "none", "text": "fridge repair ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-131", "set": "demo", "split": "none", "text": "mobile repairing", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-132", "set": "demo", "split": "none", "text": "phone theek karta hoon", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-133", "set": "demo", "split": "none", "text": "hospital mein aaya ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-134", "set": "demo", "split": "none", "text": "mareez ki dekhbhal", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-135", "set": "demo", "split": "none", "text": "mali ka kaam", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-136", "set": "demo", "split": "none", "text": "bagiche ki dekhbhal", "script": "latin", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-137", "set": "demo", "split": "none", "text": "घरों में झाड़ू पोंछा करती हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-138", "set": "demo", "split": "none", "text": "हलवाई का काम", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-139", "set": "demo", "split": "none", "text": "बिल्डिंग साइट पर मजदूरी", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-140", "set": "demo", "split": "none", "text": "राजमिस्त्री हूँ, ईंट जोड़ता हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-141", "set": "demo", "split": "none", "text": "लकड़ी का फर्नीचर बनाता हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-142", "set": "demo", "split": "none", "text": "नल और पाइप ठीक करता हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-143", "set": "demo", "split": "none", "text": "बिजली मिस्त्री", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-144", "set": "demo", "split": "none", "text": "ट्रक ड्राइवर हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-145", "set": "demo", "split": "none", "text": "ऑटो चलाता हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-146", "set": "demo", "split": "none", "text": "दर्जी का काम", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-147", "set": "demo", "split": "none", "text": "सोसाइटी में गार्ड की नौकरी", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-148", "set": "demo", "split": "none", "text": "ठेले पर सब्ज़ी बेचता हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-149", "set": "demo", "split": "none", "text": "खेत में मजदूरी करता हूँ", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-150", "set": "demo", "split": "none", "text": "नाई की दुकान है", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-151", "set": "demo", "split": "none", "text": "घरों में रंगाई पुताई", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-152", "set": "demo", "split": "none", "text": "मी घरकाम करते", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-153", "set": "demo", "split": "none", "text": "मी खानावळीत स्वयंपाक करतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-154", "set": "demo", "split": "none", "text": "बांधकामावर मजुरी करतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-155", "set": "demo", "split": "none", "text": "मी गवंडी काम करतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-156", "set": "demo", "split": "none", "text": "मी सुतार आहे", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-157", "set": "demo", "split": "none", "text": "प्लंबिंगचे काम करतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-158", "set": "demo", "split": "none", "text": "मी वायरमन आहे", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-159", "set": "demo", "split": "none", "text": "मी ट्रक चालवतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-160", "set": "demo", "split": "none", "text": "रिक्षा चालवतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-161", "set": "demo", "split": "none", "text": "मी शिंपी आहे", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-162", "set": "demo", "split": "none", "text": "सिक्युरिटी गार्डची नोकरी", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-163", "set": "demo", "split": "none", "text": "भाजी विकतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-164", "set": "demo", "split": "none", "text": "शेतमजूर आहे", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-165", "set": "demo", "split": "none", "text": "गाई म्हशी पाळतो, दूध विकतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-166", "set": "demo", "split": "none", "text": "सलूनमध्ये केस कापतो", "script": "devanagari", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-167", "set": "demo", "split": "none", "text": "লোকের বাড়িতে কাজ করি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-168", "set": "demo", "split": "none", "text": "আমি রান্নার কাজ করি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-169", "set": "demo", "split": "none", "text": "আমি রাজমিস্ত্রির জোগাড়ে", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-170", "set": "demo", "split": "none", "text": "আমি রাজমিস্ত্রি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-171", "set": "demo", "split": "none", "text": "আমি কাঠমিস্ত্রি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-172", "set": "demo", "split": "none", "text": "কলের মিস্ত্রি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-173", "set": "demo", "split": "none", "text": "আমি ইলেকট্রিক মিস্ত্রি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-174", "set": "demo", "split": "none", "text": "আমি লরি চালাই", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-175", "set": "demo", "split": "none", "text": "অটো চালাই", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-176", "set": "demo", "split": "none", "text": "দর্জির দোকানে কাজ করি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-177", "set": "demo", "split": "none", "text": "আমি সিকিউরিটি গার্ড", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-178", "set": "demo", "split": "none", "text": "বাজারে সবজি বিক্রি করি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-179", "set": "demo", "split": "none", "text": "আমি খেতমজুর", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-180", "set": "demo", "split": "none", "text": "গরু পালন করি, দুধ বিক্রি করি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-181", "set": "demo", "split": "none", "text": "নদীতে মাছ ধরি", "script": "bengali", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-182", "set": "demo", "split": "none", "text": "வீட்டு வேலை செய்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-183", "set": "demo", "split": "none", "text": "ஹோட்டலில் சமையல் வேலை", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-184", "set": "demo", "split": "none", "text": "கட்டிட வேலை செய்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-185", "set": "demo", "split": "none", "text": "நான் கொத்தனார்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-186", "set": "demo", "split": "none", "text": "தச்சு வேலை செய்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-187", "set": "demo", "split": "none", "text": "பிளம்பர் வேலை", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-188", "set": "demo", "split": "none", "text": "எலக்ட்ரீஷியன் வேலை செய்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-189", "set": "demo", "split": "none", "text": "லாரி ஓட்டுகிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-190", "set": "demo", "split": "none", "text": "ஆட்டோ ஓட்டுகிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-191", "set": "demo", "split": "none", "text": "தையல் வேலை செய்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-192", "set": "demo", "split": "none", "text": "செக்யூரிட்டி வேலை", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-193", "set": "demo", "split": "none", "text": "காய்கறி விற்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-194", "set": "demo", "split": "none", "text": "விவசாய கூலி வேலை", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-195", "set": "demo", "split": "none", "text": "மாடு வளர்த்து பால் விற்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-196", "set": "demo", "split": "none", "text": "முடி திருத்தும் கடை வைத்திருக்கிறேன்", "script": "tamil", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-197", "set": "demo", "split": "none", "text": "ఇళ్లలో పని చేస్తాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-198", "set": "demo", "split": "none", "text": "హోటల్లో వంట పని", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-199", "set": "demo", "split": "none", "text": "భవన నిర్మాణ కూలీ", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-200", "set": "demo", "split": "none", "text": "నేను మేస్త్రీని", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-201", "set": "demo", "split": "none", "text": "వడ్రంగి పని చేస్తాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-202", "set": "demo", "split": "none", "text": "ప్లంబర్ పని", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-203", "set": "demo", "split": "none", "text": "ఎలక్ట్రీషియన్ పని చేస్తాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-204", "set": "demo", "split": "none", "text": "లారీ డ్రైవర్", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-205", "set": "demo", "split": "none", "text": "ఆటో నడుపుతాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-206", "set": "demo", "split": "none", "text": "టైలర్ పని చేస్తాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-207", "set": "demo", "split": "none", "text": "సెక్యూరిటీ గార్డ్ ఉద్యోగం", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-208", "set": "demo", "split": "none", "text": "కూరగాయలు అమ్ముతాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-209", "set": "demo", "split": "none", "text": "వ్యవసాయ కూలీ", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-210", "set": "demo", "split": "none", "text": "పాడి పశువులు పెంచుతాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-211", "set": "demo", "split": "none", "text": "సెలూన్ లో జుట్టు కత్తిరిస్తాను", "script": "telugu", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-212", "set": "demo", "split": "none", "text": "ઘરકામ કરું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-213", "set": "demo", "split": "none", "text": "હોટલમાં રસોઈ બનાવું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-214", "set": "demo", "split": "none", "text": "બાંધકામમાં મજૂરી કરું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-215", "set": "demo", "split": "none", "text": "કડિયા કામ કરું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-216", "set": "demo", "split": "none", "text": "સુથારી કામ", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-217", "set": "demo", "split": "none", "text": "પ્લમ્બિંગનું કામ કરું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-218", "set": "demo", "split": "none", "text": "ઇલેક્ટ્રિશિયન છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-219", "set": "demo", "split": "none", "text": "ટ્રક ચલાવું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-220", "set": "demo", "split": "none", "text": "રિક્ષા ચલાવું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-221", "set": "demo", "split": "none", "text": "દરજી કામ કરું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-222", "set": "demo", "split": "none", "text": "સિક્યોરિટી ગાર્ડની નોકરી", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-223", "set": "demo", "split": "none", "text": "શાકભાજીની લારી ચલાવું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-224", "set": "demo", "split": "none", "text": "ખેતમજૂરી કરું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-225", "set": "demo", "split": "none", "text": "ગાય ભેંસ રાખું છું, દૂધ વેચું છું", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-226", "set": "demo", "split": "none", "text": "વાળ કાપવાની દુકાન છે", "script": "gujarati", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-227", "set": "demo", "split": "none", "text": "ಮನೆಗೆಲಸ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-228", "set": "demo", "split": "none", "text": "ಹೋಟೆಲಿನಲ್ಲಿ ಅಡುಗೆ ಕೆಲಸ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-229", "set": "demo", "split": "none", "text": "ಕಟ್ಟಡ ಕೂಲಿ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-230", "set": "demo", "split": "none", "text": "ಗಾರೆ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-231", "set": "demo", "split": "none", "text": "ಬಡಗಿ ಕೆಲಸ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-232", "set": "demo", "split": "none", "text": "ಪ್ಲಂಬರ್ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-233", "set": "demo", "split": "none", "text": "ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಕೆಲಸ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-234", "set": "demo", "split": "none", "text": "ಲಾರಿ ಓಡಿಸುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-235", "set": "demo", "split": "none", "text": "ಆಟೋ ಓಡಿಸುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-236", "set": "demo", "split": "none", "text": "ಬಟ್ಟೆ ಹೊಲಿಯುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-237", "set": "demo", "split": "none", "text": "ಸೆಕ್ಯುರಿಟಿ ಗಾರ್ಡ್ ಕೆಲಸ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-238", "set": "demo", "split": "none", "text": "ತರಕಾರಿ ಮಾರುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-239", "set": "demo", "split": "none", "text": "ಹೊಲದಲ್ಲಿ ಕೂಲಿ ಕೆಲಸ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-240", "set": "demo", "split": "none", "text": "ಹಸು ಸಾಕಿ ಹಾಲು ಮಾರುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-241", "set": "demo", "split": "none", "text": "ಸಲೂನ್ ನಡೆಸುತ್ತೇನೆ", "script": "kannada", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-242", "set": "demo", "split": "none", "text": "വീട്ടുജോലി ചെയ്യുന്നു", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-243", "set": "demo", "split": "none", "text": "ഹോട്ടലിൽ പാചകക്കാരൻ", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-244", "set": "demo", "split": "none", "text": "കെട്ടിട നിർമ്മാണ തൊഴിലാളി", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-245", "set": "demo", "split": "none", "text": "കൽപ്പണി ചെയ്യുന്നു", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-246", "set": "demo", "split": "none", "text": "ഞാൻ ആശാരിയാണ്", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-247", "set": "demo", "split": "none", "text": "പ്ലംബിംഗ് ജോലി", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-248", "set": "demo", "split": "none", "text": "ഇലക്ട്രീഷ്യൻ ആണ്", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-249", "set": "demo", "split": "none", "text": "ലോറി ഡ്രൈവർ", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-250", "set": "demo", "split": "none", "text": "ഓട്ടോ ഓടിക്കുന്നു", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-251", "set": "demo", "split": "none", "text": "തയ്യൽ ജോലി", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-252", "set": "demo", "split": "none", "text": "സെക്യൂരിറ്റി ജോലി", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-253", "set": "demo", "split": "none", "text": "പച്ചക്കറി വിൽക്കുന്നു", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-254", "set": "demo", "split": "none", "text": "വയലിൽ കൂലിപ്പണി", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-255", "set": "demo", "split": "none", "text": "കടലിൽ മീൻ പിടിക്കുന്നു", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-256", "set": "demo", "split": "none", "text": "ബാർബർ ഷോപ്പിൽ ജോലി", "script": "malayalam", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-257", "set": "demo", "split": "none", "text": "ଘର କାମ କରେ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-258", "set": "demo", "split": "none", "text": "ହୋଟେଲରେ ରୋଷେଇ କରେ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-259", "set": "demo", "split": "none", "text": "ମୁଁ ମୂଲିଆ କାମ କରେ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-260", "set": "demo", "split": "none", "text": "ମୁଁ ବଢ଼େଇ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-261", "set": "demo", "split": "none", "text": "ପ୍ଲମ୍ବର କାମ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-262", "set": "demo", "split": "none", "text": "ମୁଁ ଇଲେକ୍ଟ୍ରିସିଆନ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-263", "set": "demo", "split": "none", "text": "ଟ୍ରକ ଚଲାଏ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-264", "set": "demo", "split": "none", "text": "ଅଟୋ ଚଲାଏ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-265", "set": "demo", "split": "none", "text": "ମୁଁ ଦରଜି", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-266", "set": "demo", "split": "none", "text": "ସିକ୍ୟୁରିଟି ଗାର୍ଡ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-267", "set": "demo", "split": "none", "text": "ପରିବା ବିକେ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-268", "set": "demo", "split": "none", "text": "ଚାଷ କାମରେ ମୂଲିଆ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-269", "set": "demo", "split": "none", "text": "ଗାଈ ପାଳେ, କ୍ଷୀର ବିକେ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-270", "set": "demo", "split": "none", "text": "ମାଛ ଧରେ", "script": "odia", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-271", "set": "demo", "split": "none", "text": "ਘਰਾਂ ਵਿੱਚ ਕੰਮ ਕਰਦੀ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-272", "set": "demo", "split": "none", "text": "ਹਲਵਾਈ ਦਾ ਕੰਮ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-273", "set": "demo", "split": "none", "text": "ਉਸਾਰੀ ਵਿੱਚ ਦਿਹਾੜੀ ਕਰਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-274", "set": "demo", "split": "none", "text": "ਮੈਂ ਮਿਸਤਰੀ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-275", "set": "demo", "split": "none", "text": "ਤਰਖਾਣ ਦਾ ਕੰਮ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-276", "set": "demo", "split": "none", "text": "ਪਲੰਬਰ ਦਾ ਕੰਮ ਕਰਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-277", "set": "demo", "split": "none", "text": "ਬਿਜਲੀ ਦਾ ਕੰਮ ਕਰਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-278", "set": "demo", "split": "none", "text": "ਟਰੱਕ ਚਲਾਉਂਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-279", "set": "demo", "split": "none", "text": "ਆਟੋ ਚਲਾਉਂਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-280", "set": "demo", "split": "none", "text": "ਮੈਂ ਦਰਜ਼ੀ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-281", "set": "demo", "split": "none", "text": "ਸਕਿਉਰਿਟੀ ਗਾਰਡ ਦੀ ਨੌਕਰੀ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-282", "set": "demo", "split": "none", "text": "ਰੇਹੜੀ 'ਤੇ ਸਬਜ਼ੀ ਵੇਚਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-283", "set": "demo", "split": "none", "text": "ਖੇਤਾਂ ਵਿੱਚ ਮਜ਼ਦੂਰੀ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-284", "set": "demo", "split": "none", "text": "ਮੱਝਾਂ ਪਾਲਦਾ ਹਾਂ, ਦੁੱਧ ਵੇਚਦਾ ਹਾਂ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-285", "set": "demo", "split": "none", "text": "ਨਾਈ ਦੀ ਦੁਕਾਨ ਹੈ", "script": "gurmukhi", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-286", "set": "demo", "split": "none", "text": "گھروں میں کام کرتی ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-287", "set": "demo", "split": "none", "text": "ہوٹل میں باورچی ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-288", "set": "demo", "split": "none", "text": "تعمیراتی مزدور ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-289", "set": "demo", "split": "none", "text": "راج مستری کا کام", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-290", "set": "demo", "split": "none", "text": "بڑھئی کا کام کرتا ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-291", "set": "demo", "split": "none", "text": "پلمبر کا کام", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-292", "set": "demo", "split": "none", "text": "بجلی کا کام کرتا ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-293", "set": "demo", "split": "none", "text": "ٹرک ڈرائیور ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-294", "set": "demo", "split": "none", "text": "آٹو رکشہ چلاتا ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-295", "set": "demo", "split": "none", "text": "درزی ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-296", "set": "demo", "split": "none", "text": "سکیورٹی گارڈ کی نوکری", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-297", "set": "demo", "split": "none", "text": "ٹھیلے پر سبزی بیچتا ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-298", "set": "demo", "split": "none", "text": "کھیتوں میں مزدوری کرتا ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-299", "set": "demo", "split": "none", "text": "نائی کی دکان ہے", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}
+{"id": "demo-300", "set": "demo", "split": "none", "text": "ویلڈنگ کا کام کرتا ہوں", "script": "arabic", "gold_family": "", "note": "prepared phrasing, AI-written; not evaluation"}

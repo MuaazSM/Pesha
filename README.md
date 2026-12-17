@@ -177,7 +177,7 @@ all the places that use it:
 |---|---|---|---|---|
 | C1 | `pipeline/embed_docs.py` | build | each view text | none |
 | C2 | `app/embed/api.py` from `/api/search` and `/api/batch` | run, only on a cache miss | the user's query, or each line of a batch (misses sent in batches of 32) | `Q_INSTR` |
-| C3 | `pipeline/embed_queries.py` | build | gate, E1, E2, E3, S1 and S2 (AI-written), the 12 demo and example queries in `eval/demo.jsonl` | `Q_INSTR` |
+| C3 | `pipeline/embed_queries.py` | build | gate, E1, E2, E3, S1 and S2 (AI-written), the demo queries in `eval/demo.jsonl`: 12 examples plus 288 prepared phrasings of common jobs in English, Hinglish and 11 Indian languages, written by an AI assistant so that they answer instantly and still answer if the API is unavailable; they have no labels and are never evaluated | `Q_INSTR` |
 | C3 (gate) | `pipeline/gate.py`, through `embed_queries` | build, once, to choose `Q_INSTR` | the 30 gate queries | both candidate instructions in `config/config.toml` (`q_instr`, `q_instr_alt`) |
 | T1 | `scripts/smoke.py` (`make smoke`) | before any build, to check API access | synthetic texts such as `smoke test text batch 3` (no user or official text) | `Q_INSTR` |
 
