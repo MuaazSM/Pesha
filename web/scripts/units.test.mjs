@@ -34,6 +34,18 @@ test("slip: missing and malformed codes are not looked up", async () => {
   for (const code of bad) assert.equal(isOccupationCode(code), false, JSON.stringify(code));
 });
 
+test("slip: spaces and a trailing full stop or comma from a chat app are removed before the check", async () => {
+  const { isOccupationCode, slipCode } = await load("app/slip/slipCode.ts");
+  for (const raw of [" 7531.0100", "7531.0100 ", "7531.0100.", "7531.0100,", "(7531.0100)", "\t7531.0100\n"]) {
+    const code = slipCode(raw);
+    assert.equal(isOccupationCode(code), raw.startsWith("(") ? false : true, JSON.stringify(raw));
+  }
+  assert.equal(slipCode(null), null);
+  for (const raw of ["abc", "7531", "7531.0100/../x", "<script>", "७५३१.०१००"]) {
+    assert.equal(isOccupationCode(slipCode(raw)), false, JSON.stringify(raw));
+  }
+});
+
 test("slip: only a 404 means 'no such occupation'", async () => {
   const { isNotFound } = await load("app/slip/slipCode.ts");
   assert.equal(isNotFound(404), true);

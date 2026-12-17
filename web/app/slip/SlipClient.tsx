@@ -12,7 +12,7 @@ import { Apprenticeships } from "@/components/Apprenticeships";
 import { Jobs } from "@/components/Jobs";
 import { Notice } from "@/components/Notice";
 import { Schemes } from "@/components/Schemes";
-import { isNotFound, isOccupationCode } from "./slipCode";
+import { isNotFound, isOccupationCode, slipCode } from "./slipCode";
 import styles from "./slip.module.css";
 
 /** Today's date as numbers only (day/month/year), in the en-IN order. */
@@ -23,11 +23,12 @@ function todayNumeric(): string {
 /** Reads ?code= and ?q=, fetches the occupation, and lays out one A5 slip. Rendered inside <Suspense>. */
 export function SlipClient() {
   const params = useSearchParams();
-  const code = params.get("code");
+  const code = slipCode(params.get("code"));
   const words = (params.get("q") ?? "").trim();
   const { t } = useI18n();
   const [record, setRecord] = useState<OccupationRecord | null>(null);
   const [missing, setMissing] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [date, setDate] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -37,6 +38,7 @@ export function SlipClient() {
 
   useEffect(() => {
     setMissing(false);
+    setFailed(false);
     setRecord(null);
     // No code, or not shaped like an occupation code: nothing to look up, so say so instead of an empty slip.
     if (!isOccupationCode(code)) {
@@ -50,8 +52,9 @@ export function SlipClient() {
       })
       .catch((error: unknown) => {
         if (!current) return;
-        // A code the API does not know: say so. Other failures (network, server) leave the slip empty.
-        setMissing(isNotFound(error instanceof ApiError ? error.status : undefined));
+        // A code the API does not know: say so. Other failures (network, server, busy): say to try again.
+        if (isNotFound(error instanceof ApiError ? error.status : undefined)) setMissing(true);
+        else setFailed(true);
       });
     return () => {
       current = false;
@@ -97,6 +100,7 @@ export function SlipClient() {
             </p>
           </>
         )}
+        {failed && <Notice message="SLIP_FAILED" tone="error" />}
         {record && (
           <>
             <p className="slip-show">{t("SLIP_SHOW")}</p>
