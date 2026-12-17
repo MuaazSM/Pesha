@@ -188,6 +188,13 @@ splits only (the gate and the E2 dev split), and the shipped settings stayed as 
 - other BM25 fusion weights (0 to 1); with keyword search switched off, dev Hit@1 is 73.6% against 78.8% as shipped:
   [`reports/q3_fusion_dev.md`](reports/q3_fusion_dev.md).
 
+**Order of occupations inside a family** (dev only, rule written first,
+[`reports/q4_occupation_dev.md`](reports/q4_occupation_dev.md)): on the 585 E2 dev titles whose family Full ranks first
+and whose NCO-2004 code matches one 2015 occupation, the shipped order puts that occupation first in 85.1% of them and
+in the top three in 94.7%; code order does so in 11.6% and 29.1%. These are official index titles, which are close to
+the 2015 titles, so the numbers say little about workers' own words. That is why the batch page lists three
+occupations to check and the e-Shram codes are listed in code order rather than picked.
+
 ## 4. Every model call
 
 Param 2 Embedding is the only model. Every call goes through the Param 2 event API from `app/embed/api.py`; these are
