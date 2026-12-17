@@ -319,53 +319,103 @@
   color: var(--muted);
 }
 
-/* 1024 and up: columns side by side, each opened level keeps its width (3 : 3 : 3 : 3.4). */
+/* 1024 and up. No family open: the divisions in a sidebar, the deepest level as a grid of cards filling the width.
+   A family open: its sibling families, its occupations, and the picked occupation, side by side. */
 @media (min-width: 1024px) {
   .board {
     display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .col,
+  .detail {
+    background: var(--card);
     border: var(--border);
     border-radius: var(--r-card);
-    background: var(--card);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
     overflow: clip;
-  }
-
-  .board[data-columns="1"] {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: calc(100% * 3 / 12.4);
-  }
-
-  .board[data-columns="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: calc(100% * 6 / 12.4);
-  }
-
-  .board[data-columns="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: calc(100% * 9 / 12.4);
-  }
-
-  .board[data-columns="4"] {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3.4fr);
-  }
-
-  .col {
-    border-right: var(--border);
-  }
-
-  .col:last-child {
-    border-right: 0;
   }
 
   .colHead {
     display: flex;
-    align-items: flex-end;
-    min-height: 72px;
-    padding: var(--s-4) 20px;
+    align-items: center;
+    min-height: 60px;
+    padding: var(--s-3) 20px;
     border-bottom: var(--border);
+    background: var(--paper2);
+    color: var(--ink);
   }
 
   .list > li:last-child > .item {
     border-bottom: 0;
+  }
+
+  /* Level 0: the nine divisions as cards. */
+  .board[data-depth="0"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Level 1: divisions on the left, families as cards on the right. */
+  .board[data-depth="1"] {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .board[data-depth="1"] > .col:first-child {
+    position: sticky;
+    top: 96px;
+  }
+
+  .board[data-depth="0"] .current .list,
+  .board[data-depth="1"] .current .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .board[data-depth="0"] .current .item,
+  .board[data-depth="1"] .current .item {
+    height: 100%;
+    min-height: 76px;
+    padding: 16px;
+    border: var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    font-weight: 500;
+    transition: border-color var(--t-fast) var(--ez), box-shadow var(--t-fast) var(--ez), transform var(--t-fast) var(--ez);
+  }
+
+  .board[data-depth="0"] .current .item:hover,
+  .board[data-depth="1"] .current .item:hover {
+    background: var(--card);
+    border-color: var(--ink);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Level 2: the divisions are in the breadcrumb, so the columns are families, occupations and the record. */
+  .board[data-depth="2"] .ancestor {
+    display: none;
+  }
+
+  .board[data-depth="2"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .board[data-depth="2"][data-columns="4"] {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .board[data-depth="2"] .siblings .list {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .detail {
+    position: sticky;
+    top: 96px;
+    padding: var(--s-5) 28px;
   }
 }
 
