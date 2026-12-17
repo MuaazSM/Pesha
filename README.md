@@ -56,7 +56,7 @@ It is an unofficial tool, not a government document.
   official descriptions, a line saying which stored text matched, and a "may not fit" notice when the best match is
   weak. "Compare with keyword search" shows plain keyword search beside it.
 - **Many at once** (`/batch`): up to 200 descriptions pasted or read from a CSV file in the browser; the closest family
-  for each line with its three most similar occupations to check (similarity order, not a measured pick), the
+  for each line with its three most similar occupations to check (similarity order; measured on official index titles only, [`reports/q4_occupation_dev.md`](reports/q4_occupation_dev.md)), the
   family's e-Shram codes, the next two families for lines to check, and a UTF-8 CSV to download. Each line is ranked
   exactly as `/search` would rank it.
 - **The code e-Shram accepts**: e-Shram registration offers 382 occupations
@@ -384,4 +384,4 @@ about how the model works inside.
 
 - e-Shram's own search: we have not tested it and make no claim about it. The only comparison here is plain keyword
   search (BM25) over the same official text.
-- Languages beyond Hindi and English: not measured.
+- Accuracy on real people's own descriptions, in any language, Hindi and English included: not measured (that is E3).
