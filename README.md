@@ -47,8 +47,9 @@ It is an unofficial tool, not a government document.
   official descriptions, a line saying which stored text matched, and a "may not fit" notice when the best match is
   weak. "Compare with keyword search" shows plain keyword search beside it.
 - **Many at once** (`/batch`): up to 200 descriptions pasted or read from a CSV file in the browser; the closest family
-  and occupation for each line, the next two families for lines to check, and a UTF-8 CSV to download. Each line is
-  ranked exactly as `/search` would rank it.
+  for each line with its three most similar occupations to check (similarity order, not a measured pick), the
+  family's e-Shram codes, the next two families for lines to check, and a UTF-8 CSV to download. Each line is ranked
+  exactly as `/search` would rank it.
 - **The code e-Shram accepts**: e-Shram registration offers 382 occupations
   ([`NCO-codes5.pdf`](https://register.eshram.gov.in/assets/file/NCO-codes5.pdf)). Every family card and batch row lists
   all occupations of that family that are on this list, in code order, each with its 8-digit code, NCO title and
@@ -173,6 +174,13 @@ The query instruction was chosen on the gate (30 queries we wrote ourselves) aft
 documents are embedded with no instruction, so the choice changes only how queries are embedded. The comparison is in
 [`reports/gate.json`](reports/gate.json). Whether fusion beats dense search alone on real people's descriptions is not
 measured (that needs E3).
+
+**Experiments we tried and did not adopt.** Each rule was written down before the numbers were computed, on dev
+splits only (the gate and the E2 dev split), and the shipped settings stayed as they were:
+- e-Shram role names added to keyword search: [`reports/q1_dev.md`](reports/q1_dev.md).
+- a top-1/top-2 margin for the "may not fit" notice: [`reports/q2_margin_dev.md`](reports/q2_margin_dev.md).
+- other BM25 fusion weights (0 to 1); with keyword search switched off, dev Hit@1 is 73.6% against 78.8% as shipped:
+  [`reports/q3_fusion_dev.md`](reports/q3_fusion_dev.md).
 
 ## 4. Every model call
 

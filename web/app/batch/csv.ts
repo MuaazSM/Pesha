@@ -72,8 +72,7 @@ const COLUMNS = [
   "status",
   "family_code",
   "family_title",
-  "occupation_code",
-  "occupation_title",
+  "occupations_most_similar_first",
   "eshram_codes",
   "eshram_code_if_single",
   "family_2_code",
@@ -108,7 +107,6 @@ export function resultsCsv(rows: BatchRow[]): string {
   const lines = [COLUMNS.join(",")];
   for (const row of rows) {
     const [f1, f2, f3] = row.families;
-    const occ = f1?.occupations[0];
     lines.push(
       [
         row.line,
@@ -116,8 +114,7 @@ export function resultsCsv(rows: BatchRow[]): string {
         row.status,
         f1?.family_code,
         f1?.family_title,
-        occ?.code,
-        occ?.title,
+        (f1?.occupations ?? []).map((o) => `${o.code} ${o.title}`).join(" | "),
         eshramCodesCell(row),
         row.eshram_codes.length === 1 ? row.eshram_codes[0].code : "",
         f2?.family_code,

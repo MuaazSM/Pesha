@@ -84,7 +84,7 @@ export const STRINGS = {
   BATCH_COL_LINE: { en: "Line", hi: "लाइन" },
   BATCH_COL_TEXT: { en: "Description", hi: "विवरण" },
   BATCH_COL_FAMILY: { en: "Closest family", hi: "सबसे नज़दीकी परिवार" },
-  BATCH_COL_OCCUPATION: { en: "Closest occupation", hi: "सबसे नज़दीकी व्यवसाय" },
+  BATCH_COL_OCCUPATION: { en: "Occupations to check, most similar first", hi: "जाँचने के लिए व्यवसाय, सबसे मिलते-जुलते पहले" },
   BATCH_COL_STATUS: { en: "Status", hi: "स्थिति" },
   BATCH_STATUS_OK: { en: "ok", hi: "ठीक" },
   BATCH_STATUS_CHECK: { en: "check", hi: "जाँचें" },

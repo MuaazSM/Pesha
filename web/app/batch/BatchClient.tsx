@@ -447,15 +447,20 @@ function EshramTag({ jobRole }: { jobRole: string }) {
   );
 }
 
-function OccupationValue({ hit }: { hit: OccupationHit }) {
+/** The top family's occupations, most similar to the line first (vector similarity, not a measured pick). */
+function OccupationList({ hits }: { hits: OccupationHit[] }) {
+  if (hits.length === 0) return <Empty />;
   return (
-    <div className={styles.value}>
-      <OccupationCode code={hit.code} />
-      <span className={styles.official} lang="en">
-        {hit.title}
-      </span>
-      {hit.eshram && <EshramTag jobRole={hit.eshram.job_role} />}
-    </div>
+    <ul className={styles.eshramList}>
+      {hits.map((hit) => (
+        <li key={hit.code} className={styles.eshramItem}>
+          <OccupationCode code={hit.code} size="sm" />
+          <span className={styles.official} lang="en">
+            {hit.title}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -491,7 +496,7 @@ function TableRow({ row }: { row: BatchRow }) {
   const { t } = useI18n();
   const check = needsCheck(row.status);
   const [first, ...others] = row.families;
-  const occupation = first?.occupations[0];
+  const occupations = first?.occupations ?? [];
 
   return (
     <tr className={rowTone(row.status)}>
@@ -501,7 +506,7 @@ function TableRow({ row }: { row: BatchRow }) {
         {first ? <FamilyValue family={first} /> : <Empty />}
         {check && <NextFamilies families={others} />}
       </td>
-      <td>{occupation ? <OccupationValue hit={occupation} /> : <Empty />}</td>
+      <td><OccupationList hits={occupations} /></td>
       <td><EshramList codes={row.eshram_codes} /></td>
       <td>
         <div className={styles.statusCell}>
@@ -522,7 +527,7 @@ function RowCard({ row }: { row: BatchRow }) {
   const { t } = useI18n();
   const check = needsCheck(row.status);
   const [first, ...others] = row.families;
-  const occupation = first?.occupations[0];
+  const occupations = first?.occupations ?? [];
 
   return (
     <li className={`${styles.card} ${rowTone(row.status)}`}>
@@ -544,10 +549,10 @@ function RowCard({ row }: { row: BatchRow }) {
               {check && <NextFamilies families={others} />}
             </>
           )}
-          {occupation && (
+          {occupations.length > 0 && (
             <>
               <p className={styles.key}>{t("BATCH_COL_OCCUPATION")}</p>
-              <OccupationValue hit={occupation} />
+              <OccupationList hits={occupations} />
             </>
           )}
           <p className={styles.key}>{t("BATCH_COL_ESHRAM")}</p>
