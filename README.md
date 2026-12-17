@@ -10,7 +10,7 @@ spreadsheet. It says when it is not sure.
 |---|---|
 | Registration desks (e-Shram, CSC operators, labour offices) | type what the worker says, copy the official code into the form, print a slip for the worker |
 | NGOs, unions, researchers, survey teams | paste a list or open a CSV of descriptions and download codes for every line; lines marked "check" go to a person |
-| Workers and job seekers | see the official name of their work, its description, the NSQF training packs for it and related occupations |
+| Workers and job seekers, on their own phone | type their work in their own words on the **Find my code** page or send it to the **WhatsApp** number, pick their occupation, keep the code as a slip, and see real job posts, paid apprenticeships and government schemes for that work, from official portals |
 
 **Any Indian language in.** The official texts are in English. Param 2 Embedding matches meaning across languages,
 so a description in Tamil, Bengali or Urdu can still find them, where keyword search cannot match a single word.
@@ -71,6 +71,34 @@ It is an unofficial tool, not a government document.
 - **Worker slip** (`/slip`): one A5 page with the code, title, official description and the worker's own words.
 - **Interface in English and Hindi**; input in any language.
 
+**How it reaches people**
+
+A worker usually needs an occupation code at one moment: when registering for e-Shram, a welfare board or a
+scheme, often at a Common Service Centre or a help desk. Pesha meets them there and before it:
+
+- **Find my code** (`/me/`), for the worker alone on a phone: opens in Hindi, one large box, the closest official
+  occupations with large codes and e-Shram's role name, and one button, "This is my work: make my slip". If unsure, it
+  says so and tells them to show the page at their registration centre.
+- **The slip they keep**: "Show this code when you register", printable, and **Send to my phone** opens the phone's
+  own share menu (WhatsApp, SMS). The link carries the code only, never the worker's words.
+- **On the home screen**: a web app manifest, so a worker or a field volunteer can add Pesha to their phone's home
+  screen; it opens straight into Find my code.
+- **On WhatsApp** (`scripts/whatsapp_bot.py`, `make whatsapp`): a worker sends a line about their work and gets back
+  the closest codes, official titles, e-Shram role names, slip links and job posts. The bot asks the same
+  `/api/search`; every word it sends is a fixed interface string, official text, or a job post as published. It runs
+  through [GoWA](https://github.com/aldinokemal/go-whatsapp-web-multidevice), an unofficial WhatsApp Web client, on
+  a spare number.
+- **Jobs for the work**: real job posts from the government's
+  [National Career Service portal](https://ncs.gov.in/job-listing), shown under the family on Find my code, the slip,
+  search results and in WhatsApp replies, each linking to the post on NCS (see [Data](#5-data)).
+- **Paid apprenticeships**: openings from the government's
+  [Apprenticeship portal](https://www.apprenticeshipindia.gov.in/apprenticeship/opportunity) for the same family,
+  with employer, place and the monthly stipend the portal lists.
+- **Schemes that name the work**: PM Vishwakarma, PM SVANidhi, PMMSY and PM-SYM, shown under a family only when the
+  scheme's own page names that trade (for example "Tailor (Darzi)" under 7531), with the official link and the
+  page's own sentence on who it is for. The tool does not decide eligibility and says so.
+- **Help desks, NGOs and survey teams** use Search and Many at once, as above.
+
 ## 2. Try it
 
 - Live demo: not deployed yet; run it locally with `make run` (see [Run it](#6-run-it)).
@@ -83,6 +111,11 @@ Screenshots of the local build (`make run`), 17 Dec: one search, and the batch p
 ![Search: a Hinglish description, the closest family, and every e-Shram code in that family](reports/screens/search.png)
 
 ![Batch: each line with its closest family, the occupations to check and the family's e-Shram codes](reports/screens/batch.png)
+
+Find my code at phone width (390 px), with the Bengali example "আমি দর্জি, জামাকাপড় সেলাই করি" ("I am a tailor, I sew
+clothes"): the closest occupations with large codes, then the scheme that names the trade and the NCS job posts.
+
+<img src="reports/screens/worker-codes.png" alt="Find my code on a phone: three tailoring occupations with large codes" width="300"> <img src="reports/screens/worker-help.png" alt="Under the codes: PM Vishwakarma names Tailor (Darzi), then job posts from the National Career Service" width="300">
 
 Under every result list, one line says where the answer came from: the Param 2 API, a Param 2 vector computed
 earlier for that exact text (the cache), or keyword search only with no model used.
@@ -223,6 +256,10 @@ No model weights are downloaded or run anywhere, on the server or on a laptop.
 code order, with code, NCO title and e-Shram's job-role name as published. Nothing is scored or ranked, because
 occupation-level accuracy is not measured.
 
+**The WhatsApp bot makes no new call.** It sends the worker's message to the same `/api/search` as the website, so
+the only model call is C2 above, on a cache miss. **Job posts make no call.** They are a lookup by family code in a
+file built from the NCS portal (`pipeline/build_jobs.py`).
+
 **Related families make no call.** `/api/related/{family}` compares the stored family-view vectors from C1 with each
 other (cosine similarity, top 5). It is arithmetic on vectors already in `index/`, not a model call.
 
@@ -271,6 +308,9 @@ the final image. There is no UI kit, icon font, analytics or font CDN: fonts are
 | Volume II-B | https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_II-B-2015.pdf | descriptions, Divisions 6 to 9 | ingested |
 | NCO-2004 alphabetical index | https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf, no longer served; we use the Internet Archive copy of that address captured on 13 December 2024 (hash also in [`reports/index2004_parse.json`](reports/index2004_parse.json)): https://web.archive.org/web/20241213092149/https://dge.gov.in/dge/sites/default/files/2023-07/AlphabeticalIndex.pdf (SHA-256 `563bcd3559d683905589d50f6a66292ecb600a31ba1d4f2cab0e959db2858e92`) | E2 | ingested |
 | e-Shram NCO code list | https://register.eshram.gov.in/assets/file/NCO-codes5.pdf | the e-Shram tag on occupation rows: the job-role name e-Shram uses for that code, shown as published (`pipeline/parse_eshram.py` → `data/processed/eshram.jsonl`) | 382 rows, 379 of their codes are NCO-2015 occupations in our index; the source has no row numbered 380 ([`reports/eshram_parse.json`](reports/eshram_parse.json)). It has no Hindi text ([`reports/hindi_check.json`](reports/hindi_check.json): 0 Devanagari characters), so E1 and the Hindi family-name view are not built. Adding its role names to keyword search was measured on dev splits and not adopted ([`reports/q1_dev.md`](reports/q1_dev.md)) |
+| National Career Service job posts | https://ncs.gov.in/job-listing (public search, no login); each post then opened on its own page `https://ncs.gov.in/job-listing/applying?id=<id>` | job posts under a family (`pipeline/build_jobs.py` → `data/processed/jobs_ncs.csv`, `web/public/jobs.json`) | 847 posts found by 70 keyword searches on 17 December 2026; 841 opened and read on their own page (6 could not be read and are left out); 356 kept in 35 families by the title rules, at most 25 a family |
+| Apprenticeship portal openings | https://api.apprenticeshipindia.gov.in/opportunities/search, by exact course name; public pages `https://www.apprenticeshipindia.gov.in/apprenticeship/opportunity-view/<id>` | paid apprenticeships under a family (`pipeline/build_apprenticeships.py`; course → family table `data/processed/jobs_apprentice_courses.json`) | 2,258 openings read on 17 December 2026 for 21 families; up to 25 a family shown, newest first |
+| Government schemes | official pages of PM Vishwakarma, PM SVANidhi, PMMSY and PM-SYM (URLs, dates and verbatim quotes in [`reports/schemes_sources.md`](reports/schemes_sources.md)) | "schemes that name this kind of work" under a family (`pipeline/build_schemes.py`) | 4 schemes; 28 of 49 named trades mapped to 21 families, 21 skipped as ambiguous (listed in the report); BOCW and PM-JAY pages could not be read and are not included |
 
 **Date ingested:** 17 December 2026 (from `git log` of `data/processed/occupations.jsonl`).
 
@@ -351,7 +391,8 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   (sanitation worker) puts 5414 Security Guards first, and "सिलाई मशीन पर ब्लाउज़ सिलती हूँ" (sewing blouses on a
   machine) puts 8152 Weaving and Knitting Machine Operators first, with 8153 Sewing Machine Operators second. Marked
   "may not fit": "ami rajmistri, deyal gathi" (Bengali in Latin letters, mason) puts 1112 first, and "jhadu pocha ka
-  kaam" (sweeping and mopping) puts 9211 Crop Farm Labourers first. Informal words with two meanings,
+  kaam" (sweeping and mopping) puts 9211 Crop Farm Labourers first; "darzi hoon, kapde silta hoon" (tailor) puts 9121
+  Hand Launderers and Pressers first, marked "may not fit". Informal words with two meanings,
   or rare romanised words, are where it fails.
 - **Batch.** Up to 200 lines per request, each at most 500 characters (a longer line rejects the whole request,
   naming only line numbers). A batch costs one search per line that is not already in the query cache (at least one),
@@ -359,6 +400,17 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   quota than single searches. If the API fails partway, the remaining lines fall back to keyword search and are
   marked "check". Downloaded cells that begin with `=`, `+`, `-` or `@` get a leading apostrophe so a spreadsheet
   does not run them as formulas.
+- **Schemes are named, not judged.** A scheme appears only where its own page names the trade; whether a worker is
+  eligible is not checked. BOCW and PM-JAY were not included because their official pages could not be read.
+- **Apprenticeships are a snapshot** read on 17 December 2026; a course joins a family only by its exact name.
+- **Job posts are a snapshot.** They were read from the NCS portal on 17 December 2026 and are not refreshed; some
+  will already be filled. Each links to its own NCS page. A post joins a family only by a fixed rule on its title, so
+  a post can sit under a near family (for example a "Fitter" post under 7233), and families without a rule show no
+  posts. Posts with a phone number in the title or naming work abroad are left out; the rest are not vetted beyond
+  being on the government portal. The screens say "never pay anyone for a job".
+- **WhatsApp through GoWA.** GoWA is an unofficial WhatsApp Web client; WhatsApp may block a number that uses it, so
+  it runs on a spare number. It runs where `make whatsapp` runs, not on the hosted site, and slip links in replies
+  point to `PUBLIC_URL`.
 - **Not deployed.** There is no public deployment yet. The live timing above is from a local server.
 
 **Ten failures.** These are the first ten E2 test queries, in id order, where Full's top family is not the gold
