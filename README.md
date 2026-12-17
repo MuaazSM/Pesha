@@ -17,6 +17,15 @@ so a description in Tamil, Bengali or Urdu can still find them, where keyword se
 How accurate this is for each language on real people's descriptions is **not measured yet** (that is E3, below);
 the S2 language check further down uses sentences an AI assistant wrote, so it shows the behaviour, not accuracy.
 
+**What is measured, and what is not**
+
+| | Result | Source |
+|---|---|---|
+| Official NCO-2004 index titles (E2 test, 3,225 titles) | right family first 77.4%, in the top five 92.6% | [`reports/eval.md`](reports/eval.md) |
+| Order of occupations inside the right family (E2 dev, 585 titles) | right occupation first 85.1%, in the top three 94.7% | [`reports/q4_occupation_dev.md`](reports/q4_occupation_dev.md) |
+| Real workers' own descriptions, any language (E3) | **not measured** | [Results](#3-results) |
+| Descriptions an AI assistant wrote in 12 languages (S1, S2) | shown below as behaviour, **not evidence** | [Results](#3-results) |
+
 **Example: `courier ke parcel ghar ghar deliver karta hoon`** ("I deliver courier parcels door to door"; try it in
 the Compare view). From [`reports/first_screen.md`](reports/first_screen.md), written by `make readme` from the stored
 query vectors:
@@ -338,7 +347,11 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   notice): "tea stall" puts 8160 Food and Related Products Machine Operators first, "maid" puts 5311 Child Care Workers
   first (9111 Domestic Cleaners and Helpers is second), "kapde press karta hoon" (ironing clothes) puts 7321 Pre-Press
   Technicians first, and "gaadi ka mistri" (car mechanic) puts 8322 Car, Taxi and Van Drivers first. "raj mistri ka
-  kaam" (mason) puts 1112 Senior Government Officials first, marked "may not fit". Informal words with two meanings,
+  kaam" (mason) puts 1112 Senior Government Officials first, marked "may not fit". Also confident: "safai karmachari"
+  (sanitation worker) puts 5414 Security Guards first, and "सिलाई मशीन पर ब्लाउज़ सिलती हूँ" (sewing blouses on a
+  machine) puts 8152 Weaving and Knitting Machine Operators first, with 8153 Sewing Machine Operators second. Marked
+  "may not fit": "ami rajmistri, deyal gathi" (Bengali in Latin letters, mason) puts 1112 first, and "jhadu pocha ka
+  kaam" (sweeping and mopping) puts 9211 Crop Farm Labourers first. Informal words with two meanings,
   or rare romanised words, are where it fails.
 - **Batch.** Up to 200 lines per request, each at most 500 characters (a longer line rejects the whole request,
   naming only line numbers). A batch costs one search per line that is not already in the query cache (at least one),
