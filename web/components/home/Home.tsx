@@ -2,12 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { evalReport } from "@/lib/api";
 import { APP_CHIPS, LANDING_CHIPS } from "@/lib/examples";
 import { README_URL } from "@/lib/links";
 import { textLang, useI18n } from "@/lib/i18n";
 import type { StringKey } from "@/lib/strings";
-import type { EvalReport, Proportion } from "@/lib/types";
 import { SiteHeader } from "../SiteHeader";
 import styles from "./Home.module.css";
 
@@ -66,7 +64,7 @@ function workerHref(q: string): string {
 }
 
 /** The landing page, laid out like a public-service portal: hero with a phone showing a real result, a hashtag band,
- *  what a worker gets, three steps, about, organisations, measured results from /api/eval, and questions.
+ *  what a worker gets, three steps, about, organisations, promises, and questions.
  *  Content is visible without scripts; scripts only add a fade as sections scroll in. */
 export function Home() {
   const { t } = useI18n();
@@ -383,60 +381,17 @@ function FaqArt() {
   );
 }
 
-function measuredRate(p: Proportion | undefined): number | null {
-  return p && typeof p.rate === "number" && p.n > 0 ? p.rate : null;
-}
-
-/** Results from /api/eval (E3, the system that ships), counted up as they scroll in. Nothing shows without a report. */
+/** Why a worker can trust it: the promises, and examples of what people type. No scores on this page. */
 function Impact() {
   const { t } = useI18n();
-  const [report, setReport] = useState<EvalReport | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    evalReport()
-      .then((r) => live && setReport(r))
-      .catch(() => live && setReport(null));
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  const e3 = report?.sets?.e3;
-  const systems = e3 && e3.status === "run" ? e3.systems : null;
-  const top5 = measuredRate(systems?.full?.hit5);
-  const top1 = measuredRate(systems?.full?.hit1);
-  const base = measuredRate(systems?.bm25?.hit5);
-  const n = systems?.full?.hit5?.n ?? null;
 
   return (
     <section className={`${styles.section} ${styles.impact}`}>
       <div className={styles.wrap}>
         <header className={`${styles.head} ${styles.center}`} data-reveal="">
-          <p className={styles.kick}>{t("HM_RESULTS_KICK")}</p>
-          <h2 className={styles.title}>{t("LP_RESULTS_TITLE")}</h2>
+          <p className={styles.kick}>{t("HM_WHY_KICK")}</p>
+          <h2 className={styles.title}>{t("HM_WHY_TITLE")}</h2>
         </header>
-        {top5 !== null && top1 !== null && n !== null && (
-          <div className={styles.statCards}>
-            <div className={`${styles.statCard} ${styles.statA}`} data-reveal="">
-              <CountUp to={Math.round(top5 * 100)} suffix="%" />
-              <span>{t("LP_STAT_TOP5")}</span>
-            </div>
-            <div className={`${styles.statCard} ${styles.statB}`} data-reveal="">
-              <CountUp to={Math.round(top1 * 100)} suffix="%" />
-              <span>{t("LP_STAT_TOP1")}</span>
-            </div>
-            <div className={`${styles.statCard} ${styles.statC}`} data-reveal="">
-              <CountUp to={n} suffix="" />
-              <span>{t("HM_STAT_N")}</span>
-            </div>
-          </div>
-        )}
-        {base !== null && (
-          <p className={styles.statFoot} data-reveal="">
-            {t("LP_STAT_BASE")} <span lang="en">{Math.round(base * 100)}%</span>
-          </p>
-        )}
         <ul className={styles.promises}>
           {PROMISES.map((p) => (
             <li key={p.title} data-reveal="">
@@ -463,47 +418,7 @@ function Impact() {
           ))}
         </div>
       </div>
-      <div className={styles.center}>
-        <a className={styles.outlineBtn} href={README_URL} rel="noreferrer">
-          {t("HM_REPORT")} <Arrow />
-        </a>
-      </div>
     </section>
-  );
-}
-
-function CountUp({ to, suffix }: { to: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(to);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setValue(0);
-    let frame = 0;
-    const seen = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      seen.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const k = Math.min(1, (now - start) / 1400);
-        setValue(Math.round(to * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    });
-    seen.observe(node);
-    return () => {
-      seen.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [to]);
-
-  return (
-    <span ref={ref} className={styles.statNum} lang="en">
-      {value}
-      {suffix}
-    </span>
   );
 }
 

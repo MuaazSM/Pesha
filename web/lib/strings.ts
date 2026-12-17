@@ -254,6 +254,8 @@ export const STRINGS = {
   HM_ABOUT_KICK: { en: "About Pesha", hi: "पेशा के बारे में" },
   HM_DOORS_KICK: { en: "For organisations", hi: "संस्थाओं के लिए" },
   HM_RESULTS_KICK: { en: "Results", hi: "नतीजे" },
+  HM_WHY_KICK: { en: "Our promise", hi: "हमारा वादा" },
+  HM_WHY_TITLE: { en: "Made for workers, and honest with them", hi: "मज़दूरों के लिए बना, उनके साथ ईमानदार" },
   HM_FAQ_KICK: { en: "Questions", hi: "सवाल" },
   HM_FAQ_TITLE: { en: "Frequently asked questions", hi: "अक्सर पूछे जाने वाले सवाल" },
   HM_FAQ_Q1: { en: "Is this a government website?", hi: "क्या यह सरकारी वेबसाइट है?" },

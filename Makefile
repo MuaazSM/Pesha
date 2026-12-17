@@ -32,7 +32,7 @@ calibrate:
 eval:
 	$(PY) -m evalkit.report
 readme:
-	$(PY) -m scripts.first_screen && $(PY) scripts/readme_tables.py
+	$(PY) -m scripts.first_screen
 web:
 	cd web && npm ci && NEXT_TELEMETRY_DISABLED=1 npm run build && node --test scripts/check-build.mjs scripts/units.test.mjs
 run:
