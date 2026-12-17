@@ -6,7 +6,7 @@
 > words on the live site or the WhatsApp bot may show an error. The example searches still work: their Param 2
 > vectors were computed earlier and are stored in `eval/`.
 
-**Slides:** [`Pesha_deck.pptx`](Pesha_deck.pptx) (also as [`Pesha_deck.pdf`](Pesha_deck.pdf)), six slides with a user story.
+**Slides:** [`Pesha_deck.pptx`](Pesha_deck.pptx) (also as [`Pesha_deck.pdf`](Pesha_deck.pdf)), eight slides with a user story, by Muaaz & Vaishnavi.
 
 **A worker describes their job in their own words, in any Indian language. Pesha returns the official NCO-2015
 occupation, with its code and the government's own description.** One worker at a time, or two hundred from a
@@ -496,4 +496,4 @@ model works inside.
 - **Archive:** the Internet Archive copy of the NCO-2004 index (see [Data](#5-data)).
 - **Fonts:** IBM Plex, under the SIL Open Font License, served from this site.
 - **E3 descriptions:** written by friends of the team about people they know; labelled by two of us.
-- **Team:** built for the BharatGen Embeddathon 2026 by MuaazSM and vaishp1005 (GitHub).
+- **Team:** built for the BharatGen Embeddathon 2026 by Muaaz and Vaishnavi (GitHub: MuaazSM, vaishp1005).
