@@ -321,8 +321,12 @@ Other commands: `make test`, `make audit`, `make smoke` (checks API access), `ma
   interface itself is in English and Hindi only.
 - **Known misses we have seen** (single examples from trying the tool, not measured): "mobile repair shop" finds
   "Mobile Equipment Maintenance" (mobile machinery) instead of phone repair; "naai ka kaam, baal kaatna" (barber)
-  does not find Hairdressers, though it is marked "check". Informal words with two meanings, or rare romanised words,
-  are where it fails.
+  does not find Hairdressers, though it is marked "check". Some misses are confident (shown without the "may not fit"
+  notice): "tea stall" puts 8160 Food and Related Products Machine Operators first, "maid" puts 5311 Child Care Workers
+  first (9111 Domestic Cleaners and Helpers is second), "kapde press karta hoon" (ironing clothes) puts 7321 Pre-Press
+  Technicians first, and "gaadi ka mistri" (car mechanic) puts 8322 Car, Taxi and Van Drivers first. "raj mistri ka
+  kaam" (mason) puts 1112 Senior Government Officials first, marked "may not fit". Informal words with two meanings,
+  or rare romanised words, are where it fails.
 - **Batch.** Up to 200 lines per request, each at most 500 characters (a longer line rejects the whole request,
   naming only line numbers). A batch costs one search per line that is not already in the query cache (at least one),
   charged at once against the same per-address day limit as search, so batch cannot spend more of the shared API

@@ -70,7 +70,7 @@ export const STRINGS = {
   NAV_BATCH: { en: "Many at once", hi: "एक साथ कई" },
   NAV_BROWSE: { en: "Browse the list", hi: "सूची देखें" },
   BATCH_TITLE: { en: "Code many workers at once", hi: "एक साथ कई कामगारों का कोड" },
-  BATCH_SUB: { en: "Paste one description per line, in any language, or open a CSV file. You get the closest official occupation for each line, and every line the tool is unsure about is marked for a person to check.", hi: "हर लाइन में एक विवरण चिपकाइए, किसी भी भाषा में, या CSV फ़ाइल खोलिए। हर लाइन के लिए सबसे नज़दीकी आधिकारिक व्यवसाय मिलेगा, और जिस लाइन पर टूल को भरोसा नहीं है उसे किसी व्यक्ति के जाँचने के लिए चिह्नित किया जाएगा।" },
+  BATCH_SUB: { en: "Paste one description per line, in any language, or open a CSV file. You get the closest official occupation family for each line, with its occupations and e-Shram codes to choose from, and every line the tool is unsure about is marked for a person to check.", hi: "हर लाइन में एक विवरण चिपकाइए, किसी भी भाषा में, या CSV फ़ाइल खोलिए। हर लाइन के लिए सबसे नज़दीकी आधिकारिक व्यवसाय परिवार मिलेगा, चुनने के लिए उसके व्यवसायों और ई-श्रम कोड के साथ, और जिस लाइन पर टूल को भरोसा नहीं है उसे किसी व्यक्ति के जाँचने के लिए चिह्नित किया जाएगा।" },
   BATCH_INPUT_LABEL: { en: "Descriptions, one per line", hi: "विवरण, हर लाइन में एक" },
   BATCH_OPEN_CSV: { en: "Open a CSV file", hi: "CSV फ़ाइल खोलें" },
   BATCH_CSV_HINT: { en: "The first column of each row is used. A first row named text or description is skipped.", hi: "हर पंक्ति का पहला कॉलम लिया जाता है। text या description नाम की पहली पंक्ति छोड़ दी जाती है।" },
