@@ -1,85 +1,170 @@
 /* Worker slip (/slip): content styles, plus one A5 page when printed. Loaded only by app/slip/page.tsx.
-   Plain black on white, no logo, emblem or signature line. */
+   Ink on white, no logo, emblem or signature line. Long descriptions print in smaller tiers (over 900 and over
+   1500 characters) so the slip stays on one page; the text itself is never shortened. */
 
 .slip-sheet {
   page: slip;
-  color: var(--ink);
-  font-size: 11pt;
-  line-height: 1.4;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+}
+
+.slip-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .slip-app {
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  color: var(--ink-muted);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.slip-app-en {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.slip-app-hi {
+  font-family: var(--f-deva);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.slip-app-d {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--muted);
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+
+.slip-date {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 .slip-heading {
-  font-family: var(--font-serif);
-  font-size: var(--h3-size);
-  line-height: var(--h3-lh);
-  font-weight: 600;
-  color: var(--indigo-900);
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: var(--s-2);
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .slip-heading:lang(hi) {
   font-family: var(--font-deva);
-  font-size: var(--deva-h3-size);
-  line-height: var(--deva-h3-lh);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .slip-code {
-  font-size: var(--code-family-size);
-  line-height: var(--code-family-lh);
+  margin-top: var(--s-4);
 }
 
 .slip-title {
-  font-size: var(--h3-size);
-  line-height: var(--h3-lh);
-  font-weight: 600;
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .slip-path {
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  color: var(--ink-muted);
+  margin-top: var(--s-3);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.slip-sep {
+  color: var(--line);
+}
+
+.slip-family-code {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .slip-description {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ddd6c7;
   white-space: pre-line;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.slip-label {
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  font-weight: 600;
-  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .slip-words {
-  border-top: var(--border);
-  padding-top: var(--s-3);
+  margin-top: 22px;
+  padding: var(--s-4) 18px;
+  background: #f6f3ec;
+  border-radius: 6px;
 }
 
-.slip-date {
-  margin-top: auto;
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
-  font-variant-numeric: tabular-nums;
+.slip-label {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.slip-label:lang(hi) {
+  line-height: 1.6;
+}
+
+.slip-words-text {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.slip-source {
+  margin-top: 18px;
+  margin-bottom: var(--s-5); /* keeps a gap above the boxed line when the sheet is full */
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .slip-unofficial {
-  border: 1px solid var(--ink);
-  padding: var(--s-3);
-  font-size: var(--small-size);
-  line-height: var(--small-lh);
+  margin-top: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-code);
+  padding: var(--s-3) var(--s-4);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
 }
 
 .slip-unofficial:lang(hi) {
@@ -119,8 +204,39 @@
     border: 0;
     box-shadow: none;
     font-size: 10.5pt;
-    gap: 2.5mm;
+    line-height: 1.4;
     break-inside: avoid;
+  }
+
+  .slip-page .slip-top {
+    padding-bottom: 2.5mm;
+  }
+
+  .slip-page .slip-heading {
+    margin-top: 4mm;
+    font-size: 9pt;
+  }
+
+  .slip-page .slip-code {
+    margin-top: 2.5mm;
+  }
+
+  .slip-page .slip-title {
+    margin-top: 2.5mm;
+    font-size: 16pt;
+  }
+
+  .slip-page .slip-path {
+    margin-top: 2mm;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  .slip-page .slip-description {
+    margin-top: 3mm;
+    padding-top: 3mm;
+    font-size: 10.5pt;
+    line-height: 1.4;
   }
 
   .slip-page .slip-description[data-length="long"] {
@@ -133,11 +249,46 @@
     line-height: 1.25;
   }
 
+  .slip-page .slip-words {
+    margin-top: 3mm;
+    padding: 2.5mm 3mm;
+  }
+
+  .slip-page .slip-label {
+    font-size: 8.5pt;
+  }
+
+  .slip-page .slip-words-text {
+    margin-top: 1mm;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .slip-page .slip-source {
+    margin-top: 2.5mm;
+    margin-bottom: 0;
+    font-size: 8pt;
+  }
+
+  .slip-page .slip-unofficial {
+    margin-top: 4mm;
+    padding: 2mm 3mm;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
   .slip-heading,
   .slip-title,
   .slip-label,
   .slip-app,
-  .slip-path {
+  .slip-path,
+  .slip-date,
+  .slip-unofficial {
     color: #000;
+  }
+
+  .slip-unofficial,
+  .slip-top {
+    border-color: #000;
   }
 }

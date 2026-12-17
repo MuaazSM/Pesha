@@ -3,7 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { occupation } from "@/lib/api";
-import { textLang, useI18n } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { langOf } from "@/lib/script";
+import { str } from "@/lib/strings";
 import type { OccupationRecord } from "@/lib/types";
 import { OccupationCode } from "@/components/Code";
 import styles from "./slip.module.css";
@@ -52,18 +54,27 @@ export function SlipClient() {
         </button>
       </div>
       <article className={`slip-sheet ${styles.sheet}`}>
-        <p className="slip-app">{t("APP_NAME")}</p>
+        <div className="slip-top">
+          <span className="slip-app" aria-hidden="true">
+            <span className="slip-app-en" lang="en">{str("APP_WORDMARK", "en")}</span>
+            <span className="slip-app-hi" lang="hi">{str("APP_WORDMARK", "hi")}</span>
+            <span className="slip-app-d">{t("APP_DESCRIPTOR")}</span>
+          </span>
+          <span className="visually-hidden">{t("APP_NAME")}</span>
+          <span className="slip-date">{date}</span>
+        </div>
         <h1 className="slip-heading">{t("SLIP_TITLE")}</h1>
         {record && (
           <>
             <div className="slip-code">
-              <OccupationCode code={record.code} />
+              <OccupationCode code={record.code} size="lg" />
             </div>
             <h2 className="slip-title" lang="en">
               {record.title}
             </h2>
-            <p className="slip-path" lang="en">
-              {record.division_title} › {record.family_code} {record.family_title}
+            <p className="slip-path">
+              <span lang="en">{record.division_title}</span> <span className="slip-sep" aria-hidden="true">›</span>{" "}
+              <span className="slip-family-code">{record.family_code}</span> <span lang="en">{record.family_title}</span>
             </p>
             {record.description && (
               <p className="slip-description" lang="en" data-length={descriptionLength(record.description)}>
@@ -73,12 +84,14 @@ export function SlipClient() {
             {words && (
               <section className="slip-words">
                 <h3 className="slip-label">{t("SLIP_WORDS")}</h3>
-                <p lang={textLang(words)}>{words}</p>
+                <p className="slip-words-text" lang={langOf(words) ?? "en"}>
+                  {words}
+                </p>
               </section>
             )}
+            <p className="slip-source">{t("SRC_LINE")}</p>
           </>
         )}
-        <p className="slip-date">{date}</p>
         <p className="slip-unofficial">{t("MSG_UNOFFICIAL")}</p>
       </article>
     </main>

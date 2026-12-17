@@ -118,6 +118,12 @@ export const STRINGS = {
   LANG_ML: { en: "Malayalam", hi: "मलयालम" },
   LANG_PA: { en: "Punjabi", hi: "पंजाबी" },
   MSG_SEARCH_FAILED: { en: "The search could not be completed. Try again in a minute.", hi: "खोज पूरी नहीं हो सकी। एक मिनट बाद फिर कोशिश करें।" },
+  ESHRAM_BEST: { en: "Closest code on the e-Shram list", hi: "ई-श्रम सूची में सबसे नज़दीकी कोड" },
+  ESHRAM_NONE: { en: "No occupation in this family is on the e-Shram list.", hi: "इस परिवार का कोई व्यवसाय ई-श्रम सूची में नहीं है।" },
+  BATCH_COL_ESHRAM: { en: "e-Shram code", hi: "ई-श्रम कोड" },
+  BTN_BATCH_EXAMPLE: { en: "Try with example lines", hi: "उदाहरण की पंक्तियों से आज़माएँ" },
+  CHIPS_MORE: { en: "More examples", hi: "और उदाहरण" },
+  CHIPS_FEWER: { en: "Fewer examples", hi: "कम उदाहरण" },
 
 } as const;
 
