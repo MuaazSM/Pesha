@@ -58,7 +58,7 @@ It is an unofficial tool, not a government document.
 ## 2. Try it
 
 - Live demo: not deployed yet; run it locally with `make run` (see [Run it](#6-run-it)).
-- Example queries: `raj mistri ka kaam`, `बढ़ई का काम`, `நான் ஆற்றில் மீன் பிடிக்கிறேன்` (Tamil), `আমি দর্জি, জামাকাপড়
+- Example queries (the page's chips): `truck chalata hoon`, `कचरा उठाने का काम`, `நான் ஆற்றில் மீன் பிடிக்கிறேன்` (Tamil), `আমি দর্জি, জামাকাপড়
   সেলাই করি` (Bengali), `میں لمبے روٹ پر ٹرک چلاتا ہوں` (Urdu).
 - Recording: not made yet.
 
@@ -260,7 +260,7 @@ keyword search only. No model was used."
 not hosted latency; the median query time on a deployed server is not measured.
 
 <!-- LIVE:START -->
-Live check against `localhost:7860`: median 13 ms, p90 16 ms over 6 example queries (total time per request).
+Live check against `localhost:7860`: median 12 ms, p90 14 ms over 6 example queries (total time per request).
 <!-- LIVE:END -->
 
 ## 6. Run it

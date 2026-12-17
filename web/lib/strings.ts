@@ -101,7 +101,7 @@ export const STRINGS = {
   LP_BATCH_LINK: { en: "Code many workers at once", hi: "एक साथ कई कामगारों का कोड" },
   BATCH_FAILED: { en: "The codes could not be found this time. Nothing was saved. Try again in a minute.", hi: "इस बार कोड नहीं मिल सके। कुछ भी सहेजा नहीं गया। एक मिनट बाद फिर कोशिश करें।" },
   BATCH_TOO_LONG: { en: "Some lines are longer than 500 characters. Shorten them and try again.", hi: "कुछ लाइनें 500 अक्षरों से लंबी हैं। उन्हें छोटा करके फिर कोशिश करें।" },
-  LP_RESULTS_PENDING: { en: "Descriptions from real people are being collected. Until two people have labelled them, every number here says not measured.", hi: "असली लोगों के विवरण इकट्ठा किए जा रहे हैं। जब तक दो लोग उन्हें लेबल नहीं कर देते, यहाँ हर आँकड़ा 'मापा नहीं गया' दिखाएगा।" },
+  LP_RESULTS_PENDING: { en: "No descriptions from real people have been labelled yet, so every number here says not measured.", hi: "अभी तक असली लोगों के किसी विवरण को लेबल नहीं किया गया है, इसलिए यहाँ हर आँकड़ा 'मापा नहीं गया' दिखाता है।" },
   TAG_ESHRAM: { en: "e-Shram", hi: "ई-श्रम" },
   TAG_ESHRAM_SR: { en: "On the e-Shram list as", hi: "ई-श्रम सूची में इस नाम से" },
   LANG_HI_LATN: { en: "Hindi, in Latin letters", hi: "हिंदी, रोमन अक्षरों में" },
